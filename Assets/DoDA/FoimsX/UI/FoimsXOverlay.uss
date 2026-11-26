@@ -1,0 +1,40 @@
+.fx-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(0, 8, 20); padding: 14px; }
+.fx-header { background-color: rgb(10, 54, 120); color: rgb(255, 255, 255); font-size: 22px; -unity-font-style: bold; padding: 6px 10px; }
+.fx-info { color: rgb(150, 160, 175); font-size: 13px; margin-top: 4px; }
+.fx-banner { color: rgb(240, 200, 70); font-size: 14px; margin-top: 4px; -unity-font-style: bold; }
+.fx-body { flex-direction: row; flex-grow: 1; margin-top: 10px; }
+.fx-panel { background-color: rgb(10, 16, 28); border-width: 1px; border-color: rgb(40, 60, 95); padding: 8px; }
+.fx-list-panel { width: 56%; margin-right: 10px; }
+.fx-detail-panel { flex-grow: 1; }
+.fx-panel-title { color: rgb(240, 200, 70); font-size: 15px; -unity-font-style: bold; background-color: rgb(26, 38, 56); padding: 3px 6px; margin-bottom: 6px; }
+.fx-row { flex-direction: row; height: 24px; padding: 2px 4px; align-items: center; }
+.fx-row-focused { background-color: rgb(24, 56, 104); }
+.fx-cell-marker { width: 30px; color: rgb(240, 200, 70); font-size: 14px; }
+.fx-cell-name { width: 42%; color: rgb(255, 255, 255); font-size: 14px; overflow: hidden; }
+.fx-cell-status { width: 26%; font-size: 14px; }
+.fx-cell-assign { flex-grow: 1; font-size: 14px; }
+.fx-colhead-text { color: rgb(150, 160, 175); font-size: 12px; }
+.fx-truncated { color: rgb(110, 115, 125); font-size: 12px; margin-top: 4px; }
+.fx-st-available { color: rgb(80, 200, 90); }
+.fx-st-assigned { color: rgb(230, 200, 60); }
+.fx-st-unavailable { color: rgb(220, 70, 70); }
+.fx-st-unknown { color: rgb(110, 115, 125); }
+.fx-as-unassigned { color: rgb(110, 115, 125); }
+.fx-as-assigned { color: rgb(80, 200, 220); }
+.fx-as-invalid { color: rgb(220, 70, 70); }
+.fx-empty { color: rgb(150, 160, 175); font-size: 15px; margin-top: 60px; -unity-text-align: middle-center; }
+.fx-empty-hint { color: rgb(110, 115, 125); font-size: 13px; margin-top: 6px; -unity-text-align: middle-center; }
+.fx-detail-box { margin-top: 4px; }
+.fx-detail-name { color: rgb(255, 255, 255); font-size: 18px; -unity-font-style: bold; margin-bottom: 10px; }
+.fx-kv { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.fx-key { width: 110px; color: rgb(150, 160, 175); font-size: 14px; }
+.fx-value { color: rgb(255, 255, 255); font-size: 14px; }
+.fx-bar { flex-grow: 1; height: 16px; background-color: rgb(30, 40, 60); border-width: 1px; border-color: rgb(60, 80, 120); margin-right: 8px; }
+.fx-bar-fill { height: 100%; }
+.fx-bar-skill { background-color: rgb(60, 170, 220); }
+.fx-bar-workload { background-color: rgb(230, 170, 50); }
+.fx-bar-high { background-color: rgb(220, 70, 70); }
+.fx-bar-value { width: 36px; color: rgb(255, 255, 255); font-size: 14px; -unity-text-align: middle-right; }
+.fx-footer { margin-top: 8px; }
+.fx-footer-text { color: rgb(200, 205, 215); font-size: 13px; }
+.fx-diag { color: rgb(120, 170, 200); font-size: 12px; margin-top: 4px; }
