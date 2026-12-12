@@ -1,0 +1,34 @@
+using System.Collections.Generic;
+
+namespace DoDA.Data
+{
+    public static class RoseVaseMessages
+    {
+        public static string[] Describe(RoseVaseIssues issues)
+        {
+            List<string> list = new List<string>();
+
+            if ((issues & RoseVaseIssues.NoTarget) != 0)
+            {
+                list.Add("No target vase is set. Use Pick vase or drag a vase into Target Vase.");
+            }
+
+            if ((issues & RoseVaseIssues.DifferentScene) != 0)
+            {
+                list.Add("The target vase is in a different scene. A ROSE and its vase must be in the same scene.");
+            }
+
+            if ((issues & RoseVaseIssues.VaseTypeNotAllowed) != 0)
+            {
+                list.Add("The vase type is not allowed for this evidence type.");
+            }
+
+            if ((issues & RoseVaseIssues.RulesNotLoaded) != 0)
+            {
+                list.Add("Workbench rules are not loaded, so the vase type was not checked.");
+            }
+
+            return list.ToArray();
+        }
+    }
+}
