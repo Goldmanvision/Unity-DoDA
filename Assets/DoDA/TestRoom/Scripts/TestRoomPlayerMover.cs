@@ -43,6 +43,12 @@ namespace DoDA.TestRoom
         private float verticalVelocity;
         private float pitch;
 
+        // Ticket 23: the side the player is leaning to now (-1 left, 0 none, 1 right), used to pick the weapon hand.
+        public int LeanSide { get { return logic != null ? logic.LeanDirection : 0; } }
+
+        // Ticket 23: true while tip-toe (Q and E together) has risen past half way. Shots then start at the bottom center.
+        public bool TipToeActive { get { return logic != null && logic.TipToeAmount > 0.5f; } }
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();

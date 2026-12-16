@@ -19,6 +19,36 @@ namespace DoDA.TestRoom
         // Set by TestRoomPlayerMover while leaning (Ticket 22): leaning shows the aim box like holding aim.
         public bool ForceAim { get; set; }
 
+        // Ticket 23: reticle position across the aim box, -1 at the left edge to 1 at the right edge. 0 while the box is closed.
+        public float ReticleNormalizedX
+        {
+            get
+            {
+                if (bounds == null || !AimActive) return 0f;
+                Rect r = bounds.rect;
+                float half = r.width * 0.5f;
+                if (half <= 0f) return 0f;
+                return Mathf.Clamp((position.x - r.center.x) / half, -1f, 1f);
+            }
+        }
+
+        // Ticket 23: screen position of the reticle in pixels, used by the shot. It is the screen centre while the aim box is closed.
+        public Vector2 ReticleScreenPoint
+        {
+            get
+            {
+                if (reticle == null) return new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+                Canvas canvas = reticle.GetComponentInParent<Canvas>();
+                Camera cam = null;
+                if (canvas != null)
+                {
+                    canvas = canvas.rootCanvas;
+                    if (canvas.renderMode != RenderMode.ScreenSpaceOverlay) cam = canvas.worldCamera;
+                }
+                return RectTransformUtility.WorldToScreenPoint(cam, reticle.position);
+            }
+        }
+
         private void Awake()
         {
             if (input == null) input = FindFirstObjectByType<FieldInputRouter>();

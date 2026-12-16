@@ -40,6 +40,7 @@ namespace DoDA.TestRoom
         private InputAction walkRunAction;
         private InputAction leanLeftAction;
         private InputAction leanRightAction;
+        private InputAction attackAction;
         private readonly PressTimer crouchTimer = new PressTimer();
         private readonly PressTimer leanLeftTimer = new PressTimer();
         private readonly PressTimer leanRightTimer = new PressTimer();
@@ -68,6 +69,9 @@ namespace DoDA.TestRoom
         public bool LeanLeftPressed { get { RefreshTimers(); return leanLeftTimer.HoldStarted; } }
         public bool LeanRightHeld { get { RefreshTimers(); return leanRightTimer.HeldLong; } }
         public bool LeanRightPressed { get { RefreshTimers(); return leanRightTimer.HoldStarted; } }
+
+        // Ticket 23: the Attack action (left mouse) is the placeholder Fire input; a shot needs a new press.
+        public bool FirePressed { get { return FieldActive && attackAction.WasPressedThisFrame(); } }
 
         public Vector2 LookDelta
         {
@@ -121,9 +125,10 @@ namespace DoDA.TestRoom
             walkRunAction = Find("WalkRunToggle");
             leanLeftAction = Find("LeanLeft");
             leanRightAction = Find("LeanRight");
+            attackAction = Find("Attack");
             ready = moveAction != null && lookAction != null && aimAction != null && toggleAction != null
                 && sprintAction != null && crouchAction != null && proneAction != null && walkRunAction != null
-                && leanLeftAction != null && leanRightAction != null;
+                && leanLeftAction != null && leanRightAction != null && attackAction != null;
         }
 
         private void OnEnable()
