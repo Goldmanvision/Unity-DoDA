@@ -11,7 +11,8 @@ namespace DoDA.Data
         DifferentScene = 2,
         VaseTypeNotAllowed = 4,
         RulesNotLoaded = 8,
-        NoEvidence = 16
+        NoEvidence = 16,
+        NoVaseType = 32
     }
 
     public static class RoseVaseValidator
@@ -51,6 +52,11 @@ namespace DoDA.Data
         public static RoseVaseIssues ValidateEvidence(string evidenceInstanceId)
         {
             return string.IsNullOrWhiteSpace(evidenceInstanceId) ? RoseVaseIssues.NoEvidence : RoseVaseIssues.None;
+        }
+
+        public static RoseVaseIssues ValidateVaseType(string vaseTypeId)
+        {
+            return string.IsNullOrWhiteSpace(vaseTypeId) ? RoseVaseIssues.NoVaseType : RoseVaseIssues.None;
         }
 
         private static bool Contains(IReadOnlyCollection<string> allowed, string vaseTypeId)

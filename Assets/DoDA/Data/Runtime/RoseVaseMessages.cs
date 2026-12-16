@@ -33,6 +33,11 @@ namespace DoDA.Data
                 list.Add("No evidence type is set. Choose one in Evidence Instance Id.");
             }
 
+            if ((issues & RoseVaseIssues.NoVaseType) != 0)
+            {
+                list.Add("No vase type is set. Choose one on the vase object.");
+            }
+
             return list.ToArray();
         }
     }

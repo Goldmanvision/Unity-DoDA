@@ -8,6 +8,8 @@ namespace DoDA.Data
     public class RoseVaseTypeEntry
     {
         public string vaseTypeId;
+        public string displayName;
+        public int sortOrder;
         public bool active;
     }
 
@@ -36,12 +38,42 @@ namespace DoDA.Data
         public RoseRuleEntry[] evidenceVaseRules;
     }
 
+    public sealed class RoseVaseTypeInfo
+    {
+        private readonly string id;
+        private readonly string displayName;
+        private readonly int sortOrder;
+
+        public RoseVaseTypeInfo(string id, string displayName, int sortOrder)
+        {
+            this.id = id;
+            this.displayName = displayName;
+            this.sortOrder = sortOrder;
+        }
+
+        public string Id
+        {
+            get { return id; }
+        }
+
+        public string DisplayName
+        {
+            get { return displayName; }
+        }
+
+        public int SortOrder
+        {
+            get { return sortOrder; }
+        }
+    }
+
     public sealed class RoseVaseRules
     {
         public const string ExpectedSchema = "doda.rose_vase_rules";
         public const string ExpectedContractVersion = "2026-12-12.1";
 
         private readonly List<string> evidenceIds = new List<string>();
+        private readonly List<RoseVaseTypeInfo> vaseTypes = new List<RoseVaseTypeInfo>();
         private readonly Dictionary<string, List<string>> allowed = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         private RoseVaseRules()
@@ -53,6 +85,12 @@ namespace DoDA.Data
             get { return evidenceIds; }
         }
 
+        // Active vase types in export sort order (sortOrder, then id).
+        public IReadOnlyList<RoseVaseTypeInfo> VaseTypes
+        {
+            get { return vaseTypes; }
+        }
+
         public IReadOnlyCollection<string> GetAllowedVaseTypeIds(string evidenceInstanceId)
         {
             List<string> list;
@@ -62,6 +100,12 @@ namespace DoDA.Data
             }
 
             return new string[0];
+        }
+
+        private static int CompareVaseTypes(RoseVaseTypeInfo a, RoseVaseTypeInfo b)
+        {
+            int c = a.SortOrder.CompareTo(b.SortOrder);
+            return c != 0 ? c : string.CompareOrdinal(a.Id, b.Id);
         }
 
         public static bool TryParse(string json, out RoseVaseRules rules, out string message)
@@ -99,18 +143,24 @@ namespace DoDA.Data
             }
 
             HashSet<string> activeVases = new HashSet<string>(StringComparer.Ordinal);
+            List<RoseVaseTypeInfo> vaseInfos = new List<RoseVaseTypeInfo>();
             if (file.vaseTypes != null)
             {
                 foreach (RoseVaseTypeEntry v in file.vaseTypes)
                 {
-                    if (v != null && v.active && !string.IsNullOrEmpty(v.vaseTypeId))
+                    if (v != null && v.active && !string.IsNullOrEmpty(v.vaseTypeId) && activeVases.Add(v.vaseTypeId))
                     {
-                        activeVases.Add(v.vaseTypeId);
+                        string name = string.IsNullOrWhiteSpace(v.displayName) ? v.vaseTypeId : v.displayName;
+                        vaseInfos.Add(new RoseVaseTypeInfo(v.vaseTypeId, name, v.sortOrder));
                     }
                 }
             }
 
+            vaseInfos.Sort(CompareVaseTypes);
+
             RoseVaseRules result = new RoseVaseRules();
+            result.vaseTypes.AddRange(vaseInfos);
+
             if (file.roseEvidence != null)
             {
                 foreach (RoseEvidenceEntry e in file.roseEvidence)

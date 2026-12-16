@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using DoDA.Data;
 using UnityEditor;
 using UnityEngine;
@@ -7,6 +6,7 @@ using UnityEngine;
 namespace DoDA.EditorTools
 {
     [CustomEditor(typeof(RoseObject))]
+    [CanEditMultipleObjects]
     public class RoseObjectEditor : Editor
     {
         private SerializedProperty targetVaseProp;
@@ -52,82 +52,43 @@ namespace DoDA.EditorTools
             DrawMessages();
         }
 
-        private static string cachedPath;
-        private static long cachedTicks = -1;
-        private static RoseVaseRules cachedRules;
-        private static string cachedMessage = string.Empty;
-
-        private static RoseVaseRules LoadRules(out string message)
-        {
-            string path = Path.Combine(Application.dataPath, RoseVaseRulesLoader.RelativeAssetPath);
-            long ticks = File.Exists(path) ? File.GetLastWriteTimeUtc(path).Ticks : -2;
-            if (path != cachedPath || ticks != cachedTicks)
-            {
-                cachedRules = RoseVaseRulesLoader.Load(path, out cachedMessage);
-                cachedPath = path;
-                cachedTicks = ticks;
-            }
-
-            message = cachedMessage;
-            return cachedRules;
-        }
-
         private void DrawEvidenceField()
         {
             string message;
-            RoseVaseRules rules = LoadRules(out message);
+            RoseVaseRules rules = RoseVaseRulesCache.Get(out message);
             if (rules == null || rules.EvidenceIds.Count == 0)
             {
                 EditorGUILayout.PropertyField(evidenceProp);
                 return;
             }
 
-            List<string> ids = new List<string>(rules.EvidenceIds);
-            string current = evidenceProp.stringValue;
-            List<string> options = new List<string>();
-            options.Add("(none)");
-            options.AddRange(ids);
-
-            int selected = 0;
-            if (!string.IsNullOrEmpty(current))
-            {
-                int index = ids.IndexOf(current);
-                if (index >= 0)
-                {
-                    selected = index + 1;
-                }
-                else
-                {
-                    options.Add(current + " (not in rules)");
-                    selected = options.Count - 1;
-                }
-            }
-
-            EditorGUI.BeginChangeCheck();
-            int picked = EditorGUILayout.Popup("Evidence Instance Id", selected, options.ToArray());
-            if (EditorGUI.EndChangeCheck())
-            {
-                evidenceProp.stringValue = picked == 0 ? string.Empty : (picked <= ids.Count ? ids[picked - 1] : current);
-            }
+            RosePickerField.Draw("Evidence Instance Id", evidenceProp, RoseVaseEditorLogic.BuildEvidenceItems(rules), "(none)", targets, Repaint);
         }
 
-        private void DrawMessages()
+        private static RoseVaseIssues IssuesFor(RoseObject rose, RoseVaseRules rules)
         {
-            RoseObject rose = (RoseObject)target;
             VaseObject vase = rose.TargetVase;
             bool hasTarget = vase != null;
             bool sameScene = !hasTarget || vase.gameObject.scene == rose.gameObject.scene;
             string typeId = hasTarget ? vase.VaseTypeId : string.Empty;
-
-            string rulesMessage;
-            RoseVaseRules rules = LoadRules(out rulesMessage);
             string evidenceId = rose.EvidenceInstanceId;
             IReadOnlyCollection<string> allowed = rules == null ? null : rules.GetAllowedVaseTypeIds(evidenceId);
+            return RoseVaseEditorLogic.ComposeIssues(hasTarget, sameScene, typeId, allowed, evidenceId);
+        }
 
-            RoseVaseIssues issues = RoseVaseValidator.Validate(hasTarget, sameScene, typeId, allowed) | RoseVaseValidator.ValidateEvidence(evidenceId);
-            if ((issues & RoseVaseIssues.NoEvidence) != 0)
+        private void DrawMessages()
+        {
+            string rulesMessage;
+            RoseVaseRules rules = RoseVaseRulesCache.Get(out rulesMessage);
+
+            List<RoseVaseIssues> perRose = new List<RoseVaseIssues>();
+            foreach (Object t in targets)
             {
-                issues &= ~RoseVaseIssues.VaseTypeNotAllowed;
+                RoseObject rose = t as RoseObject;
+                if (rose != null)
+                {
+                    perRose.Add(IssuesFor(rose, rules));
+                }
             }
 
             if (rules == null && !string.IsNullOrEmpty(rulesMessage))
@@ -135,12 +96,12 @@ namespace DoDA.EditorTools
                 EditorGUILayout.HelpBox(rulesMessage, MessageType.Info);
             }
 
-            foreach (string message in RoseVaseMessages.Describe(issues & ~RoseVaseIssues.RulesNotLoaded))
+            foreach (string message in RoseVaseEditorLogic.DescribeSelection(perRose, ~RoseVaseIssues.RulesNotLoaded, "ROSEs"))
             {
                 EditorGUILayout.HelpBox(message, MessageType.Warning);
             }
 
-            foreach (string message in RoseVaseMessages.Describe(issues & RoseVaseIssues.RulesNotLoaded))
+            foreach (string message in RoseVaseEditorLogic.DescribeSelection(perRose, RoseVaseIssues.RulesNotLoaded, "ROSEs"))
             {
                 EditorGUILayout.HelpBox(message, MessageType.Info);
             }
