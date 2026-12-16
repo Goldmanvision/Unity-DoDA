@@ -118,3 +118,10 @@ Assets/DoDA/models/
 Assets/DoDA/models.meta
 Assets/DoDA/All.dae
 Assets/DoDA/All.dae.meta
+
+# Third-party model pack, not redistributed
+/Assets/Laundry/
+/Assets/Laundry.meta
+
+# Unity Test Runner exports
+/testResults/
