@@ -125,3 +125,6 @@ Assets/DoDA/All.dae.meta
 
 # Unity Test Runner exports
 /testResults/
+
+# Per-user Unity AI Assistant settings
+/ProjectSettings/Packages/
