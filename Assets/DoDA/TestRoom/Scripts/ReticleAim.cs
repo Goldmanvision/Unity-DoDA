@@ -16,6 +16,8 @@ namespace DoDA.TestRoom
 
         public bool AimActive { get; private set; }
         public Vector2 EdgeTurn { get; private set; }
+        // Set by TestRoomPlayerMover while leaning (Ticket 22): leaning shows the aim box like holding aim.
+        public bool ForceAim { get; set; }
 
         private void Awake()
         {
@@ -32,7 +34,7 @@ namespace DoDA.TestRoom
         {
             if (input == null || reticle == null || bounds == null) return;
 
-            bool held = input.AimHeld;
+            bool held = input.AimHeld || ForceAim;
             if (held != AimActive)
             {
                 AimActive = held;
