@@ -4005,11 +4005,12 @@ MonoBehaviour:
     proneHeightFraction: 0.25
     standingEyeHeight: 1.6
     stanceChangeSpeed: 6
-    tipToeRaise: 0.1
+    tipToeRaise: 0.5
     crouchTipToeEyeFraction: 0.9
     leanOffset: 0.4
     leanRollDegrees: 0
     leanSpeed: 20
+    leanChordSeconds: 0.06
     sprintMode: 0
     crouchMode: 1
     leanMode: 0
@@ -5523,7 +5524,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1770979187}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1221473696 stripped
@@ -7691,8 +7693,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoDA.TestRoom.FieldInputRouter
   modeLabel: {fileID: 2022787634}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  tapMaxSeconds: 0.2
-  holdSeconds: 0.2
+  crouchTapMaxSeconds: 0.25
+  crouchHoldSeconds: 0.25
+  leanLeftTapMaxSeconds: 0.25
+  leanLeftHoldSeconds: 0.25
+  leanRightTapMaxSeconds: 0.25
+  leanRightHoldSeconds: 0.25
 --- !u!4 &1770979187
 Transform:
   m_ObjectHideFlags: 0
@@ -7701,12 +7707,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1770979184}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1172271617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1786986575
 GameObject:
@@ -10016,5 +10022,4 @@ SceneRoots:
   - {fileID: 839229056}
   - {fileID: 244440083}
   - {fileID: 2091108736}
-  - {fileID: 1770979187}
   - {fileID: 1172271617}
