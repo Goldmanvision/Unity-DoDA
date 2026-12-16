@@ -112,3 +112,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Model and texture packs are stored outside git (local and cloud storage)
+Assets/DoDA/models/
+Assets/DoDA/models.meta
+Assets/DoDA/All.dae
+Assets/DoDA/All.dae.meta
