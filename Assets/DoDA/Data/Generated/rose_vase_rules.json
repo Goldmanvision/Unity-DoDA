@@ -1,0 +1,1002 @@
+{
+  "schema": "doda.rose_vase_rules",
+  "contractVersion": "2026-12-12.1",
+  "toolVersion": "0.1.0",
+  "generatedAtUtc": "2026-12-14T07:37:18.190874+00:00",
+  "runtimeImplemented": false,
+  "vaseTypes": [
+    {
+      "vaseTypeId": "VASE_DESK",
+      "displayName": "Desk",
+      "description": "A desk or writing table, including its drawers.",
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_TABLE",
+      "displayName": "Table",
+      "description": "Any freestanding table, including coffee tables.",
+      "sortOrder": 20,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_BOOKSHELF",
+      "displayName": "Bookshelf",
+      "description": "A shelf unit for books and papers.",
+      "sortOrder": 30,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_DRESSER",
+      "displayName": "Dresser",
+      "description": "A chest of drawers, including nightstands and loose drawer units.",
+      "sortOrder": 40,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_CABINET",
+      "displayName": "Cabinet",
+      "description": "A cabinet or cupboard with doors.",
+      "sortOrder": 50,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_CLOSET",
+      "displayName": "Closet",
+      "description": "A closet or wardrobe.",
+      "sortOrder": 60,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "displayName": "File Cabinet",
+      "description": "A filing cabinet with drawers for records.",
+      "sortOrder": 70,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_FILE_BOX",
+      "displayName": "File Box",
+      "description": "A portable box or carton for files and papers.",
+      "sortOrder": 80,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_LOCKER",
+      "displayName": "Locker",
+      "description": "A locker, including weapon lockers.",
+      "sortOrder": 90,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_SAFE",
+      "displayName": "Safe",
+      "description": "A safe, including weapon safes.",
+      "sortOrder": 100,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_CHEST",
+      "displayName": "Chest",
+      "description": "A lidded storage container, including trunks, footlockers, lockboxes, stash boxes and weapon boxes.",
+      "sortOrder": 110,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_LUGGAGE",
+      "displayName": "Luggage",
+      "description": "A suitcase, briefcase, bag or similar carried luggage.",
+      "sortOrder": 120,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_REFRIGERATOR",
+      "displayName": "Refrigerator",
+      "description": "A refrigerator or freezer.",
+      "sortOrder": 130,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_COFFIN",
+      "displayName": "Coffin",
+      "description": "A coffin or sarcophagus.",
+      "sortOrder": 140,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "displayName": "Body Pockets",
+      "description": "The pockets and carried items of a dead or incapacitated person.",
+      "sortOrder": 150,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_CAR_TRUNK",
+      "displayName": "Car Trunk",
+      "description": "The trunk or cargo area of a vehicle.",
+      "sortOrder": 160,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "displayName": "Car Glovebox",
+      "description": "The glove box or interior compartment of a vehicle.",
+      "sortOrder": 170,
+      "active": true
+    },
+    {
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "displayName": "Hidden Cache",
+      "description": "A concealed hiding place that is not a normal container.",
+      "sortOrder": 180,
+      "active": true
+    }
+  ],
+  "roseEvidence": [
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "active": true
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "active": true
+    }
+  ],
+  "evidenceVaseRules": [
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_BOOKSHELF",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_LETTER",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_BOOKSHELF",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HANDWRITTEN_NOTE",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_LOCKER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_HARD_DRIVE_CONTRABAND",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_INTERNET_TRAFFIC_LOG",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_SUSPECT",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_CRIME_VICTIM",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_SUSPECT",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_HIDDEN_CACHE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_PHOTO_VICTIM",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_BOOKSHELF",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_SIGNED_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_BODY_POCKETS",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_BOOKSHELF",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CAR_GLOVEBOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_CHEST",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_DESK",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_DRESSER",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_FILE_BOX",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_FILE_CABINET",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_LUGGAGE",
+      "active": true,
+      "notes": ""
+    },
+    {
+      "evidenceInstanceId": "EVI_TYPED_DOCUMENT",
+      "vaseTypeId": "VASE_SAFE",
+      "active": true,
+      "notes": ""
+    }
+  ],
+  "allowedVaseTypesByEvidence": {
+    "EVI_HANDWRITTEN_LETTER": [
+      "VASE_BODY_POCKETS",
+      "VASE_BOOKSHELF",
+      "VASE_CABINET",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_HANDWRITTEN_NOTE": [
+      "VASE_BODY_POCKETS",
+      "VASE_BOOKSHELF",
+      "VASE_CABINET",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_HARD_DRIVE_CONTRABAND": [
+      "VASE_CABINET",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LOCKER",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_ILLEGAL_INTERNET_TRAFFIC_LOG": [
+      "VASE_DESK",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_SAFE"
+    ],
+    "EVI_INTERNET_TRAFFIC_LOG": [
+      "VASE_DESK",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_SAFE"
+    ],
+    "EVI_PHOTO_CRIME": [
+      "VASE_BODY_POCKETS",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_PHOTO_CRIME_SUSPECT": [
+      "VASE_BODY_POCKETS",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_PHOTO_CRIME_VICTIM": [
+      "VASE_BODY_POCKETS",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_PHOTO_SUSPECT": [
+      "VASE_BODY_POCKETS",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_PHOTO_VICTIM": [
+      "VASE_BODY_POCKETS",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_HIDDEN_CACHE",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_SIGNED_TYPED_DOCUMENT": [
+      "VASE_BODY_POCKETS",
+      "VASE_BOOKSHELF",
+      "VASE_CABINET",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ],
+    "EVI_TYPED_DOCUMENT": [
+      "VASE_BODY_POCKETS",
+      "VASE_BOOKSHELF",
+      "VASE_CABINET",
+      "VASE_CAR_GLOVEBOX",
+      "VASE_CHEST",
+      "VASE_DESK",
+      "VASE_DRESSER",
+      "VASE_FILE_BOX",
+      "VASE_FILE_CABINET",
+      "VASE_LUGGAGE",
+      "VASE_SAFE"
+    ]
+  },
+  "rules": {
+    "roseFlagLivesOnEvidenceTypeInstances": true,
+    "allowedVaseTypesComeFromActiveRulesOnly": true,
+    "inactiveVaseTypesAreNeverAllowed": true,
+    "definitionsCreateNoScenePlacement": true,
+    "sceneLinksImplemented": false,
+    "runtimePickupImplemented": false
+  },
+  "openItems": {
+    "ROSE-01": "Scene links and runtime placement, selection and pickup of vases.",
+    "ROSE-02": "Player-facing handling of an active ROSE evidence instance with no allowed vase type; validation currently warns."
+  }
+}

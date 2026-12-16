@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.IO;
 using DoDA.Data;
 using UnityEditor;
 using UnityEngine;
@@ -8,11 +10,13 @@ namespace DoDA.EditorTools
     public class RoseObjectEditor : Editor
     {
         private SerializedProperty targetVaseProp;
+        private SerializedProperty evidenceProp;
         private bool picking;
 
         private void OnEnable()
         {
             targetVaseProp = serializedObject.FindProperty("targetVase");
+            evidenceProp = serializedObject.FindProperty("evidenceInstanceId");
         }
 
         private void OnDisable()
@@ -24,6 +28,7 @@ namespace DoDA.EditorTools
         {
             serializedObject.Update();
             EditorGUILayout.PropertyField(targetVaseProp);
+            DrawEvidenceField();
             serializedObject.ApplyModifiedProperties();
 
             string label = picking ? "Cancel picking (Esc)" : "Pick vase";
@@ -47,6 +52,65 @@ namespace DoDA.EditorTools
             DrawMessages();
         }
 
+        private static string cachedPath;
+        private static long cachedTicks = -1;
+        private static RoseVaseRules cachedRules;
+        private static string cachedMessage = string.Empty;
+
+        private static RoseVaseRules LoadRules(out string message)
+        {
+            string path = Path.Combine(Application.dataPath, RoseVaseRulesLoader.RelativeAssetPath);
+            long ticks = File.Exists(path) ? File.GetLastWriteTimeUtc(path).Ticks : -2;
+            if (path != cachedPath || ticks != cachedTicks)
+            {
+                cachedRules = RoseVaseRulesLoader.Load(path, out cachedMessage);
+                cachedPath = path;
+                cachedTicks = ticks;
+            }
+
+            message = cachedMessage;
+            return cachedRules;
+        }
+
+        private void DrawEvidenceField()
+        {
+            string message;
+            RoseVaseRules rules = LoadRules(out message);
+            if (rules == null || rules.EvidenceIds.Count == 0)
+            {
+                EditorGUILayout.PropertyField(evidenceProp);
+                return;
+            }
+
+            List<string> ids = new List<string>(rules.EvidenceIds);
+            string current = evidenceProp.stringValue;
+            List<string> options = new List<string>();
+            options.Add("(none)");
+            options.AddRange(ids);
+
+            int selected = 0;
+            if (!string.IsNullOrEmpty(current))
+            {
+                int index = ids.IndexOf(current);
+                if (index >= 0)
+                {
+                    selected = index + 1;
+                }
+                else
+                {
+                    options.Add(current + " (not in rules)");
+                    selected = options.Count - 1;
+                }
+            }
+
+            EditorGUI.BeginChangeCheck();
+            int picked = EditorGUILayout.Popup("Evidence Instance Id", selected, options.ToArray());
+            if (EditorGUI.EndChangeCheck())
+            {
+                evidenceProp.stringValue = picked == 0 ? string.Empty : (picked <= ids.Count ? ids[picked - 1] : current);
+            }
+        }
+
         private void DrawMessages()
         {
             RoseObject rose = (RoseObject)target;
@@ -55,7 +119,21 @@ namespace DoDA.EditorTools
             bool sameScene = !hasTarget || vase.gameObject.scene == rose.gameObject.scene;
             string typeId = hasTarget ? vase.VaseTypeId : string.Empty;
 
-            RoseVaseIssues issues = RoseVaseValidator.Validate(hasTarget, sameScene, typeId, null);
+            string rulesMessage;
+            RoseVaseRules rules = LoadRules(out rulesMessage);
+            string evidenceId = rose.EvidenceInstanceId;
+            IReadOnlyCollection<string> allowed = rules == null ? null : rules.GetAllowedVaseTypeIds(evidenceId);
+
+            RoseVaseIssues issues = RoseVaseValidator.Validate(hasTarget, sameScene, typeId, allowed) | RoseVaseValidator.ValidateEvidence(evidenceId);
+            if ((issues & RoseVaseIssues.NoEvidence) != 0)
+            {
+                issues &= ~RoseVaseIssues.VaseTypeNotAllowed;
+            }
+
+            if (rules == null && !string.IsNullOrEmpty(rulesMessage))
+            {
+                EditorGUILayout.HelpBox(rulesMessage, MessageType.Info);
+            }
 
             foreach (string message in RoseVaseMessages.Describe(issues & ~RoseVaseIssues.RulesNotLoaded))
             {

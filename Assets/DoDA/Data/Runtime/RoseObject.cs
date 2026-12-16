@@ -8,9 +8,17 @@ namespace DoDA.Data
         [SerializeField]
         private VaseObject targetVase;
 
+        [SerializeField]
+        private string evidenceInstanceId = string.Empty;
+
         public VaseObject TargetVase
         {
             get { return targetVase; }
+        }
+
+        public string EvidenceInstanceId
+        {
+            get { return evidenceInstanceId; }
         }
     }
 }

@@ -28,6 +28,11 @@ namespace DoDA.Data
                 list.Add("Workbench rules are not loaded, so the vase type was not checked.");
             }
 
+            if ((issues & RoseVaseIssues.NoEvidence) != 0)
+            {
+                list.Add("No evidence type is set. Choose one in Evidence Instance Id.");
+            }
+
             return list.ToArray();
         }
     }
