@@ -21,6 +21,21 @@ namespace DoDA.TestRoom
         [SerializeField] private LayerMask hitMask = ~0;
         [SerializeField] private ShotSettings settings = new ShotSettings();
 
+        [Header("Fire sound (placeholder)")]
+        [Tooltip("Played on every shot with a random pitch. In the editor it is found by name (berettaM9_LethalWeapon_PH) when empty. Assign it here for a build.")]
+        [SerializeField] private AudioClip fireClip;
+        [Tooltip("Random pitch change in semitones, both up and down. 1 is about 6 percent. 0 turns the variation off.")]
+        [SerializeField, Range(0f, 4f)] private float firePitchRangeSemitones = 1f;
+        [SerializeField, Range(0f, 1f)] private float fireVolume = 1f;
+        [Tooltip("1 plays the shot as a 3D sound at the active hand, so a left hand shot sounds from the left. 0 plays it flat.")]
+        [SerializeField, Range(0f, 1f)] private float fireSpatialBlend = 1f;
+
+        [Header("Hand position")]
+        [Tooltip("When on, the shot, its sound and the hand circle use the bottom center while the aim box is closed (hip fire). When off, hip fire uses the active hand. With the aim box open the center is used while the reticle is in the middle band and you are not leaning.")]
+        [SerializeField] private bool centerWhenAimClosed = true;
+        [Tooltip("How far in front of the camera, in world units, the circle's screen position is projected to get the shot start. The shot, its line and its sound start there. Higher: the start is farther ahead and wider apart. Lower: closer to the camera.")]
+        [SerializeField, Min(0.05f)] private float circleOriginDepth = 0.3f;
+
         [Header("Read only, updated while playing")]
         [SerializeField] private HandSide activeHandView;
         [SerializeField] private LastHitRecord lastShotView;
@@ -41,6 +56,9 @@ namespace DoDA.TestRoom
         public LastHitRecord LastShot { get { return records.LastShot; } }
         public LastHitRecord LastHit { get { return records.LastHit; } }
         public HandSide ActiveHand { get { return hands.Current; } }
+        public bool HandCentered { get; private set; }
+        public bool TipToeNow { get { return mover != null && mover.TipToeActive; } }
+        public float CenterBand { get { return settings.handSwitchBandFraction; } }
 
         private void Awake()
         {
@@ -49,6 +67,7 @@ namespace DoDA.TestRoom
             if (mover == null) mover = FindFirstObjectByType<TestRoomPlayerMover>();
             if (shotCamera == null) shotCamera = Camera.main;
             if (ownerRoot == null) ownerRoot = transform;
+            SetupFireSound();
         }
 
         private void OnDestroy()
@@ -74,6 +93,24 @@ namespace DoDA.TestRoom
             float x = aim != null ? aim.ReticleNormalizedX : 0f;
             hands.Update(lean, aimActive, x, settings.handSwitchBandFraction, settings.lockHandWhileLeaning);
             activeHandView = hands.Current;
+            HandCentered = (mover != null && mover.TipToeActive) || ComputeCentered();
+        }
+
+        private HandIndicator indicator;
+
+        private bool CircleOrigin(out Vector2 point)
+        {
+            point = Vector2.zero;
+            if (indicator == null) indicator = FindFirstObjectByType<HandIndicator>();
+            return indicator != null && indicator.TryGetScreenPoint(out point);
+        }
+
+        private bool ComputeCentered()
+        {
+            if (mover != null && mover.LeanSide != 0) return false;
+            bool aimActive = aim != null && aim.AimActive;
+            if (!aimActive) return centerWhenAimClosed;
+            return Mathf.Abs(aim.ReticleNormalizedX) <= settings.handSwitchBandFraction;
         }
 
         private int NearestValid(int count)
@@ -108,9 +145,12 @@ namespace DoDA.TestRoom
             Vector3 aimPoint = aimIndex >= 0 ? buffer[aimIndex].point : aimRay.origin + aimRay.direction * settings.maxDistance;
 
             bool tipToe = mover != null && mover.TipToeActive;
-            Vector3 handLocal = tipToe ? settings.tipToeOriginOffset : settings.rightHandOffset;
-            if (!tipToe && hands.Current == HandSide.Left) handLocal.x = -handLocal.x;
+            bool centered = tipToe || ComputeCentered();
+            Vector3 handLocal = centered ? settings.tipToeOriginOffset : settings.rightHandOffset;
+            if (!centered && hands.Current == HandSide.Left) handLocal.x = -handLocal.x;
             Vector3 origin = shotCamera.transform.TransformPoint(handLocal);
+            Vector2 circlePoint;
+            if (CircleOrigin(out circlePoint)) origin = shotCamera.ScreenPointToRay(circlePoint).GetPoint(circleOriginDepth);
             Vector3 toHand = origin - cameraPosition;
             float handDistance = toHand.magnitude;
             if (handDistance > 0.0001f)
@@ -164,12 +204,60 @@ namespace DoDA.TestRoom
                 ShowRay(ray.origin, end, false);
             }
 
+            PlayFireSound(ray.origin);
             records.Record(record);
             lastShotView = records.LastShot;
             lastHitView = records.LastHit;
             shotsFiredView = records.ShotsFired;
             hitsLandedView = records.HitsLanded;
-            Debug.Log("Shot " + (aimed ? "aimed" : "hip") + (tipToe ? " from the bottom center (tip-toe): " : " from the " + hands.Current + " hand: ") + (record.Hit ? ("hit " + record.ObjectName + " at " + record.Distance.ToString("F2")) : "miss"));
+            Debug.Log("Shot " + (aimed ? "aimed" : "hip") + (tipToe ? " from the bottom center (tip-toe): " : centered ? " from the bottom center: " : " from the " + hands.Current + " hand: ") + (record.Hit ? ("hit " + record.ObjectName + " at " + record.Distance.ToString("F2")) : "miss"));
+        }
+
+        private const int FireVoiceCount = 4;
+        private AudioSource[] fireVoices;
+        private int nextFireVoice;
+
+        public static float SemitonesToPitch(float semitones)
+        {
+            return Mathf.Pow(2f, semitones / 12f);
+        }
+
+        private void SetupFireSound()
+        {
+#if UNITY_EDITOR
+            if (fireClip == null)
+            {
+                string[] guids = UnityEditor.AssetDatabase.FindAssets("berettaM9_LethalWeapon_PH t:AudioClip");
+                if (guids.Length > 0) fireClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]));
+            }
+#endif
+            GameObject holder = new GameObject("ShotSound");
+            holder.transform.SetParent(transform, false);
+            fireVoices = new AudioSource[FireVoiceCount];
+            for (int i = 0; i < FireVoiceCount; i++)
+            {
+                GameObject voiceObject = new GameObject("Voice" + i);
+                voiceObject.transform.SetParent(holder.transform, false);
+                AudioSource s = voiceObject.AddComponent<AudioSource>();
+                s.playOnAwake = false;
+                s.spatialBlend = fireSpatialBlend;
+                s.dopplerLevel = 0f;
+                fireVoices[i] = s;
+            }
+        }
+
+        private void PlayFireSound(Vector3 position)
+        {
+            if (fireClip == null || fireVoices == null) return;
+            float semitones = firePitchRangeSemitones > 0f ? Random.Range(-firePitchRangeSemitones, firePitchRangeSemitones) : 0f;
+            AudioSource voice = fireVoices[nextFireVoice];
+            nextFireVoice = (nextFireVoice + 1) % fireVoices.Length;
+            voice.transform.position = position;
+            voice.spatialBlend = fireSpatialBlend;
+            voice.clip = fireClip;
+            voice.volume = fireVolume;
+            voice.pitch = SemitonesToPitch(semitones);
+            voice.Play();
         }
 
         private void ShowRay(Vector3 start, Vector3 end, bool hit)
