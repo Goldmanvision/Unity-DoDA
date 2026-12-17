@@ -1,0 +1,161 @@
+{
+  "schema": "doda.item_catalog",
+  "contractVersion": "2026-12-17.2",
+  "toolVersion": "0.1.0",
+  "generatedAtUtc": "2026-12-17T11:19:44.946682+00:00",
+  "runtimeImplemented": false,
+  "items": [
+    {
+      "itemId": "ITEM_TEST_JACKET",
+      "displayName": "Test Jacket",
+      "description": "Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.",
+      "footprintCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "footprintWidth": 2,
+      "footprintHeight": 2,
+      "canRotate": true,
+      "stackLimit": 1,
+      "wornCategory": "CLOTHING",
+      "beltSubcategory": null,
+      "capacityCells": 6,
+      "typedSlots": [],
+      "weaponId": null,
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "itemId": "ITEM_TEST_BELT",
+      "displayName": "Test Belt",
+      "description": "Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.",
+      "footprintCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "footprintWidth": 3,
+      "footprintHeight": 1,
+      "canRotate": true,
+      "stackLimit": 1,
+      "wornCategory": "BELT",
+      "beltSubcategory": null,
+      "capacityCells": 2,
+      "typedSlots": [],
+      "weaponId": null,
+      "sortOrder": 20,
+      "active": true
+    },
+    {
+      "itemId": "ITEM_TEST_BELT_POUCH",
+      "displayName": "Test Belt Pouch",
+      "description": "Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.",
+      "footprintCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "footprintWidth": 2,
+      "footprintHeight": 1,
+      "canRotate": true,
+      "stackLimit": 1,
+      "wornCategory": null,
+      "beltSubcategory": "POUCH",
+      "capacityCells": 4,
+      "typedSlots": [],
+      "weaponId": null,
+      "sortOrder": 30,
+      "active": true
+    },
+    {
+      "itemId": "ITEM_TEST_BANDAGE",
+      "displayName": "Test Bandage",
+      "description": "Placeholder fixture for Ticket 24 item 6. Names and numbers are not decided.",
+      "footprintCells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "footprintWidth": 1,
+      "footprintHeight": 1,
+      "canRotate": false,
+      "stackLimit": 5,
+      "wornCategory": null,
+      "beltSubcategory": null,
+      "capacityCells": 0,
+      "typedSlots": [],
+      "weaponId": null,
+      "sortOrder": 40,
+      "active": true
+    },
+    {
+      "itemId": "ITEM_BERETTA_M92",
+      "displayName": "Beretta M92",
+      "description": "Placeholder inventory item for the weapon WPN_BERETTA_M92. Inactive while the weapon is inactive.",
+      "footprintCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "footprintWidth": 2,
+      "footprintHeight": 1,
+      "canRotate": true,
+      "stackLimit": 1,
+      "wornCategory": null,
+      "beltSubcategory": null,
+      "capacityCells": 0,
+      "typedSlots": [],
+      "weaponId": "WPN_BERETTA_M92",
+      "sortOrder": 50,
+      "active": false
+    }
+  ],
+  "rules": {
+    "footprintCellsAreOneEdgeConnectedShape": true,
+    "stackLimitIsAtLeastOne": true,
+    "wornCategoryAndBeltSubcategoryComeFromEnumCatalog": true,
+    "heldOnlyWeaponsHaveNoItemRow": true,
+    "noWeightLimit": true,
+    "runtimeInventoryImplemented": false
+  },
+  "openItems": {
+    "ITEM-OPEN-01": "Final footprint and slot values, and the base capacity with nothing worn (GDD-949).",
+    "ITEM-OPEN-02": "The typed_slots text format (TYPE:count; ...) is a proposal and is not confirmed against GDD-947.",
+    "ITEM-OPEN-03": "The final lists of worn categories and belt sub-categories; the enum values are placeholders.",
+    "ITEM-OPEN-04": "Which weapon rows stay in the weapons catalog and the .38 revolver row (GDD-982)."
+  }
+}
