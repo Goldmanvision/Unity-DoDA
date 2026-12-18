@@ -52,6 +52,12 @@ namespace DoDA.TestRoom
 
         public event System.Action<FieldInputMode> ModeChanged;
 
+        // Ticket 26: the panel that owns UI mode. Panels name themselves when they ask for UI mode; Field mode clears it.
+        public const string OwnerTapline = "TAPLINE";
+        public const string OwnerFoimsX = "FOIMS-X";
+        public string UiOwner { get; private set; }
+        private InputAction foimsXAction;
+
         private bool FieldActive { get { return ready && Mode == FieldInputMode.Field; } }
 
         public Vector2 Move { get { return FieldActive ? moveAction.ReadValue<Vector2>() : Vector2.zero; } }
@@ -137,6 +143,9 @@ namespace DoDA.TestRoom
             {
                 playerMap.Enable();
                 toggleAction.performed += OnTogglePerformed;
+                foimsXAction = new InputAction("OpenFoimsX", InputActionType.Button, "<Keyboard>/f1");
+                foimsXAction.performed += OnFoimsXPerformed;
+                foimsXAction.Enable();
             }
             lookBlockedThroughFrame = Time.frameCount + 1;
             ApplyMode();
@@ -147,6 +156,13 @@ namespace DoDA.TestRoom
             if (ready)
             {
                 toggleAction.performed -= OnTogglePerformed;
+                if (foimsXAction != null)
+                {
+                    foimsXAction.performed -= OnFoimsXPerformed;
+                    foimsXAction.Disable();
+                    foimsXAction.Dispose();
+                    foimsXAction = null;
+                }
                 playerMap.Disable();
             }
             Cursor.lockState = CursorLockMode.None;
@@ -167,12 +183,24 @@ namespace DoDA.TestRoom
 
         private void OnTogglePerformed(InputAction.CallbackContext context)
         {
-            SetMode(Mode == FieldInputMode.Field ? FieldInputMode.UI : FieldInputMode.Field);
+            if (Mode == FieldInputMode.Field) SetMode(FieldInputMode.UI, OwnerTapline); else SetMode(FieldInputMode.Field, null);
+        }
+
+        private void OnFoimsXPerformed(InputAction.CallbackContext context)
+        {
+            if (Mode == FieldInputMode.Field) SetMode(FieldInputMode.UI, OwnerFoimsX);
+            else if (UiOwner == OwnerFoimsX) SetMode(FieldInputMode.Field, null);
         }
 
         public void SetMode(FieldInputMode mode)
         {
+            SetMode(mode, null);
+        }
+
+        public void SetMode(FieldInputMode mode, string owner)
+        {
             Mode = mode;
+            UiOwner = mode == FieldInputMode.UI ? owner : null;
             if (mode == FieldInputMode.Field) lookBlockedThroughFrame = Time.frameCount + 1;
             if (ModeChanged != null) ModeChanged(mode);
             ApplyMode();
@@ -185,7 +213,7 @@ namespace DoDA.TestRoom
             Cursor.visible = !field;
             if (modeLabel != null)
             {
-                modeLabel.text = field ? "FIELD  (hold RMB: aim | Tab: UI mode)" : "UI MODE  (Tab: field mode)";
+                modeLabel.text = field ? "FIELD  (hold RMB: aim | Tab: inventory | F1: FOIMS-X)" : "UI MODE  (Tab: field mode)";
             }
         }
     }

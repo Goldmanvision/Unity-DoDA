@@ -1,0 +1,8 @@
+.inv-label {
+    color: rgb(235, 235, 235);
+}
+
+.inv-title {
+    color: rgb(255, 255, 255);
+    margin-bottom: 4px;
+}

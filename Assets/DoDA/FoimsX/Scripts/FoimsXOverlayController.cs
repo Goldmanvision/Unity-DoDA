@@ -89,7 +89,7 @@ namespace DoDA.FoimsX
             TryBuildUi();
             if (!uiBuilt) { Debug.LogError("FOIMS-X overlay: UIDocument root not available."); return; }
             Acquire();
-            SetOverlayVisible(router != null && router.Mode == FieldInputMode.UI);
+            SetOverlayVisible(router != null && router.Mode == FieldInputMode.UI && router.UiOwner == FieldInputRouter.OwnerFoimsX);
         }
 
         private void OnDisable()
@@ -113,7 +113,7 @@ namespace DoDA.FoimsX
 
         private void OnModeChanged(FieldInputMode mode)
         {
-            SetOverlayVisible(mode == FieldInputMode.UI);
+            SetOverlayVisible(mode == FieldInputMode.UI && router != null && router.UiOwner == FieldInputRouter.OwnerFoimsX);
         }
 
         private void SetOverlayVisible(bool visible)
@@ -217,7 +217,7 @@ namespace DoDA.FoimsX
             workloadFill = AddBar(detailBox, "WORKLOAD", "fx-bar-workload", out workloadValue);
 
             VisualElement footer = AddBox(overlay, "fx-footer");
-            AddLabel(footer, "UP/DOWN FOCUS   PGUP/PGDN +-5   HOME/END   ENTER SELECT   BACKSPACE CLEAR   CLICK SELECT   TAB CLOSE", "fx-footer-text");
+            AddLabel(footer, "UP/DOWN FOCUS   PGUP/PGDN +-5   HOME/END   ENTER SELECT   BACKSPACE CLEAR   CLICK SELECT   TAB OR F1 CLOSE", "fx-footer-text");
             AddLabel(footer, "TEST: 1 VALID R1   2 EMPTY   3 BAD VERSION   4 MIXED TRIPLE   5 VALID R2   6 SORT", "fx-footer-text");
             footerDiag = AddLabel(footer, "", "fx-diag");
 

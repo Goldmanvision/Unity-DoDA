@@ -182,6 +182,119 @@ namespace DoDA.Gameplay
         }
 
         // Turns the entry one quarter turn, keeping its top-left corner, if it still fits.
+        // Same rotation, nearest placement whose footprint covers the given cell. Used for click-to-move.
+        public bool CanMove(InventoryEntry entry, int x, int y)
+        {
+            if (entry == null || !entries.Contains(entry))
+            {
+                return false;
+            }
+
+            ItemCell[] shape = ItemShape.Rotate(entry.Item.Cells, entry.Rotation);
+            return Fits(shape, x, y, Occupied(entry));
+        }
+
+        public bool TryFindMoveCovering(InventoryEntry entry, int cellX, int cellY, out int x, out int y)
+        {
+            x = 0;
+            y = 0;
+            if (entry == null || !entries.Contains(entry))
+            {
+                return false;
+            }
+
+            ItemCell[] shape = ItemShape.Rotate(entry.Item.Cells, entry.Rotation);
+            HashSet<int> used = Occupied(entry);
+            bool found = false;
+            int best = int.MaxValue;
+            foreach (ItemCell c in shape)
+            {
+                int tx = cellX - c.X;
+                int ty = cellY - c.Y;
+                if (!Fits(shape, tx, ty, used))
+                {
+                    continue;
+                }
+
+                int dist = Math.Abs(tx - entry.X) + Math.Abs(ty - entry.Y);
+                if (dist < best)
+                {
+                    best = dist;
+                    x = tx;
+                    y = ty;
+                    found = true;
+                }
+            }
+
+            return found;
+        }
+
+        // A deep copy: the same capacity and the same stacks in the same places and order. Used to preview changes.
+        public Inventory Clone()
+        {
+            Inventory copy = new Inventory(layout.Capacity);
+            foreach (InventoryEntry e in entries)
+            {
+                copy.entries.Add(new InventoryEntry(e.Item, e.Count, e.X, e.Y, e.Rotation));
+            }
+
+            return copy;
+        }
+
+        public bool TryMoveCovering(InventoryEntry entry, int cellX, int cellY)
+        {
+            int x;
+            int y;
+            if (!TryFindMoveCovering(entry, cellX, cellY, out x, out y))
+            {
+                return false;
+            }
+
+            entry.X = x;
+            entry.Y = y;
+            return true;
+        }
+
+        // Rotation fallback: the nearest placement of the turned shape that still covers one of the cells the entry holds now.
+        private bool TryShiftedRotation(InventoryEntry entry, ItemCell[] rotated)
+        {
+            HashSet<int> used = Occupied(entry);
+            bool found = false;
+            int bestX = 0;
+            int bestY = 0;
+            int best = int.MaxValue;
+            foreach (ItemCell current in CellsOf(entry))
+            {
+                foreach (ItemCell c in rotated)
+                {
+                    int tx = current.X - c.X;
+                    int ty = current.Y - c.Y;
+                    if (!Fits(rotated, tx, ty, used))
+                    {
+                        continue;
+                    }
+
+                    int dist = Math.Abs(tx - entry.X) + Math.Abs(ty - entry.Y);
+                    if (dist < best)
+                    {
+                        best = dist;
+                        bestX = tx;
+                        bestY = ty;
+                        found = true;
+                    }
+                }
+            }
+
+            if (!found)
+            {
+                return false;
+            }
+
+            entry.X = bestX;
+            entry.Y = bestY;
+            return true;
+        }
+
         public bool TryRotate(InventoryEntry entry)
         {
             if (entry == null || !entries.Contains(entry) || !entry.Item.CanRotate)
@@ -191,7 +304,7 @@ namespace DoDA.Gameplay
 
             int turns = (entry.Rotation + 1) % 4;
             ItemCell[] shape = ItemShape.Rotate(entry.Item.Cells, turns);
-            if (!Fits(shape, entry.X, entry.Y, Occupied(entry)))
+            if (!Fits(shape, entry.X, entry.Y, Occupied(entry)) && !TryShiftedRotation(entry, shape))
             {
                 return false;
             }
