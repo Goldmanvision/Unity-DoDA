@@ -42,6 +42,7 @@ namespace DoDA.TestRoom
         private InputAction leanRightAction;
         private InputAction attackAction;
         private InputAction interactAction;
+        private InputAction holsterAction;
         private readonly PressTimer crouchTimer = new PressTimer();
         private readonly PressTimer leanLeftTimer = new PressTimer();
         private readonly PressTimer leanRightTimer = new PressTimer();
@@ -82,6 +83,9 @@ namespace DoDA.TestRoom
 
         // Ticket 27: the Interact action (F) is the temporary pickup command until the Ticket 28 interaction system.
         public bool InteractPressed { get { return FieldActive && interactAction != null && interactAction.WasPressedThisFrame(); } }
+
+        // Ticket 28: the Holster action (H) toggles between empty hands and the weapon.
+        public bool HolsterPressed { get { return FieldActive && holsterAction != null && holsterAction.WasPressedThisFrame(); } }
 
         public Vector2 LookDelta
         {
@@ -137,6 +141,7 @@ namespace DoDA.TestRoom
             leanRightAction = Find("LeanRight");
             attackAction = Find("Attack");
             interactAction = playerMap.FindAction("Interact", false);
+            holsterAction = playerMap.FindAction("Holster", false);
             ready = moveAction != null && lookAction != null && aimAction != null && toggleAction != null
                 && sprintAction != null && crouchAction != null && proneAction != null && walkRunAction != null
                 && leanLeftAction != null && leanRightAction != null && attackAction != null;

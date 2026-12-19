@@ -47,6 +47,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Holster",
+                    "type": "Button",
+                    "id": "23011076-2223-452e-afd4-1eb8dc04e1e3",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Crouch",
                     "type": "Button",
                     "id": "27c5f898-bc57-4ee1-8800-db469aca5fe3",
@@ -496,6 +506,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "378b986e-337c-4d06-bc42-d6fac06b31b9",
+                    "path": "<Keyboard>/h",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Holster",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -40,11 +40,22 @@ namespace DoDA.TestRoom
         private float yFrac;
         private Color shown;
         private Vector2 screenPoint;
+        private Vector2 reachTarget;
+        private float reachAmount;
+        private bool reachLower;
 
         public HandSpriteLayout Layout
         {
             get { return layout; }
             set { if (value != null) layout = value; }
+        }
+
+        // Ticket 28: placeholder for the half-reach and the lower-and-rise. amount runs 0 to 1. targetScreen is in pixels, y up.
+        public void SetReach(Vector2 targetScreen, float amount, bool lower)
+        {
+            reachTarget = targetScreen;
+            reachAmount = Mathf.Clamp01(amount);
+            reachLower = lower;
         }
 
         // The circle center in screen pixels, y up, as used by Camera.ScreenPointToRay.
@@ -101,6 +112,16 @@ namespace DoDA.TestRoom
             cx = Mathf.Clamp(cx, 0f, Screen.width);
             float up = Mathf.Clamp(yFrac * Screen.height, 0f, Screen.height);
             cy = Screen.height - up;
+            if (reachAmount > 0f)
+            {
+                if (reachLower) cy += reachAmount * Screen.height * 0.35f;
+                else
+                {
+                    float f = reachAmount * 0.5f;
+                    cx = Mathf.Lerp(cx, reachTarget.x, f);
+                    cy = Mathf.Lerp(cy, Screen.height - reachTarget.y, f);
+                }
+            }
         }
 
         private char Letter()

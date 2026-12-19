@@ -19,15 +19,14 @@ namespace DoDA.TestRoom
 
         private InventoryFixtureData fixture;
         private Loadout loadout;
-        private ReticleAim reticle;
         private Transform ownerRoot;
-        private readonly RaycastHit[] buffer = new RaycastHit[32];
         private string message = string.Empty;
         private float messageUntil;
 
         public bool AutoDropOnCapacityLoss { get { return autoDropOnCapacityLoss; } }
         public InventoryFixtureData Fixture { get { Ensure(); return fixture; } }
         public Loadout Loadout { get { Ensure(); return loadout; } }
+        public float Reach { get { return reach; } }
 
         private void Ensure()
         {
@@ -44,7 +43,6 @@ namespace DoDA.TestRoom
         private void Start()
         {
             if (router == null) router = FindFirstObjectByType<FieldInputRouter>();
-            reticle = FindFirstObjectByType<ReticleAim>();
             TestRoomPlayerMover mover = FindFirstObjectByType<TestRoomPlayerMover>();
             if (mover != null) ownerRoot = mover.transform;
             if (spawnTestItems) SpawnTestItems();
@@ -69,39 +67,16 @@ namespace DoDA.TestRoom
             }
         }
 
-        private void Update()
-        {
-            if (router != null && router.InteractPressed) TryPickup();
-        }
-
         private void Say(string text)
         {
             message = text;
             messageUntil = Time.time + 2.5f;
         }
 
-        private void TryPickup()
+        // Ticket 28: called by WorldItem when the interaction system picks it up.
+        public void PickUp(WorldItem found)
         {
             Ensure();
-            Camera cam = Camera.main;
-            if (cam == null) return;
-            Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-            if (router.AimHeld && reticle != null) ray = cam.ScreenPointToRay(reticle.ReticleScreenPoint);
-            int n = Physics.RaycastNonAlloc(ray, buffer, reach, ~0, QueryTriggerInteraction.Ignore);
-            float best = float.MaxValue;
-            WorldItem found = null;
-            for (int i = 0; i < n; i++)
-            {
-                Collider c = buffer[i].collider;
-                if (c == null) continue;
-                if (ownerRoot != null && c.transform.IsChildOf(ownerRoot)) continue;
-                if (buffer[i].distance < best)
-                {
-                    best = buffer[i].distance;
-                    found = c.GetComponentInParent<WorldItem>();
-                }
-            }
-
             if (found == null || found.Item == null) { Say("Nothing to pick up within reach."); return; }
             int requested = found.Count;
             int notPlaced = loadout.Grid.Add(found.Item, requested);

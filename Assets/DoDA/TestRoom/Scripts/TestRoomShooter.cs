@@ -57,6 +57,8 @@ namespace DoDA.TestRoom
         public LastHitRecord LastHit { get { return records.LastHit; } }
         public HandSide ActiveHand { get { return hands.Current; } }
         public bool HandCentered { get; private set; }
+        // Ticket 28: when this returns true the Fire press is ignored (holstered hands).
+        public System.Func<bool> FireBlocker { get; set; }
         public bool TipToeNow { get { return mover != null && mover.TipToeActive; } }
         public float CenterBand { get { return settings.handSwitchBandFraction; } }
 
@@ -82,7 +84,9 @@ namespace DoDA.TestRoom
             UpdateRayLine();
             if (input == null || shotCamera == null) return;
             UpdateHand();
-            if (!gate.TryFire(input.FirePressed, Time.time, settings.minIntervalSeconds)) return;
+            bool pressed = input.FirePressed;
+            if (pressed && FireBlocker != null && FireBlocker()) pressed = false;
+            if (!gate.TryFire(pressed, Time.time, settings.minIntervalSeconds)) return;
             Fire();
         }
 
