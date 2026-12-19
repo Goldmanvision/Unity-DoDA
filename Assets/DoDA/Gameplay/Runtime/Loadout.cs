@@ -52,6 +52,26 @@ namespace DoDA.Gameplay
             get { return BaseCapacity + WornCapacity; }
         }
 
+        // Ticket 29: kilograms carried (grid entries times count, plus worn items). Information only; there is no weight limit.
+        public float TotalWeightKg
+        {
+            get
+            {
+                float total = 0f;
+                foreach (InventoryEntry e in Grid.Entries)
+                {
+                    total += e.Item.WeightKg * e.Count;
+                }
+
+                foreach (KeyValuePair<string, ItemDefinition> w in WornItems())
+                {
+                    total += w.Value.WeightKg;
+                }
+
+                return total;
+            }
+        }
+
         public static string SlotKeyOf(ItemDefinition def)
         {
             if (def == null)

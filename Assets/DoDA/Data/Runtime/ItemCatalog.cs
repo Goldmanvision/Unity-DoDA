@@ -36,6 +36,8 @@ namespace DoDA.Data
         public string weaponId;
         public int sortOrder;
         public bool active;
+        public float weightKg;
+        public string roseEvidenceId;
     }
 
     [Serializable]
@@ -75,7 +77,7 @@ namespace DoDA.Data
         public ItemDefinition(
             string id, string displayName, string description, ItemCell[] cells, int width, int height,
             bool canRotate, int stackLimit, string wornCategory, string beltSubcategory, int capacityCells,
-            ItemSlot[] typedSlots, string weaponId, int sortOrder)
+            ItemSlot[] typedSlots, string weaponId, int sortOrder, float weightKg = 0f, string roseEvidenceId = null)
         {
             Id = id;
             DisplayName = displayName;
@@ -91,6 +93,8 @@ namespace DoDA.Data
             TypedSlots = typedSlots;
             WeaponId = weaponId;
             SortOrder = sortOrder;
+            WeightKg = weightKg;
+            RoseEvidenceId = roseEvidenceId;
         }
 
         public string Id { get; private set; }
@@ -107,12 +111,16 @@ namespace DoDA.Data
         public IReadOnlyList<ItemSlot> TypedSlots { get; private set; }
         public string WeaponId { get; private set; }
         public int SortOrder { get; private set; }
+        // Ticket 29: kilograms. Information only; there is no weight limit.
+        public float WeightKg { get; private set; }
+        // Ticket 29: the ROSE evidence type this item represents, or null.
+        public string RoseEvidenceId { get; private set; }
     }
 
     public sealed class ItemCatalog
     {
         public const string ExpectedSchema = "doda.item_catalog";
-        public const string ExpectedContractVersion = "2026-12-17.2";
+        public const string ExpectedContractVersion = "2026-12-19.1";
         private const int MaxReportedProblems = 8;
 
         private readonly List<ItemDefinition> items = new List<ItemDefinition>();
@@ -198,6 +206,11 @@ namespace DoDA.Data
                 problems.Add(label + " has a negative capacityCells");
             }
 
+            if (e.weightKg < 0f || float.IsNaN(e.weightKg))
+            {
+                problems.Add(label + " has a negative or invalid weightKg");
+            }
+
             List<ItemSlot> slots = new List<ItemSlot>();
             if (e.typedSlots != null)
             {
@@ -225,7 +238,8 @@ namespace DoDA.Data
                 string.IsNullOrEmpty(e.beltSubcategory) ? null : e.beltSubcategory,
                 e.capacityCells, slots.ToArray(),
                 string.IsNullOrEmpty(e.weaponId) ? null : e.weaponId,
-                e.sortOrder);
+                e.sortOrder, e.weightKg,
+                string.IsNullOrEmpty(e.roseEvidenceId) ? null : e.roseEvidenceId);
         }
 
         public static bool TryParse(string json, out ItemCatalog catalog, out string message)

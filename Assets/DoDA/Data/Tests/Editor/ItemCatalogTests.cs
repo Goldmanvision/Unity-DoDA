@@ -23,7 +23,7 @@ namespace DoDA.Data.Tests
 
         private static string Catalog(params string[] items)
         {
-            return "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-17.2\",\"items\":[" + string.Join(",", items) + "]}";
+            return "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-19.1\",\"items\":[" + string.Join(",", items) + "]}";
         }
 
         private static void AssertFails(string json, string expectedText)
@@ -77,7 +77,7 @@ namespace DoDA.Data.Tests
         {
             ItemCatalog catalog;
             string message;
-            string json = "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-17.2\",\"items\":[{\"itemId\":\"ITEM_H\",\"displayName\":\"Holster\","
+            string json = "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-19.1\",\"items\":[{\"itemId\":\"ITEM_H\",\"displayName\":\"Holster\","
                 + "\"description\":\"\",\"footprintCells\":" + OneCell + ",\"canRotate\":false,\"stackLimit\":1,\"wornCategory\":\"BELT\","
                 + "\"beltSubcategory\":\"HOLSTER\",\"capacityCells\":3,\"typedSlots\":[{\"slotType\":\"HOLSTER\",\"count\":1}],"
                 + "\"weaponId\":\"WPN_X\",\"sortOrder\":1,\"active\":true}]}";
@@ -105,7 +105,7 @@ namespace DoDA.Data.Tests
         [Test]
         public void WrongSchema_Fails()
         {
-            AssertFails("{\"schema\":\"doda.other\",\"contractVersion\":\"2026-12-17.2\",\"items\":[]}", "doda.item_catalog");
+            AssertFails("{\"schema\":\"doda.other\",\"contractVersion\":\"2026-12-19.1\",\"items\":[]}", "doda.item_catalog");
         }
 
         [Test]
@@ -248,6 +248,19 @@ namespace DoDA.Data.Tests
             ItemCatalog catalog = ItemCatalogLoader.Load(path, out message);
             Assert.IsNotNull(catalog, message);
             Assert.Greater(catalog.Items.Count, 0);
+        }
+
+        [Test]
+        public void WeightKgAndRoseEvidenceIdParse()
+        {
+            string json = "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-19.1\",\"items\":[{\"itemId\":\"ITEM_W\",\"displayName\":\"W\",\"description\":\"\",\"footprintCells\":[{\"x\":0,\"y\":0}],\"footprintWidth\":1,\"footprintHeight\":1,\"canRotate\":false,\"stackLimit\":1,\"capacityCells\":0,\"typedSlots\":[],\"sortOrder\":1,\"weightKg\":0.7,\"roseEvidenceId\":\"EVI_X\",\"active\":true}]}";
+            ItemCatalog catalog;
+            string message;
+            Assert.IsTrue(ItemCatalog.TryParse(json, out catalog, out message), message);
+            ItemDefinition def;
+            Assert.IsTrue(catalog.TryGetItem("ITEM_W", out def));
+            Assert.AreEqual(0.7f, def.WeightKg, 0.0001f);
+            Assert.AreEqual("EVI_X", def.RoseEvidenceId);
         }
     }
 }

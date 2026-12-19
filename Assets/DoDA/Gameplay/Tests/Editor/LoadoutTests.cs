@@ -179,5 +179,30 @@ namespace DoDA.Gameplay.Tests
             Assert.IsNull(lo.WornIn("CLOTHING"));
             Assert.AreEqual("JACKET", copy.WornIn("CLOTHING").Id);
         }
+
+        [Test]
+        public void TotalWeightKg_SumsGridAndWornItems()
+        {
+            ItemCell[] one = new ItemCell[] { new ItemCell(0, 0) };
+            ItemDefinition jacket = new ItemDefinition("W_JACKET", "W_JACKET", string.Empty, one, 1, 1, false, 1, "CLOTHING", null, 4, new ItemSlot[0], null, 0, 1.5f);
+            ItemDefinition pill = new ItemDefinition("W_PILL", "W_PILL", string.Empty, one, 1, 1, false, 5, null, null, 0, new ItemSlot[0], null, 0, 0.25f);
+            Loadout loadout = new Loadout(4);
+            loadout.Grid.Add(pill, 3);
+            Assert.AreEqual(0.75f, loadout.TotalWeightKg, 0.0001f);
+            loadout.Grid.Add(jacket, 1);
+            InventoryEntry entry = null;
+            foreach (InventoryEntry e in loadout.Grid.Entries)
+            {
+                if (e.Item.Id == "W_JACKET")
+                {
+                    entry = e;
+                }
+            }
+
+            Assert.IsNotNull(entry);
+            LoadoutResult r = loadout.Wear(entry);
+            Assert.IsTrue(r.Ok, r.Message);
+            Assert.AreEqual(2.25f, loadout.TotalWeightKg, 0.0001f);
+        }
     }
 }

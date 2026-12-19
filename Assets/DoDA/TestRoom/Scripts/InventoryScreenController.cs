@@ -501,7 +501,8 @@ namespace DoDA.TestRoom
             }
 
             capacityLabel.text = "Capacity " + loadout.TotalCapacity + " (base " + loadout.BaseCapacity + " + worn " + loadout.WornCapacity
-                + ")   grid " + layout.Width + " x " + layout.Rows;
+                + ")   grid " + layout.Width + " x " + layout.Rows
+                + "\nCarried weight " + loadout.TotalWeightKg.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " kg (no limit)";
             if (selected == null)
             {
                 selectedLabel.text = "Selected: none";

@@ -20,7 +20,7 @@ namespace DoDA.TestRoom
             go.transform.SetPositionAndRotation(position, rotation);
             go.transform.localScale = new Vector3(w, ThicknessMeters, h);
             Rigidbody body = go.AddComponent<Rigidbody>();
-            body.mass = 1f;
+            body.mass = Mathf.Max(def.WeightKg * Mathf.Max(1, count), 0.01f); // Ticket 29: mass from item weight in kilograms
             Renderer r = go.GetComponent<Renderer>();
             if (r != null) r.material.color = color;
             WorldItem item = go.AddComponent<WorldItem>();

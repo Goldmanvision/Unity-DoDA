@@ -121,7 +121,7 @@ namespace DoDA.TestRoom
 
                 ItemDefinition def = new ItemDefinition(e.itemId, e.displayName, e.description, cells,
                     ItemShape.Width(cells), ItemShape.Height(cells), e.canRotate, Mathf.Max(1, e.stackLimit),
-                    e.wornCategory, e.beltSubcategory, e.capacityCells, slots.ToArray(), e.weaponId, e.sortOrder);
+                    e.wornCategory, e.beltSubcategory, e.capacityCells, slots.ToArray(), e.weaponId, e.sortOrder, e.weightKg, e.roseEvidenceId);
                 Color color;
                 if (!known.TryGetValue(e.itemId, out color))
                 {
