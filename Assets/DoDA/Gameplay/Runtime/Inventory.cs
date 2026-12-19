@@ -39,6 +39,17 @@ namespace DoDA.Gameplay
             layout = InventoryGridLayout.Create(capacity);
         }
 
+        // Ticket 30: an inventory with a given layout, such as an exact rectangle for a vase return grid.
+        public Inventory(InventoryGridLayout layout)
+        {
+            if (layout == null)
+            {
+                throw new ArgumentNullException("layout");
+            }
+
+            this.layout = layout;
+        }
+
         public InventoryGridLayout Layout
         {
             get { return layout; }
@@ -232,7 +243,7 @@ namespace DoDA.Gameplay
         // A deep copy: the same capacity and the same stacks in the same places and order. Used to preview changes.
         public Inventory Clone()
         {
-            Inventory copy = new Inventory(layout.Capacity);
+            Inventory copy = new Inventory(layout);
             foreach (InventoryEntry e in entries)
             {
                 copy.entries.Add(new InventoryEntry(e.Item, e.Count, e.X, e.Y, e.Rotation));

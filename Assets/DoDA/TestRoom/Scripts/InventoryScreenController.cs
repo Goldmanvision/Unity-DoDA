@@ -303,7 +303,7 @@ namespace DoDA.TestRoom
                 swatch.style.width = 14f;
                 swatch.style.height = 14f;
                 swatch.style.marginRight = 6f;
-                swatch.style.backgroundColor = fixture.ColorFor(def.Id);
+                swatch.style.backgroundColor = RoseReturnSystem.ColorFor(fixture, def);
                 row.Add(swatch);
                 row.Add(MakeLabel(def.DisplayName + " (" + def.Cells.Count + (def.Cells.Count == 1 ? " cell)" : " cells)"), 11, false));
                 side.Add(row);
@@ -386,7 +386,7 @@ namespace DoDA.TestRoom
             for (int i = 0; i < onFloor.Count; i++)
             {
                 KeyValuePair<ItemDefinition, int> p = onFloor[i];
-                WorldItems.DropInFront(cam, p.Key, p.Value, fixture.ColorFor(p.Key.Id), i);
+                WorldItems.DropInFront(cam, p.Key, p.Value, RoseReturnSystem.ColorFor(fixture, p.Key), i);
             }
 
             lastDropText = "Last dropped to the world: " + DroppedText(onFloor);
@@ -438,7 +438,7 @@ namespace DoDA.TestRoom
             {
                 InventoryEntry captured = entry;
                 bool isSelected = ReferenceEquals(entry, selected);
-                Color baseColor = fixture.ColorFor(entry.Item.Id);
+                Color baseColor = RoseReturnSystem.ColorFor(fixture, entry.Item);
                 Color fill = isSelected ? Color.Lerp(baseColor, Color.white, 0.35f) : baseColor;
                 ItemCell[] cells = inventory.CellsOf(entry);
                 for (int i = 0; i < cells.Length; i++)
@@ -488,7 +488,7 @@ namespace DoDA.TestRoom
                 swatch.style.width = 14f;
                 swatch.style.height = 14f;
                 swatch.style.marginRight = 6f;
-                swatch.style.backgroundColor = fixture.ColorFor(def.Id);
+                swatch.style.backgroundColor = RoseReturnSystem.ColorFor(fixture, def);
                 row.Add(swatch);
                 Label name = MakeLabel(SlotName(key) + ": " + def.DisplayName + " (+" + def.CapacityCells + ")", 11, false);
                 name.style.flexGrow = 1f;

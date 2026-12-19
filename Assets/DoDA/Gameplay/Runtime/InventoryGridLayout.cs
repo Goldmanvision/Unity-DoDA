@@ -76,6 +76,27 @@ namespace DoDA.Gameplay
             return new InventoryGridLayout(capacity, width, rows, cells);
         }
 
+        // Ticket 30: a full rectangle of enabled cells, used by the vase return grids. The capacity is width times rows.
+        public static InventoryGridLayout CreateRect(int width, int rows)
+        {
+            if (width < 1)
+            {
+                throw new ArgumentOutOfRangeException("width");
+            }
+
+            if (rows < 1)
+            {
+                throw new ArgumentOutOfRangeException("rows");
+            }
+
+            bool[] cells = new bool[width * rows];
+            for (int i = 0; i < cells.Length; i++)
+            {
+                cells[i] = true;
+            }
+
+            return new InventoryGridLayout(width * rows, width, rows, cells);
+        }
         public bool IsEnabled(int x, int y)
         {
             if (x < 0 || y < 0 || x >= Width || y >= Rows)
