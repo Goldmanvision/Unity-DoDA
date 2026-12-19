@@ -33,6 +33,8 @@ namespace DoDA.TestRoom
         [SerializeField] private Color leftColor = new Color(0.35f, 0.6f, 0.95f, 0.5f);
         [SerializeField] private Color rightColor = new Color(0.95f, 0.6f, 0.2f, 0.5f);
         [SerializeField] private Color centerColor = new Color(0.45f, 0.8f, 0.45f, 0.5f);
+        [Tooltip("Color of the circle while the hand is empty in the occupied-hand sequence (letter E).")]
+        [SerializeField] private Color emptyColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
 
         private Texture2D disc;
         private GUIStyle letterStyle;
@@ -43,6 +45,7 @@ namespace DoDA.TestRoom
         private Vector2 reachTarget;
         private float reachAmount;
         private bool reachLower;
+        private bool reachEmpty;
 
         public HandSpriteLayout Layout
         {
@@ -51,11 +54,12 @@ namespace DoDA.TestRoom
         }
 
         // Ticket 28: placeholder for the half-reach and the lower-and-rise. amount runs 0 to 1. targetScreen is in pixels, y up.
-        public void SetReach(Vector2 targetScreen, float amount, bool lower)
+        public void SetReach(Vector2 targetScreen, float amount, bool lower, bool empty = false)
         {
             reachTarget = targetScreen;
             reachAmount = Mathf.Clamp01(amount);
             reachLower = lower;
+            reachEmpty = empty;
         }
 
         // The circle center in screen pixels, y up, as used by Camera.ScreenPointToRay.
@@ -126,6 +130,7 @@ namespace DoDA.TestRoom
 
         private char Letter()
         {
+            if (reachEmpty) return 'E';
             if (shooter == null || shooter.HandCentered) return 'C';
             return shooter.ActiveHand == HandSide.Left ? 'L' : 'R';
         }
@@ -133,6 +138,7 @@ namespace DoDA.TestRoom
         private Color StateColor()
         {
             char l = Letter();
+            if (l == 'E') return emptyColor;
             if (l == 'L') return leftColor;
             if (l == 'R') return rightColor;
             return centerColor;

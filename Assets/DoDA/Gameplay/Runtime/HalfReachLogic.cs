@@ -2,14 +2,20 @@ using System;
 
 namespace DoDA.Gameplay
 {
-    public enum ReachPhase { Idle, Out, Back }
+    // Reach and Back belong to the empty-hand reach. Lower, RaiseEmpty, LowerNew and RaiseHeld are the four steps
+    // of the occupied-hand sequence.
+    public enum ReachPhase { Idle, Out, Back, Lower, RaiseEmpty, LowerNew, RaiseHeld }
 
-    // Reach: the empty hand reaches out half-way. LowerRise: the full hand lowers and rises empty.
+    // Reach: the empty hand reaches out half-way. LowerRise: the occupied hand plays the four-step sequence.
     public enum ReachStyle { Reach, LowerRise }
 
-    // Ticket 28: the timing rules of the half-reach placeholder animation. Amount runs 0 to 1, where 1 is the peak
-    // (the half-way point of the reach, or the lowest point of the hand). The peak is signaled once per start,
-    // so the interaction happens once even when the animation repeats. Looking away or firing stops the repeat.
+    // Ticket 28: the timing rules of the half-reach placeholder animation. Amount runs 0 to 1.
+    // Reach: 1 is the half-way point of the reach. The peak is signaled once per start. Looking away or firing stops the repeat.
+    // LowerRise (owner decision, December 19, 2026), four steps, where Amount 1 is the lowest point of the hand:
+    //   1 Lower: the held item is put away. 2 RaiseEmpty: the empty hand rises, and the interaction is signaled at the top.
+    //   3 LowerNew: the new item is put away. 4 RaiseHeld: the hand rises with what it held before.
+    // Looking away before the interaction reverses to RaiseHeld. After the interaction the sequence always plays through.
+    // Firing is ignored by the sequence, and BlocksFire tells the shooter to hold fire while it plays. The sequence never repeats.
     public sealed class HalfReachLogic
     {
         private readonly float outSeconds;
@@ -23,6 +29,8 @@ namespace DoDA.Gameplay
         public float Amount { get; private set; }
         public int Cycles { get; private set; }
         public bool Active { get { return Phase != ReachPhase.Idle; } }
+        public bool HandEmpty { get { return Phase == ReachPhase.RaiseEmpty || Phase == ReachPhase.LowerNew; } }
+        public bool BlocksFire { get { return Active && Style == ReachStyle.LowerRise; } }
 
         public HalfReachLogic(float outSeconds, float backSeconds)
         {
@@ -34,8 +42,8 @@ namespace DoDA.Gameplay
         {
             if (Active) return;
             Style = style;
-            this.repeat = repeat;
-            Phase = ReachPhase.Out;
+            this.repeat = repeat && style == ReachStyle.Reach;
+            Phase = style == ReachStyle.LowerRise ? ReachPhase.Lower : ReachPhase.Out;
             Amount = 0f;
             Cycles = 1;
             peakSignaled = false;
@@ -53,42 +61,85 @@ namespace DoDA.Gameplay
         {
             repeat = false;
             if (Phase == ReachPhase.Out) Phase = ReachPhase.Back;
+            else if ((Phase == ReachPhase.Lower || Phase == ReachPhase.RaiseEmpty) && !peakSignaled) Phase = ReachPhase.RaiseHeld;
         }
 
         public void Update(float dt, bool targetValid, bool fired)
         {
             if (!Active) return;
-            if (fired || !targetValid) Cancel();
-            if (Phase == ReachPhase.Out)
+            if (Style == ReachStyle.Reach)
             {
-                Amount += dt / outSeconds;
-                if (Amount >= 1f)
-                {
-                    Amount = 1f;
-                    Phase = ReachPhase.Back;
-                    if (!peakSignaled)
+                if (fired || !targetValid) Cancel();
+            }
+            else if (!targetValid && !peakSignaled)
+            {
+                Cancel();
+            }
+            switch (Phase)
+            {
+                case ReachPhase.Out:
+                    Amount += dt / outSeconds;
+                    if (Amount >= 1f)
                     {
+                        Amount = 1f;
+                        Phase = ReachPhase.Back;
+                        if (!peakSignaled)
+                        {
+                            peakSignaled = true;
+                            peakPending = true;
+                        }
+                    }
+                    break;
+                case ReachPhase.Back:
+                    Amount -= dt / backSeconds;
+                    if (Amount <= 0f)
+                    {
+                        Amount = 0f;
+                        if (repeat)
+                        {
+                            Phase = ReachPhase.Out;
+                            Cycles++;
+                        }
+                        else
+                        {
+                            Phase = ReachPhase.Idle;
+                        }
+                    }
+                    break;
+                case ReachPhase.Lower:
+                    Amount += dt / backSeconds;
+                    if (Amount >= 1f)
+                    {
+                        Amount = 1f;
+                        Phase = ReachPhase.RaiseEmpty;
+                    }
+                    break;
+                case ReachPhase.RaiseEmpty:
+                    Amount -= dt / outSeconds;
+                    if (Amount <= 0f)
+                    {
+                        Amount = 0f;
+                        Phase = ReachPhase.LowerNew;
                         peakSignaled = true;
                         peakPending = true;
                     }
-                }
-            }
-            else
-            {
-                Amount -= dt / backSeconds;
-                if (Amount <= 0f)
-                {
-                    Amount = 0f;
-                    if (repeat)
+                    break;
+                case ReachPhase.LowerNew:
+                    Amount += dt / backSeconds;
+                    if (Amount >= 1f)
                     {
-                        Phase = ReachPhase.Out;
-                        Cycles++;
+                        Amount = 1f;
+                        Phase = ReachPhase.RaiseHeld;
                     }
-                    else
+                    break;
+                case ReachPhase.RaiseHeld:
+                    Amount -= dt / outSeconds;
+                    if (Amount <= 0f)
                     {
+                        Amount = 0f;
                         Phase = ReachPhase.Idle;
                     }
-                }
+                    break;
             }
         }
     }

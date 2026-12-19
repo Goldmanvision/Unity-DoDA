@@ -7,7 +7,7 @@ namespace DoDA.TestRoom
 
     // Ticket 28: the interaction system. F, or a left click while aiming with empty hands, interacts with what the player looks at.
     // H toggles holstered (empty hands) and weapon out. A left click fires only while the weapon is out.
-    // The hand circle plays a placeholder half-reach (empty hands) or lower-and-rise (hands occupied) animation.
+    // The hand circle plays a placeholder half-reach (empty hands) or four-step put-away, empty grab, put-away and raise (hands occupied) animation.
     // It creates itself when a scene with a FieldInputRouter starts. Add it to an object yourself to keep Inspector changes.
     public sealed class PlayerInteraction : MonoBehaviour
     {
@@ -78,7 +78,7 @@ namespace DoDA.TestRoom
 
         private bool BlockFire()
         {
-            return holstered;
+            return holstered || (logic != null && logic.BlocksFire);
         }
 
         private void Say(string text)
@@ -122,13 +122,14 @@ namespace DoDA.TestRoom
                 if (!logic.Active && press && hasTarget)
                 {
                     pending = target;
-                    logic.Start(style, style == ReachStyle.LowerRise);
+                    // Owner decision, December 19, 2026: one lower-and-rise (or reach) per press. It no longer repeats while the player keeps looking at the target.
+                    logic.Start(style, false);
                 }
             }
             else
             {
                 if (press && hasTarget) target.Interact(this);
-                if (!logic.Active && hasTarget && !hintSuppressed) logic.Start(style, true);
+                if (!logic.Active && hasTarget && !hintSuppressed && (style == ReachStyle.Reach || press)) logic.Start(style, true);
             }
 
             bool valid = hasTarget && (trigger == ReachTrigger.WhileLooking || ReferenceEquals(target, pending));
@@ -139,7 +140,7 @@ namespace DoDA.TestRoom
                 p.Interact(this);
             }
             if (!logic.Active) pending = null;
-            if (indicator != null) indicator.SetReach(targetScreen, logic.Amount, logic.Style == ReachStyle.LowerRise);
+            if (indicator != null) indicator.SetReach(targetScreen, logic.Amount, logic.Style == ReachStyle.LowerRise, logic.HandEmpty);
         }
 
         private IInteractable FindTarget(Camera cam)
