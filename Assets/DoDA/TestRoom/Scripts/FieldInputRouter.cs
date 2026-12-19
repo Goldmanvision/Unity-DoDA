@@ -41,6 +41,7 @@ namespace DoDA.TestRoom
         private InputAction leanLeftAction;
         private InputAction leanRightAction;
         private InputAction attackAction;
+        private InputAction interactAction;
         private readonly PressTimer crouchTimer = new PressTimer();
         private readonly PressTimer leanLeftTimer = new PressTimer();
         private readonly PressTimer leanRightTimer = new PressTimer();
@@ -78,6 +79,9 @@ namespace DoDA.TestRoom
 
         // Ticket 23: the Attack action (left mouse) is the placeholder Fire input; a shot needs a new press.
         public bool FirePressed { get { return FieldActive && attackAction.WasPressedThisFrame(); } }
+
+        // Ticket 27: the Interact action (F) is the temporary pickup command until the Ticket 28 interaction system.
+        public bool InteractPressed { get { return FieldActive && interactAction != null && interactAction.WasPressedThisFrame(); } }
 
         public Vector2 LookDelta
         {
@@ -132,6 +136,7 @@ namespace DoDA.TestRoom
             leanLeftAction = Find("LeanLeft");
             leanRightAction = Find("LeanRight");
             attackAction = Find("Attack");
+            interactAction = playerMap.FindAction("Interact", false);
             ready = moveAction != null && lookAction != null && aimAction != null && toggleAction != null
                 && sprintAction != null && crouchAction != null && proneAction != null && walkRunAction != null
                 && leanLeftAction != null && leanRightAction != null && attackAction != null;

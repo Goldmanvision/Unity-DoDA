@@ -22,7 +22,8 @@ namespace DoDA.TestRoom
         private UIDocument document;
         private InputAction rotateAction;
         private InventoryFixtureData fixture;
-        private Loadout loadout;
+        private PlayerInventory player;
+        private Loadout loadout { get { return player.Loadout; } }
         private readonly List<KeyValuePair<ItemDefinition, int>> onFloor = new List<KeyValuePair<ItemDefinition, int>>();
         private InventoryEntry selected;
         private string message = string.Empty;
@@ -49,7 +50,9 @@ namespace DoDA.TestRoom
         private void Awake()
         {
             document = GetComponent<UIDocument>();
-            fixture = InventoryFixtureData.Build();
+            player = FindFirstObjectByType<PlayerInventory>();
+            if (player == null) player = gameObject.AddComponent<PlayerInventory>();
+            fixture = player.Fixture;
             ResetInventory();
             rotateAction = new InputAction("InventoryRotate", InputActionType.Button, "<Keyboard>/r");
             rotateAction.performed += ctx => RotateSelected();
@@ -115,7 +118,7 @@ namespace DoDA.TestRoom
 
         private void ResetInventory()
         {
-            loadout = new Loadout(InventoryFixtureData.Capacity);
+            player.ResetLoadout();
             onFloor.Clear();
             selected = null;
             dragEntry = null;
@@ -286,6 +289,7 @@ namespace DoDA.TestRoom
             onFloorLabel = MakeLabel(string.Empty, 12, false);
             onFloorLabel.style.marginTop = 4f;
             side.Add(onFloorLabel);
+            side.Add(MakeButton("Drop selected", DropSelected));
 
             Label legendTitle = MakeLabel("Items in the fixture", 12, true);
             legendTitle.style.marginTop = 8f;
@@ -371,8 +375,38 @@ namespace DoDA.TestRoom
             return string.Join(", ", parts.ToArray());
         }
 
+                private string lastDropText = "On the floor: nothing dropped yet";
+
+        // Ticket 27: items that did not fit are spawned as physics props in front of the player.
+        private void FlushFloor()
+        {
+            if (onFloor.Count == 0) return;
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            for (int i = 0; i < onFloor.Count; i++)
+            {
+                KeyValuePair<ItemDefinition, int> p = onFloor[i];
+                WorldItems.DropInFront(cam, p.Key, p.Value, fixture.ColorFor(p.Key.Id), i);
+            }
+
+            lastDropText = "Last dropped to the world: " + DroppedText(onFloor);
+            onFloor.Clear();
+        }
+
+        private void DropSelected()
+        {
+            if (selected == null || !ContainsEntry(selected)) { SetMessage("Select an item in the grid first."); Redraw(); return; }
+            InventoryEntry entry = selected;
+            if (!inventory.Remove(entry)) { SetMessage("That item could not be removed."); Redraw(); return; }
+            onFloor.Add(new KeyValuePair<ItemDefinition, int>(entry.Item, entry.Count));
+            selected = null;
+            SetMessage("Dropped " + entry.Count + " x " + entry.Item.DisplayName + " in front of you.");
+            Redraw();
+        }
+
         private void Redraw()
         {
+            FlushFloor();
             if (!uiBuilt) return;
             if (selected != null && !ContainsEntry(selected)) selected = null;
             if (dragEntry != null && !ContainsEntry(dragEntry)) { dragEntry = null; dragging = false; }
@@ -479,7 +513,7 @@ namespace DoDA.TestRoom
             }
 
             messageLabel.text = message;
-            onFloorLabel.text = onFloor.Count == 0 ? "On the floor: nothing" : "On the floor: " + DroppedText(onFloor);
+            onFloorLabel.text = lastDropText;
         }
 
         private void OnEntryPressed(InventoryEntry entry, int cellX, int cellY, int pointerId)
@@ -649,7 +683,7 @@ namespace DoDA.TestRoom
             InventoryEntry entry = selected;
             LoadoutResult preview = loadout.PreviewWear(entry);
             if (!preview.Ok) { SetMessage(preview.Message); Redraw(); return; }
-            if (preview.Dropped.Count == 0) { Finish(loadout.Wear(entry)); return; }
+            if (!OverflowPolicy.NeedsPrompt(player.AutoDropOnCapacityLoss, preview.Dropped.Count)) { Finish(loadout.Wear(entry)); return; }
             ShowConfirm("Wearing " + entry.Item.DisplayName + " leaves no room for: " + DroppedText(preview.Dropped) + ". They would be dropped on the floor.",
                 () => Finish(loadout.Wear(entry)));
         }
@@ -660,7 +694,7 @@ namespace DoDA.TestRoom
             LoadoutResult preview = loadout.PreviewUnequip(key);
             if (!preview.Ok) { SetMessage(preview.Message); Redraw(); return; }
             ItemDefinition def = loadout.WornIn(key);
-            if (preview.Dropped.Count == 0) { Finish(loadout.Unequip(key)); return; }
+            if (!OverflowPolicy.NeedsPrompt(player.AutoDropOnCapacityLoss, preview.Dropped.Count)) { Finish(loadout.Unequip(key)); return; }
             ShowConfirm("Unequipping " + def.DisplayName + " removes its capacity. No room for: " + DroppedText(preview.Dropped) + ". They would be dropped on the floor.",
                 () => Finish(loadout.Unequip(key)));
         }
@@ -670,7 +704,7 @@ namespace DoDA.TestRoom
             if (Busy()) return;
             int target = Mathf.Max(0, loadout.BaseCapacity + delta);
             LoadoutResult preview = loadout.PreviewBaseCapacity(target);
-            if (preview.Dropped.Count == 0) { Finish(loadout.SetBaseCapacity(target)); return; }
+            if (!OverflowPolicy.NeedsPrompt(player.AutoDropOnCapacityLoss, preview.Dropped.Count)) { Finish(loadout.SetBaseCapacity(target)); return; }
             ShowConfirm("Base capacity " + target + " leaves no room for: " + DroppedText(preview.Dropped) + ". They would be dropped on the floor.",
                 () => Finish(loadout.SetBaseCapacity(target)));
         }
