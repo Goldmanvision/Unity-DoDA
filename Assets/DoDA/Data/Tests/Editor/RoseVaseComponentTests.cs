@@ -12,7 +12,6 @@ namespace DoDA.Data.Tests
     {
         private GameObject go;
 
-        /// <summary>Destroys the test object.</summary>
         [TearDown]
         public void TearDown()
         {
@@ -22,7 +21,6 @@ namespace DoDA.Data.Tests
             }
         }
 
-        /// <summary>A new VaseObject has an empty vase type id.</summary>
         [Test]
         public void VaseObject_DefaultTypeIdIsEmpty()
         {
@@ -31,7 +29,6 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(string.Empty, vase.VaseTypeId);
         }
 
-        /// <summary>A new RoseObject has no target vase.</summary>
         [Test]
         public void RoseObject_DefaultTargetIsNull()
         {
@@ -40,7 +37,6 @@ namespace DoDA.Data.Tests
             Assert.IsTrue(rose.TargetVase == null);
         }
 
-        /// <summary>The serialized field is a string named vaseTypeId. Renaming it would break saved scenes.</summary>
         [Test]
         public void VaseObject_SerializedFieldNameIsVaseTypeId()
         {
@@ -51,7 +47,6 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(SerializedPropertyType.String, p.propertyType);
         }
 
-        /// <summary>The serialized field is an object reference named targetVase. Renaming it would break saved scenes.</summary>
         [Test]
         public void RoseObject_SerializedFieldNameIsTargetVase()
         {
@@ -62,7 +57,6 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(SerializedPropertyType.ObjectReference, p.propertyType);
         }
 
-        /// <summary>VaseObject and RoseObject can each be added to an object only once.</summary>
         [Test]
         public void BothComponents_DisallowMultiple()
         {

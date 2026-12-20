@@ -2,7 +2,9 @@ using UnityEngine;
 
 namespace DoDA.Data
 {
-    /// <summary>Marks a scene object as a ROSE and records its target vase and its evidence type.</summary>
+    /// <summary>
+    /// Marks a scene object as a ROSE and records its target vase and its evidence type. The component is added to the object by hand and is not created automatically.
+    /// </summary>
     [DisallowMultipleComponent]
     public class RoseObject : MonoBehaviour
     {

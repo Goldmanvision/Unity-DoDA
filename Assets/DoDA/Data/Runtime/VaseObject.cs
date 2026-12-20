@@ -2,7 +2,9 @@ using UnityEngine;
 
 namespace DoDA.Data
 {
-    /// <summary>Marks a scene object as a vase and records its vase type.</summary>
+    /// <summary>
+    /// Marks a scene object as a vase and records its vase type. The component is added to the object by hand and is not created automatically.
+    /// </summary>
     [DisallowMultipleComponent]
     public class VaseObject : MonoBehaviour
     {
