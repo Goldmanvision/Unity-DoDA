@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for InventoryGridLayout: width and rows from the capacity, the centered last row, the enabled cells and the cells outside the grid.</summary>
     public class InventoryGridLayoutTests
     {
         private static string Picture(InventoryGridLayout layout)

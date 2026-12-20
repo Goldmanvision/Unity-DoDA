@@ -2,6 +2,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for HandSelector: the hand follows a lean or the reticle entering a zone of the aim box, the hold band, the lock while leaning, and the ShotSettings defaults for the hand.</summary>
     public class HandSelectorTests
     {
         private const float Band = 0.3f;

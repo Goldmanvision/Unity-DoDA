@@ -2,6 +2,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for HalfReachLogic: the reach out and back, its single peak signal, the repeat, looking away, firing, and the lower and rise variant.</summary>
     public class HalfReachLogicTests
     {
         private static HalfReachLogic Make() { return new HalfReachLogic(0.2f, 0.3f); }

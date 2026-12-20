@@ -4,6 +4,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for VaseReturn: the vase grids and their starting pieces, take out and place, the piece states, rejected pieces and the 3D slot assignment.</summary>
     public class VaseReturnTests
     {
         private static ItemDefinition Rose(string id, int width, int height, string evidence)

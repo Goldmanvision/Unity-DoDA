@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for the shot logic: TriggerGate, SpreadMath, ImpactMath, the ShotSettings defaults and ShotRecordKeeper.</summary>
     public class ShotLogicTests
     {
         [Test]

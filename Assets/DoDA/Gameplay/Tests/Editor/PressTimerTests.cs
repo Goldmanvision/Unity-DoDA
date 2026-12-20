@@ -2,6 +2,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for PressTimer: a short press is a tap, and a long press starts a hold once.</summary>
     public class PressTimerTests
     {
         private const float Tap = 0.25f;

@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for PlayerMovementLogic: speeds, sprint, crouch and prone, ceiling blocks, stance heights, lean and tip-toe.</summary>
     public class PlayerMovementLogicTests
     {
         private const float Dt = 0.1f;

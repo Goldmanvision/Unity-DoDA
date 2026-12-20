@@ -4,6 +4,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for moving and rotating inventory entries: MoveCovering, CanMove and TryRotate.</summary>
     public class InventoryMoveTests
     {
         private static ItemCell[] ParseCells(string text)

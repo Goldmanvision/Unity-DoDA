@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for WorldPickupLogic: when the drop prompt shows and how many items are taken.</summary>
     public class WorldPickupLogicTests
     {
         [Test]

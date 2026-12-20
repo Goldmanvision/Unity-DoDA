@@ -4,6 +4,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for Loadout: slot keys, wearing and unequipping items, the capacity of worn items, previews, cloning and the total weight.</summary>
     public class LoadoutTests
     {
         private static ItemDefinition Make(string id, string cellText, string wornCategory, string beltSub, int capacity, bool canRotate = true)

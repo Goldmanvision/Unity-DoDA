@@ -6,6 +6,7 @@ using NUnit.Framework;
 
 namespace DoDA.Gameplay.Tests
 {
+    /// <summary>EditMode tests for Inventory: rotating shapes, add, place, move, rotate, remove, auto stack, auto sort and set capacity.</summary>
     public class InventoryTests
     {
         private static ItemCell[] ParseCells(string text)
