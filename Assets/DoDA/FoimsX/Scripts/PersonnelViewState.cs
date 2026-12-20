@@ -1,5 +1,9 @@
 namespace DoDA.FoimsX
 {
+    /// <summary>
+    /// What the personnel view shows.
+    /// </summary>
+    /// System.Xml.XmlDocument
     public enum PersonnelViewStateKind
     {
         Unavailable,
@@ -11,16 +15,28 @@ namespace DoDA.FoimsX
         Populated
     }
 
-    // Ticket 02: selection is keyed by PersonIdText only (never row index); no automatic fallback selection.
+    /// <summary>
+    /// The state of the personnel view: what it shows, the selected person and the last accepted snapshot.
+    /// </summary>
+    /// System.Xml.XmlDocument
     public sealed class PersonnelViewState
     {
+        /// <summary>What the view shows now.</summary>
         public PersonnelViewStateKind Kind { get; private set; } = PersonnelViewStateKind.Unavailable;
+        /// <summary>The id of the selected person, or empty.</summary>
         public string SelectedPersonIdText { get; private set; } = "";
+        /// <summary>The id of the person who was selected before leaving the snapshot, or empty.</summary>
         public string PreviousSelectedPersonIdText { get; private set; } = "";
+        /// <summary>True when a person is selected.</summary>
         public bool HasSelection { get; private set; }
+        /// <summary>The record of the selected person, or null.</summary>
         public PersonRecordV1 SelectedRecord { get; private set; }
+        /// <summary>The last snapshot that passed validation, or null.</summary>
         public PersonnelSnapshotV1 LastAccepted { get; private set; }
 
+        /// <summary>
+        /// Takes a new snapshot. An invalid one keeps the last accepted snapshot and sets Stale, or sets Unavailable or InvalidVersion when none was accepted yet. A valid one becomes the last accepted snapshot, and the selection is kept by person id.
+        /// </summary>
         public void UpdateFromSnapshot(PersonnelSnapshotV1 s)
         {
             if (s == null || !s.IsValid)
@@ -71,6 +87,10 @@ namespace DoDA.FoimsX
             }
         }
 
+        /// <summary>
+        /// Selects the person with the given id from the last accepted snapshot. An empty id clears the selection.
+        /// </summary>
+        /// System.Xml.XmlDocument
         public bool SelectById(string personIdText)
         {
             if (string.IsNullOrEmpty(personIdText))
@@ -87,6 +107,7 @@ namespace DoDA.FoimsX
             return true;
         }
 
+        /// <summary>Clears the selection. The kind returns to Empty or Populated unless it is Stale.</summary>
         public void ClearSelection()
         {
             SelectedPersonIdText = "";

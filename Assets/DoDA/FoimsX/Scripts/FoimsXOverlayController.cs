@@ -7,9 +7,15 @@ using UnityEngine.UIElements;
 
 namespace DoDA.FoimsX
 {
+    /// <summary>
+    /// How the personnel rows are ordered: as the source gives them, by name, or by workload from highest to lowest.
+    /// </summary>
     public enum PersonnelSortMode { Source, Name, WorkloadDescending }
 
-    // Ticket 02 test only: full-screen FOIMS-X overlay (UI Toolkit) with a Personnel directory.
+    /// <summary>
+    /// The full-screen FOIMS-X overlay (UI Toolkit) with a Personnel directory.
+    /// </summary>
+    /// System.Xml.XmlDocument
     [RequireComponent(typeof(UIDocument))]
     public sealed class FoimsXOverlayController : MonoBehaviour
     {

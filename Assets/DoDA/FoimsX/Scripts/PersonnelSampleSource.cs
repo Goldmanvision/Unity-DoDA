@@ -1,17 +1,27 @@
 namespace DoDA.FoimsX
 {
+    /// <summary>
+    /// The built-in sample sets: two valid revisions, an empty list, a wrong API version, and a record with a mixed assignment triple.
+    /// </summary>
     public enum PersonnelSampleSet { ValidRevision1, Empty, InvalidVersion, MixedTriple, ValidRevision2 }
 
+    /// <summary>A source of personnel snapshots.</summary>
     public interface IPersonnelSnapshotSource
     {
+        /// <summary>Gets a snapshot of the personnel.</summary>
         PersonnelSnapshotV1 Acquire();
     }
 
-    // Ticket 02: INVENTED sample data. No authored personnel records exist in the Content Workbench CSVs.
+    /// <summary>
+    /// A source that returns built-in sample snapshots.
+    /// </summary>
+    /// System.Xml.XmlDocument
     public sealed class PersonnelSampleSource : IPersonnelSnapshotSource
     {
+        /// <summary>The sample set that Acquire returns.</summary>
         public PersonnelSampleSet Active = PersonnelSampleSet.ValidRevision1;
 
+        /// <summary>Builds the active sample set, validates it and returns it.</summary>
         public PersonnelSnapshotV1 Acquire()
         {
             PersonnelSnapshotV1 s = Build(Active);

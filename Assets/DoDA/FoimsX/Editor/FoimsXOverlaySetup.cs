@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace DoDA.FoimsX.EditorTools
 {
-    // Adds the FOIMS-X overlay to Assets/Scenes/TestRoom.unity. Does not touch SampleScene.
+    /// <summary>Adds the FOIMS-X overlay to Assets/Scenes/TestRoom.unity. It does not touch SampleScene.</summary>
     public static class FoimsXOverlaySetup
     {
         private const string ScenePath = "Assets/Scenes/TestRoom.unity";
@@ -15,6 +15,10 @@ namespace DoDA.FoimsX.EditorTools
         private const string UxmlPath = "Assets/DoDA/FoimsX/UI/FoimsXOverlay.uxml";
         private const string UssPath = "Assets/DoDA/FoimsX/UI/FoimsXOverlay.uss";
 
+        /// <summary>
+        /// Menu entry DoDA/Add FOIMS-X Overlay to TestRoom: adds the overlay object to the TestRoom scene and saves it.
+        /// </summary>
+        /// System.Xml.XmlDocument
         [MenuItem("DoDA/Add FOIMS-X Overlay to TestRoom")]
         public static void Add()
         {

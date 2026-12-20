@@ -2,11 +2,17 @@ using System.Collections.Generic;
 
 namespace DoDA.FoimsX
 {
-    // Ticket 02: Unity C# model mirroring the DoDA Personnel V1 snapshot (behavioral reference only).
+    /// <summary>
+    /// Whether a person has an assignment: none, a full one (assignment id, task id and task title all set), or an invalid mix of them.
+    /// </summary>
     public enum PersonAssignmentClassification { Unassigned, Assigned, Invalid }
 
+    /// <summary>
+    /// The outcome of getting a personnel snapshot: none yet, a wrong API version, a snapshot that failed a check, a valid empty one, or a valid one with people.
+    /// </summary>
     public enum PersonnelAcquisitionState { Unavailable, InvalidVersion, InvalidSnapshot, Empty, Populated }
 
+    /// <summary>Why a personnel snapshot was rejected, or None.</summary>
     public enum PersonnelValidationReason
     {
         None,
@@ -20,17 +26,29 @@ namespace DoDA.FoimsX
         MixedAssignmentTriple
     }
 
+    /// <summary>One person of a personnel snapshot.</summary>
     public sealed class PersonRecordV1
     {
+        /// <summary>The person id, as text.</summary>
         public string PersonIdText = "";
+        /// <summary>The name shown for the person.</summary>
         public string DisplayName = "";
+        /// <summary>The status number. A negative value is rejected, and an unmapped value shows as UNKNOWN.</summary>
         public int Status;
+        /// <summary>The skill value of the person.</summary>
         public int Skill;
+        /// <summary>The workload value of the person.</summary>
         public int Workload;
+        /// <summary>The id of the current assignment, or empty.</summary>
         public string CurrentAssignmentIdText = "";
+        /// <summary>The id of the current task, or empty.</summary>
         public string CurrentTaskIdText = "";
+        /// <summary>The title of the current task, or empty.</summary>
         public string CurrentTaskTitle = "";
 
+        /// <summary>
+        /// Unassigned when the assignment id, task id and task title are all empty, Assigned when all three are set, otherwise Invalid.
+        /// </summary>
         public PersonAssignmentClassification GetAssignmentClassification()
         {
             bool hasAssign = !string.IsNullOrEmpty(CurrentAssignmentIdText);
@@ -42,18 +60,31 @@ namespace DoDA.FoimsX
         }
     }
 
+    /// <summary>
+    /// One snapshot of the personnel list, as a Unity C# model of the DoDA Personnel V1 snapshot.
+    /// </summary>
+    /// System.Xml.XmlDocument
     public sealed class PersonnelSnapshotV1
     {
+        /// <summary>The API version of the snapshot.</summary>
         public int ApiVersion;
+        /// <summary>The revision of the snapshot, as text.</summary>
         public string RevisionText = "";
+        /// <summary>The strategic minutes of the snapshot, as text.</summary>
         public string StrategicMinutesText = "";
+        /// <summary>The number of records the snapshot says it holds.</summary>
         public int Count;
+        /// <summary>The person records of the snapshot.</summary>
         public List<PersonRecordV1> Records = new List<PersonRecordV1>();
 
+        /// <summary>True after PersonnelSnapshotValidator.Validate accepted the snapshot.</summary>
         public bool IsValid;
+        /// <summary>The acquisition state set by Validate.</summary>
         public PersonnelAcquisitionState AcquisitionState = PersonnelAcquisitionState.Unavailable;
+        /// <summary>Why Validate rejected the snapshot, or None.</summary>
         public PersonnelValidationReason ValidationReason = PersonnelValidationReason.None;
 
+        /// <summary>The record with the given person id, or null when the id is empty or no record has it.</summary>
         public PersonRecordV1 FindRecordById(string personIdText)
         {
             if (string.IsNullOrEmpty(personIdText)) return null;
@@ -65,12 +96,19 @@ namespace DoDA.FoimsX
         }
     }
 
+    /// <summary>Checks a personnel snapshot and sets its IsValid, AcquisitionState and ValidationReason.</summary>
     public static class PersonnelSnapshotValidator
     {
-        // ASSUMPTION: API version 1 is the only supported version.
+        /// <summary>
+        /// The API version this model supports.
+        /// </summary>
+        /// System.Xml.XmlDocument
         public const int SupportedApiVersion = 1;
 
-        // ASSUMPTION: only a negative Status is rejected; other unmapped values display as UNKNOWN.
+        /// <summary>
+        /// Checks the snapshot in this order: API version, count, count against the number of records, then each record (id, name, duplicate id, status, assignment). The first failure rejects it.
+        /// </summary>
+        /// System.Xml.XmlDocument
         public static void Validate(PersonnelSnapshotV1 s)
         {
             s.IsValid = false;
