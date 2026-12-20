@@ -5,25 +5,32 @@ using UnityEngine;
 
 namespace DoDA.EditorTools
 {
+    /// <summary>
+    /// Inspector for RoseObject. It draws the target vase, an evidence picker fed by the Workbench rules, a Pick vase button for choosing a vase in the Scene view, and warnings for problems. It works on several selected objects.
+    /// </summary>
     [CustomEditor(typeof(RoseObject))]
     [CanEditMultipleObjects]
     public class RoseObjectEditor : Editor
     {
         private SerializedProperty targetVaseProp;
         private SerializedProperty evidenceProp;
+        /// <summary>True while the Scene view is waiting for a click on a vase.</summary>
         private bool picking;
 
+        /// <summary>Finds the serialized fields.</summary>
         private void OnEnable()
         {
             targetVaseProp = serializedObject.FindProperty("targetVase");
             evidenceProp = serializedObject.FindProperty("evidenceInstanceId");
         }
 
+        /// <summary>Stops picking when the Inspector closes.</summary>
         private void OnDisable()
         {
             StopPicking();
         }
 
+        /// <summary>Draws the fields, the Pick vase button and the issue messages.</summary>
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
@@ -52,6 +59,7 @@ namespace DoDA.EditorTools
             DrawMessages();
         }
 
+        /// <summary>Draws the evidence picker, or a plain field when the rules are not loaded or list no evidence.</summary>
         private void DrawEvidenceField()
         {
             string message;
@@ -65,6 +73,7 @@ namespace DoDA.EditorTools
             RosePickerField.Draw("Evidence Instance Id", evidenceProp, RoseVaseEditorLogic.BuildEvidenceItems(rules), "(none)", targets, Repaint);
         }
 
+        /// <summary>Works out the issue flags for one ROSE. A ROSE with no target counts as being in the same scene.</summary>
         private static RoseVaseIssues IssuesFor(RoseObject rose, RoseVaseRules rules)
         {
             VaseObject vase = rose.TargetVase;
@@ -76,6 +85,9 @@ namespace DoDA.EditorTools
             return RoseVaseEditorLogic.ComposeIssues(hasTarget, sameScene, typeId, allowed, evidenceId);
         }
 
+        /// <summary>
+        /// Shows the rules load message, then warnings for the selection, then the rules-not-loaded note as information.
+        /// </summary>
         private void DrawMessages()
         {
             string rulesMessage;
@@ -107,6 +119,7 @@ namespace DoDA.EditorTools
             }
         }
 
+        /// <summary>Starts picking by listening to Scene view input.</summary>
         private void StartPicking()
         {
             if (picking)
@@ -119,6 +132,7 @@ namespace DoDA.EditorTools
             SceneView.RepaintAll();
         }
 
+        /// <summary>Stops picking and stops listening to Scene view input. Safe to call when not picking.</summary>
         private void StopPicking()
         {
             if (!picking)
@@ -132,6 +146,9 @@ namespace DoDA.EditorTools
             Repaint();
         }
 
+        /// <summary>
+        /// Handles Scene view input while picking. Esc cancels. A left click without Alt picks the vase under the cursor, or the vase above it in the hierarchy. Clicks are consumed, and picking continues when the click finds no vase.
+        /// </summary>
         private void OnSceneGui(SceneView sceneView)
         {
             Event e = Event.current;
@@ -166,6 +183,7 @@ namespace DoDA.EditorTools
             }
         }
 
+        /// <summary>Sets the target vase on the selected ROSEs and names the undo step Pick vase.</summary>
         private void AssignTarget(VaseObject vase)
         {
             serializedObject.Update();

@@ -4,17 +4,22 @@ using UnityEditor;
 
 namespace DoDA.EditorTools
 {
+    /// <summary>
+    /// Inspector for VaseObject. It draws a vase type picker fed by the Workbench rules, or a plain field when the rules are not available, and warns when a vase has no type. It works on several selected objects.
+    /// </summary>
     [CustomEditor(typeof(VaseObject))]
     [CanEditMultipleObjects]
     public class VaseObjectEditor : Editor
     {
         private SerializedProperty typeProp;
 
+        /// <summary>Finds the serialized vase type field.</summary>
         private void OnEnable()
         {
             typeProp = serializedObject.FindProperty("vaseTypeId");
         }
 
+        /// <summary>Draws the vase type picker, the rules load message and the no-vase-type warning.</summary>
         public override void OnInspectorGUI()
         {
             serializedObject.Update();

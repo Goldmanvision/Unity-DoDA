@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace DoDA.EditorTools
 {
+    /// <summary>
+    /// Popup window with a search box and a scrolling list of choices. Typing filters the list, Enter picks the first match, Esc closes it, and clicking a row picks that row.
+    /// </summary>
     public sealed class SearchablePickerPopup : PopupWindowContent
     {
         private const float RowHeight = 20f;
@@ -23,6 +26,9 @@ namespace DoDA.EditorTools
         private GUIStyle rowStyle;
         private GUIStyle selectedStyle;
 
+        /// <summary>
+        /// Creates the popup. The row whose id equals currentId is shown in bold, and currentId can be null for none, for example with a mixed selection. onPick receives the chosen id.
+        /// </summary>
         public SearchablePickerPopup(List<RosePickerItem> items, string currentId, float width, Action<string> onPick)
         {
             this.items = items;
@@ -31,11 +37,13 @@ namespace DoDA.EditorTools
             this.onPick = onPick;
         }
 
+        /// <summary>The width of the field with a minimum of 280, and a fixed height of 320.</summary>
         public override Vector2 GetWindowSize()
         {
             return new Vector2(Mathf.Max(width, 280f), 320f);
         }
 
+        /// <summary>Draws the search box and the filtered list and handles the Esc and Enter keys.</summary>
         public override void OnGUI(Rect rect)
         {
             if (rowStyle == null)
@@ -100,6 +108,7 @@ namespace DoDA.EditorTools
             }
         }
 
+        /// <summary>Reports the chosen id and closes the popup.</summary>
         private void Pick(RosePickerItem item)
         {
             onPick(item.Id);

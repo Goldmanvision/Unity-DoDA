@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace DoDA.EditorTools
 {
+    /// <summary>Caches the loaded Workbench rules for the Inspectors and reloads them when the rules file changes.</summary>
     public static class RoseVaseRulesCache
     {
         private static string cachedPath;
@@ -11,6 +12,9 @@ namespace DoDA.EditorTools
         private static RoseVaseRules cachedRules;
         private static string cachedMessage = string.Empty;
 
+        /// <summary>
+        /// Returns the cached rules, reloading when the path or the file write time changed. Returns null with a message when the rules cannot be loaded. The message is empty when loading worked.
+        /// </summary>
         public static RoseVaseRules Get(out string message)
         {
             string path = Path.Combine(Application.dataPath, RoseVaseRulesLoader.RelativeAssetPath);
