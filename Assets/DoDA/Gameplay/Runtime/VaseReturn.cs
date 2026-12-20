@@ -4,8 +4,10 @@ using DoDA.Data;
 
 namespace DoDA.Gameplay
 {
-    // Ticket 30: one ROSE piece of a vase. It owns its own copy of the item definition, so it stays the same piece through
-    // every inventory move, repack and sort. The target is the footprint position and rotation it must be returned to.
+    /// <summary>
+    /// One ROSE piece of a vase. It owns its own copy of the item definition, so it stays the same piece through every inventory move, repack and sort.
+    /// </summary>
+    /// <remarks>Ticket 30. The target is the footprint position and rotation it must be returned to.</remarks>
     public sealed class VasePiece
     {
         internal VasePiece(ItemDefinition item, string label, string homeKey, int targetX, int targetY, int targetRotation)
@@ -18,35 +20,60 @@ namespace DoDA.Gameplay
             TargetRotation = targetRotation;
         }
 
+        /// <summary>
+        /// The item definition of the piece. It is a copy owned by the piece, so the piece keeps its identity.
+        /// </summary>
         public ItemDefinition Item { get; private set; }
+        /// <summary>
+        /// The label of the piece: the label given for it, or the item display name when none was given.
+        /// </summary>
         public string Label { get; private set; }
+        /// <summary>The key of the vase this piece belongs to.</summary>
         public string HomeKey { get; private set; }
+        /// <summary>The column the top-left corner of the footprint must be returned to.</summary>
         public int TargetX { get; private set; }
+        /// <summary>The row the top-left corner of the footprint must be returned to.</summary>
         public int TargetY { get; private set; }
+        /// <summary>The number of quarter turns the piece must be returned with.</summary>
         public int TargetRotation { get; private set; }
     }
 
+    /// <summary>
+    /// Where a piece is now.
+    /// </summary>
+    /// <remarks>Right: in its own vase at its target. Misplaced: in its own vase at another position or rotation. OtherVase: in another vase. Carried: in the carried inventory. Dropped: in no vase grid and not carried.</remarks>
     public enum PieceState { Right, Misplaced, OtherVase, Carried, Dropped }
 
+    /// <summary>The number of pieces in each PieceState.</summary>
     public sealed class ReturnCounts
     {
+        /// <summary>The number of pieces that are right.</summary>
         public int Right;
+        /// <summary>The number of pieces that are misplaced in their own vase.</summary>
         public int Misplaced;
+        /// <summary>The number of pieces that are in another vase.</summary>
         public int OtherVase;
+        /// <summary>The number of pieces that are carried.</summary>
         public int Carried;
+        /// <summary>The number of pieces that are dropped.</summary>
         public int Dropped;
 
+        /// <summary>The number of pieces counted, in every state.</summary>
         public int Total
         {
             get { return Right + Misplaced + OtherVase + Carried + Dropped; }
         }
     }
 
-    // Ticket 30 (GDD-1030, GDD-1032): the return grid of one vase. It is an exact rectangle that holds one footprint for each ROSE
-    // of the vase. Until real positions are authored, the target footprints are a placeholder row: left to right in the given
-    // order, all at row 0 with rotation 0. The grid starts holding every piece at its target.
-    // The 3D slots follow the grid position: the grid width is cut into as many equal bands as the vase has slots, from left to right,
-    // and a piece shows in the slot of the band its center is in. A piece whose band is taken goes to the nearest free slot.
+    /// <summary>
+    /// The return grid of one vase: an exact rectangle that holds one footprint for each ROSE of the vase.
+    /// </summary>
+    /// <remarks>
+    /// Ticket 30 (GDD-1030, GDD-1032). Until real positions are authored, the target footprints are a placeholder row: left to right in the given
+    /// order, all at row 0 with rotation 0. The grid starts holding every piece at its target.
+    /// The 3D slots follow the grid position: the grid width is cut into as many equal bands as the vase has slots, from left to right,
+    /// and a piece shows in the slot of the band its center is in. A piece whose band is taken goes to the nearest free slot.
+    /// </remarks>
     public sealed class VaseReturn
     {
         private sealed class Placed
@@ -66,27 +93,40 @@ namespace DoDA.Gameplay
             DisplayName = displayName;
         }
 
+        /// <summary>The key that identifies the vase.</summary>
         public string Key { get; private set; }
+        /// <summary>The name of the vase for display.</summary>
         public string DisplayName { get; private set; }
 
+        /// <summary>The grid that holds the pieces that are in the vase now.</summary>
         public Inventory Grid
         {
             get { return grid; }
         }
 
+        /// <summary>The pieces that belong to this vase, whether or not they are in its grid.</summary>
         public IReadOnlyList<VasePiece> Pieces
         {
             get { return pieces; }
         }
 
+        /// <summary>The number of 3D slots in the vase, which is the number of ROSE pieces it belongs to.</summary>
         public int LocationCount
         {
             get { return locationCount; }
         }
 
-        // Set by the book: tells which items may be placed in a vase grid (only the ROSE pieces).
+        /// <summary>
+        /// Tells which items may be placed in this vase grid, which are the ROSE pieces only. Set by RoseReturnBook.
+        /// </summary>
         public Func<ItemDefinition, bool> Accepts { get; set; }
 
+        /// <summary>
+        /// Creates a vase return grid with one footprint per prototype, in a row from left to right, each piece placed at its target.
+        /// </summary>
+        /// <param name="prototypes">The item definitions of the ROSE pieces. Each piece gets its own copy.</param>
+        /// <param name="labels">The labels of the pieces in the same order. A missing label falls back to the item display name.</param>
+        /// <remarks>Throws ArgumentException when there is no prototype, and InvalidOperationException when a footprint does not fit the grid.</remarks>
         public static VaseReturn Create(string key, string displayName, IList<ItemDefinition> prototypes, IList<string> labels)
         {
             if (prototypes == null || prototypes.Count == 0)
@@ -123,6 +163,7 @@ namespace DoDA.Gameplay
             return v;
         }
 
+        /// <summary>A copy of an item definition with the same values, so that a piece owns its own definition.</summary>
         public static ItemDefinition Copy(ItemDefinition d)
         {
             ItemCell[] cells = new ItemCell[d.Cells.Count];
@@ -141,7 +182,9 @@ namespace DoDA.Gameplay
                 d.WornCategory, d.BeltSubcategory, d.CapacityCells, slots, d.WeaponId, d.SortOrder, d.WeightKg, d.RoseEvidenceId);
         }
 
-        // The piece shown in each 3D slot, from the leftmost slot (index 0) to the rightmost. An empty slot is null.
+        /// <summary>
+        /// The piece shown in each 3D slot, from the leftmost slot (index 0) to the rightmost. An empty slot is null.
+        /// </summary>
         public ItemDefinition[] SlotAssignment()
         {
             ItemDefinition[] slots = new ItemDefinition[locationCount];
@@ -205,6 +248,9 @@ namespace DoDA.Gameplay
             return -1;
         }
 
+        /// <summary>
+        /// The piece shown in the 3D slot with the given index, or null when the slot is empty or the index is out of range.
+        /// </summary>
         public ItemDefinition OccupantAt(int index)
         {
             if (index < 0 || index >= locationCount)
@@ -215,6 +261,7 @@ namespace DoDA.Gameplay
             return SlotAssignment()[index];
         }
 
+        /// <summary>The index of the 3D slot that shows the item, or -1 when it is not shown.</summary>
         public int LocationOf(ItemDefinition item)
         {
             ItemDefinition[] slots = SlotAssignment();
@@ -229,6 +276,7 @@ namespace DoDA.Gameplay
             return -1;
         }
 
+        /// <summary>The grid stack that holds the item, or null when the item is not in this vase grid.</summary>
         public InventoryEntry EntryOf(ItemDefinition item)
         {
             foreach (InventoryEntry e in grid.Entries)
@@ -255,7 +303,11 @@ namespace DoDA.Gameplay
             return false;
         }
 
-        // F on a shown model, or the take-out button: moves the piece from the vase grid into the carried grid.
+        /// <summary>
+        /// F on a shown model, or the take-out button: moves the piece from the vase grid into the carried grid.
+        /// </summary>
+        /// <param name="message">A short text for the player.</param>
+        /// <returns>False when there is nothing to take out or the carried inventory has no room. The piece then stays where it was.</returns>
         public bool TakeOut(InventoryEntry entry, Inventory carried, out string message)
         {
             message = "Nothing to take out.";
@@ -281,6 +333,10 @@ namespace DoDA.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Takes out the piece shown in the 3D slot with the given index, as TakeOut does.
+        /// </summary>
+        /// <returns>False when the slot is empty or the take-out fails.</returns>
         public bool TakeFromLocation(int index, Inventory carried, out string message)
         {
             message = "Nothing to take out.";
@@ -293,8 +349,11 @@ namespace DoDA.Gameplay
             return TakeOut(EntryOf(item), carried, out message);
         }
 
-        // Places a carried piece in this vase grid with its top left footprint cell at x, y and its current rotation.
-        // The result says nothing about whether the place is right.
+        /// <summary>
+        /// Places a carried piece in this vase grid with its top left footprint cell at x, y and its current rotation. The result says nothing about whether the place is right.
+        /// </summary>
+        /// <param name="message">A short text for the player.</param>
+        /// <returns>False when the stack is not in the carried inventory, the item is not accepted, the vase has no empty space, or the footprint does not fit.</returns>
         public bool Place(InventoryEntry carriedEntry, Inventory carried, int x, int y, out string message)
         {
             message = "Select a ROSE you carry first.";

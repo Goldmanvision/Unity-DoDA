@@ -5,34 +5,48 @@ using DoDA.Data;
 
 namespace DoDA.Gameplay
 {
+    /// <summary>The outcome of a loadout change: whether it worked, a message, and the items that no longer fit.</summary>
     public sealed class LoadoutResult
     {
+        /// <summary>True when the change was made.</summary>
         public bool Ok;
+        /// <summary>A short text that says what happened or why nothing changed.</summary>
         public string Message = string.Empty;
+        /// <summary>The items, with how many of each, that did not fit after the change and were dropped.</summary>
         public readonly List<KeyValuePair<ItemDefinition, int>> Dropped = new List<KeyValuePair<ItemDefinition, int>>();
     }
 
-    // Worn items and the grid they feed (GDD-947). Grid capacity is the base capacity plus the capacity of the worn items.
-    // There is one slot per worn category and one per belt sub-category. Whether a pouch needs a belt is open.
-    // When a change leaves items that do not fit, everything is laid out again, largest footprint first, and the rest is returned as dropped.
+    /// <summary>
+    /// Worn items and the grid they feed. The grid capacity is the base capacity plus the capacity of the worn items.
+    /// </summary>
+    /// <remarks>
+    /// GDD-947. There is one slot per worn category and one per belt sub-category. Whether a pouch needs a belt is open.
+    /// When a change leaves items that do not fit, everything is laid out again, largest footprint first, and the rest is returned as dropped.
+    /// </remarks>
     public sealed class Loadout
     {
         private readonly Dictionary<string, ItemDefinition> worn = new Dictionary<string, ItemDefinition>(StringComparer.Ordinal);
         private Inventory grid;
 
+        /// <summary>Creates a loadout with nothing worn and a grid of the base capacity, which is at least 0.</summary>
         public Loadout(int baseCapacity)
         {
             BaseCapacity = Math.Max(0, baseCapacity);
             grid = new Inventory(BaseCapacity);
         }
 
+        /// <summary>The grid capacity before any worn item adds to it.</summary>
         public int BaseCapacity { get; private set; }
 
+        /// <summary>
+        /// The grid the carried items sit in. It can be replaced by a new Inventory when a change forces a full re-layout, so do not keep a reference to it.
+        /// </summary>
         public Inventory Grid
         {
             get { return grid; }
         }
 
+        /// <summary>The capacity added by the worn items.</summary>
         public int WornCapacity
         {
             get
@@ -47,12 +61,16 @@ namespace DoDA.Gameplay
             }
         }
 
+        /// <summary>The base capacity plus the capacity of the worn items.</summary>
         public int TotalCapacity
         {
             get { return BaseCapacity + WornCapacity; }
         }
 
-        // Ticket 29: kilograms carried (grid entries times count, plus worn items). Information only; there is no weight limit.
+        /// <summary>
+        /// The kilograms carried: grid stacks times their count, plus the worn items. Information only; there is no weight limit.
+        /// </summary>
+        /// <remarks>Added for Ticket 29.</remarks>
         public float TotalWeightKg
         {
             get
@@ -72,6 +90,9 @@ namespace DoDA.Gameplay
             }
         }
 
+        /// <summary>
+        /// The slot an item is worn in: its worn category, or BELT: plus its belt sub-category. Null when it cannot be worn.
+        /// </summary>
         public static string SlotKeyOf(ItemDefinition def)
         {
             if (def == null)
@@ -92,17 +113,20 @@ namespace DoDA.Gameplay
             return null;
         }
 
+        /// <summary>The item worn in the given slot, or null when the slot is empty.</summary>
         public ItemDefinition WornIn(string slotKey)
         {
             ItemDefinition d;
             return slotKey != null && worn.TryGetValue(slotKey, out d) ? d : null;
         }
 
+        /// <summary>The worn items with their slot keys, sorted by slot key.</summary>
         public List<KeyValuePair<string, ItemDefinition>> WornItems()
         {
             return worn.OrderBy(p => p.Key, StringComparer.Ordinal).ToList();
         }
 
+        /// <summary>A deep copy of the loadout, including a copy of the grid. Used to preview changes.</summary>
         public Loadout Clone()
         {
             Loadout copy = new Loadout(BaseCapacity);
@@ -115,6 +139,10 @@ namespace DoDA.Gameplay
             return copy;
         }
 
+        /// <summary>
+        /// Moves one item from a grid stack into its worn slot and puts a previously worn item in that slot back into the grid.
+        /// </summary>
+        /// <returns>Ok is false when the stack is not in the grid or the item cannot be worn. Items that no longer fit are listed in Dropped.</returns>
         public LoadoutResult Wear(InventoryEntry entry)
         {
             LoadoutResult r = new LoadoutResult();
@@ -150,6 +178,10 @@ namespace DoDA.Gameplay
             return r;
         }
 
+        /// <summary>
+        /// Takes the item off the given slot and puts it back into the grid.
+        /// </summary>
+        /// <returns>Ok is false when nothing is worn there. Items that no longer fit are listed in Dropped.</returns>
         public LoadoutResult Unequip(string slotKey)
         {
             LoadoutResult r = new LoadoutResult();
@@ -167,6 +199,10 @@ namespace DoDA.Gameplay
             return r;
         }
 
+        /// <summary>
+        /// Changes the base capacity and lays the grid out again if stacks no longer fit.
+        /// </summary>
+        /// <returns>Items that no longer fit are listed in Dropped.</returns>
         public LoadoutResult SetBaseCapacity(int value)
         {
             LoadoutResult r = new LoadoutResult();
@@ -177,6 +213,7 @@ namespace DoDA.Gameplay
             return r;
         }
 
+        /// <summary>Shows what Wear would do, on a copy, without changing the loadout.</summary>
         public LoadoutResult PreviewWear(InventoryEntry entry)
         {
             int index = IndexOf(entry);
@@ -184,11 +221,13 @@ namespace DoDA.Gameplay
             return copy.Wear(index >= 0 ? copy.grid.Entries[index] : null);
         }
 
+        /// <summary>Shows what Unequip would do, on a copy, without changing the loadout.</summary>
         public LoadoutResult PreviewUnequip(string slotKey)
         {
             return Clone().Unequip(slotKey);
         }
 
+        /// <summary>Shows what SetBaseCapacity would do, on a copy, without changing the loadout.</summary>
         public LoadoutResult PreviewBaseCapacity(int value)
         {
             return Clone().SetBaseCapacity(value);

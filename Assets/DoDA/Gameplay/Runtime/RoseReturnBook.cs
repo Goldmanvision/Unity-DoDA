@@ -3,13 +3,21 @@ using DoDA.Data;
 
 namespace DoDA.Gameplay
 {
-    // Ticket 30: all the vase return grids of a scene, and the hidden check. A piece is right only in the grid of its own vase
-    // at exactly its target X, Y and rotation. The check is for the debrief and a development label; it is never shown to the player.
-    // A piece that is in no vase grid and not carried is counted as dropped.
+    /// <summary>
+    /// All the vase return grids of a scene, and the hidden check of where each piece ended up.
+    /// </summary>
+    /// <remarks>
+    /// Ticket 30. A piece is right only in the grid of its own vase at exactly its target X, Y and rotation.
+    /// The check is for the debrief and a development label; it is never shown to the player.
+    /// A piece that is in no vase grid and not carried is counted as dropped.
+    /// </remarks>
     public sealed class RoseReturnBook
     {
         private readonly List<VaseReturn> vases = new List<VaseReturn>();
 
+        /// <summary>
+        /// Creates the book from the vase grids and makes each grid accept only items that are vase pieces.
+        /// </summary>
         public RoseReturnBook(IEnumerable<VaseReturn> source)
         {
             foreach (VaseReturn v in source)
@@ -19,11 +27,13 @@ namespace DoDA.Gameplay
             }
         }
 
+        /// <summary>The vase return grids in the book.</summary>
         public IReadOnlyList<VaseReturn> Vases
         {
             get { return vases; }
         }
 
+        /// <summary>The piece for an item, or null when the item is not a piece of any vase in the book.</summary>
         public VasePiece PieceOf(ItemDefinition item)
         {
             foreach (VaseReturn v in vases)
@@ -40,11 +50,16 @@ namespace DoDA.Gameplay
             return null;
         }
 
+        /// <summary>Whether the item is a piece of any vase in the book.</summary>
         public bool IsPiece(ItemDefinition item)
         {
             return PieceOf(item) != null;
         }
 
+        /// <summary>
+        /// Where a piece is now: right, misplaced, in another vase, carried or dropped.
+        /// </summary>
+        /// <param name="carried">The inventory the player carries, or null when there is none.</param>
         public PieceState StateOf(VasePiece piece, Inventory carried)
         {
             foreach (VaseReturn v in vases)
@@ -78,6 +93,10 @@ namespace DoDA.Gameplay
             return PieceState.Dropped;
         }
 
+        /// <summary>
+        /// Counts the pieces in each state.
+        /// </summary>
+        /// <param name="carried">The inventory the player carries, or null when there is none.</param>
         public ReturnCounts Count(Inventory carried)
         {
             ReturnCounts c = new ReturnCounts();

@@ -2,9 +2,14 @@ using System;
 
 namespace DoDA.Gameplay
 {
-    // Inventory grid rules from GDD-946. The width is the square root of the capacity rounded up.
-    // Full rows come first. The last row may be partial and is centered on the integer grid; when the
-    // leftover columns are odd, the extra empty column goes on the left, so cells fill from the right.
+    /// <summary>
+    /// The shape of an inventory grid: its width, its rows and which cells are enabled.
+    /// </summary>
+    /// <remarks>
+    /// Grid rules from GDD-946. The width is the square root of the capacity rounded up.
+    /// Full rows come first. The last row may be partial and is centered on the integer grid; when the
+    /// leftover columns are odd, the extra empty column goes on the left, so cells fill from the right.
+    /// </remarks>
     public sealed class InventoryGridLayout
     {
         private readonly bool[] enabled;
@@ -17,10 +22,17 @@ namespace DoDA.Gameplay
             this.enabled = enabled;
         }
 
+        /// <summary>The number of enabled cells.</summary>
         public int Capacity { get; private set; }
+        /// <summary>The number of columns.</summary>
         public int Width { get; private set; }
+        /// <summary>The number of rows.</summary>
         public int Rows { get; private set; }
 
+        /// <summary>
+        /// The grid width for a capacity: the square root rounded up, and 0 for a capacity of 0.
+        /// </summary>
+        /// <remarks>Throws ArgumentOutOfRangeException when the capacity is negative.</remarks>
         public static int WidthFor(int capacity)
         {
             if (capacity < 0)
@@ -47,6 +59,7 @@ namespace DoDA.Gameplay
             return w;
         }
 
+        /// <summary>Creates the layout for a capacity, with full rows first and a centered partial last row.</summary>
         public static InventoryGridLayout Create(int capacity)
         {
             int width = WidthFor(capacity);
@@ -76,7 +89,10 @@ namespace DoDA.Gameplay
             return new InventoryGridLayout(capacity, width, rows, cells);
         }
 
-        // Ticket 30: a full rectangle of enabled cells, used by the vase return grids. The capacity is width times rows.
+        /// <summary>
+        /// A full rectangle of enabled cells, used by the vase return grids. The capacity is width times rows.
+        /// </summary>
+        /// <remarks>Added for Ticket 30. Throws ArgumentOutOfRangeException when the width or the rows are below 1.</remarks>
         public static InventoryGridLayout CreateRect(int width, int rows)
         {
             if (width < 1)
@@ -97,6 +113,7 @@ namespace DoDA.Gameplay
 
             return new InventoryGridLayout(width * rows, width, rows, cells);
         }
+        /// <summary>Whether the cell is inside the grid and enabled.</summary>
         public bool IsEnabled(int x, int y)
         {
             if (x < 0 || y < 0 || x >= Width || y >= Rows)

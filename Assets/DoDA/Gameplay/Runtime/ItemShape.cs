@@ -4,10 +4,12 @@ using DoDA.Data;
 
 namespace DoDA.Gameplay
 {
+    /// <summary>Rotation and size helpers for item footprints, which are lists of grid cells.</summary>
     public static class ItemShape
     {
-        // Rotates a footprint by quarter turns and moves it so its top-left corner is at 0,0.
-        // The result is sorted by row, then column.
+        /// <summary>
+        /// Rotates a footprint by quarter turns and moves it so its top-left corner is at 0,0. The result is sorted by row, then column.
+        /// </summary>
         public static ItemCell[] Rotate(IReadOnlyList<ItemCell> cells, int quarterTurns)
         {
             if (cells == null)
@@ -56,6 +58,7 @@ namespace DoDA.Gameplay
             return result;
         }
 
+        /// <summary>The width of a footprint in cells: the largest column plus one.</summary>
         public static int Width(ItemCell[] cells)
         {
             int max = -1;
@@ -70,6 +73,7 @@ namespace DoDA.Gameplay
             return max + 1;
         }
 
+        /// <summary>The height of a footprint in cells: the largest row plus one.</summary>
         public static int Height(ItemCell[] cells)
         {
             int max = -1;

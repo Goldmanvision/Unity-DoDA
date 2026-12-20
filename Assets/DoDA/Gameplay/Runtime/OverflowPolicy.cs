@@ -1,15 +1,22 @@
 namespace DoDA.Gameplay
 {
-    // Ticket 27: plain rules for the auto-drop option and for how much of a pickup was taken.
+    /// <summary>
+    /// Plain rules for the auto-drop option and for how much of a pickup was taken.
+    /// </summary>
+    /// <remarks>Added for Ticket 27.</remarks>
     public static class OverflowPolicy
     {
-        // A change that leaves items without room asks the player first unless the auto-drop option is on.
+        /// <summary>
+        /// Whether to ask the player first: true when a change leaves stacks without room and the auto-drop option is off.
+        /// </summary>
         public static bool NeedsPrompt(bool autoDropOnCapacityLoss, int droppedStacks)
         {
             return droppedStacks > 0 && !autoDropOnCapacityLoss;
         }
 
-        // How many of a pickup went into the inventory, given how many Inventory.Add could not place.
+        /// <summary>
+        /// How many items of a pickup went into the inventory, given how many Inventory.Add could not place.
+        /// </summary>
         public static int Taken(int requested, int notPlaced)
         {
             if (requested <= 0) return 0;

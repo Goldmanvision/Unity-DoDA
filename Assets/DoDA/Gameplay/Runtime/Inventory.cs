@@ -5,6 +5,7 @@ using DoDA.Data;
 
 namespace DoDA.Gameplay
 {
+    /// <summary>One stack of a single item in an Inventory: the item, how many, and where it sits in the grid.</summary>
     public sealed class InventoryEntry
     {
         internal InventoryEntry(ItemDefinition item, int count, int x, int y, int rotation)
@@ -16,30 +17,43 @@ namespace DoDA.Gameplay
             Rotation = rotation;
         }
 
+        /// <summary>The item this stack holds.</summary>
         public ItemDefinition Item { get; private set; }
+        /// <summary>How many items the stack holds, up to the item stack limit.</summary>
         public int Count { get; internal set; }
+        /// <summary>The column of the stack top-left corner in the grid.</summary>
         public int X { get; internal set; }
+        /// <summary>The row of the stack top-left corner in the grid.</summary>
         public int Y { get; internal set; }
 
-        // Quarter turns, 0 to 3.
+        /// <summary>The number of quarter turns the footprint is turned, 0 to 3.</summary>
         public int Rotation { get; internal set; }
     }
 
-    // Inventory rules (GDD-946): footprints with rotation, one stack per footprint with a per-item
-    // stack limit, a grid sized from the capacity, repack first and report what does not fit.
-    // Placement scans rows from the top and columns from the left, trying rotations in order, and the
-    // first fit wins. Auto-sort puts the largest footprint first, then the item ID. There is no weight limit.
+    /// <summary>
+    /// A grid inventory: stacks of items placed as rotatable footprints on a grid sized from the capacity.
+    /// </summary>
+    /// <remarks>
+    /// Inventory rules (GDD-946): footprints with rotation, one stack per footprint with a per-item
+    /// stack limit, a grid sized from the capacity, repack first and report what does not fit.
+    /// Placement scans rows from the top and columns from the left, trying rotations in order, and the
+    /// first fit wins. Auto-sort puts the largest footprint first, then the item ID. There is no weight limit.
+    /// </remarks>
     public sealed class Inventory
     {
         private readonly List<InventoryEntry> entries = new List<InventoryEntry>();
         private InventoryGridLayout layout;
 
+        /// <summary>Creates an inventory with a grid sized from the capacity.</summary>
         public Inventory(int capacity)
         {
             layout = InventoryGridLayout.Create(capacity);
         }
 
-        // Ticket 30: an inventory with a given layout, such as an exact rectangle for a vase return grid.
+        /// <summary>
+        /// Creates an inventory with a given layout, such as an exact rectangle for a vase return grid.
+        /// </summary>
+        /// <remarks>Added for Ticket 30. Throws ArgumentNullException when the layout is null.</remarks>
         public Inventory(InventoryGridLayout layout)
         {
             if (layout == null)
@@ -50,21 +64,25 @@ namespace DoDA.Gameplay
             this.layout = layout;
         }
 
+        /// <summary>The grid layout: its width, its rows and which cells are enabled.</summary>
         public InventoryGridLayout Layout
         {
             get { return layout; }
         }
 
+        /// <summary>The number of enabled cells in the grid.</summary>
         public int Capacity
         {
             get { return layout.Capacity; }
         }
 
+        /// <summary>A read-only view of the stacks in the inventory.</summary>
         public IReadOnlyList<InventoryEntry> Entries
         {
             get { return entries; }
         }
 
+        /// <summary>The total number of items with the given item id, summed over all stacks.</summary>
         public int TotalCount(string itemId)
         {
             int total = 0;
@@ -79,6 +97,7 @@ namespace DoDA.Gameplay
             return total;
         }
 
+        /// <summary>The grid cells a stack covers now, with its rotation and position applied.</summary>
         public ItemCell[] CellsOf(InventoryEntry entry)
         {
             ItemCell[] shape = ItemShape.Rotate(entry.Item.Cells, entry.Rotation);
@@ -90,8 +109,10 @@ namespace DoDA.Gameplay
             return shape;
         }
 
-        // Adds items, topping up existing stacks first, then placing new stacks.
-        // Returns how many items did not fit.
+        /// <summary>
+        /// Adds items, topping up existing stacks first, then placing new stacks.
+        /// </summary>
+        /// <returns>How many items did not fit.</returns>
         public int Add(ItemDefinition item, int count)
         {
             if (item == null)
@@ -144,6 +165,11 @@ namespace DoDA.Gameplay
             return remaining;
         }
 
+        /// <summary>
+        /// Places a new stack at the given top-left corner and rotation, without merging it into existing stacks.
+        /// </summary>
+        /// <param name="entry">The new stack, or null when nothing was placed.</param>
+        /// <returns>False when the count is outside 1 to the stack limit, a turn is asked for but the item cannot rotate, or the footprint does not fit.</returns>
         public bool TryPlace(ItemDefinition item, int count, int rotation, int x, int y, out InventoryEntry entry)
         {
             entry = null;
@@ -174,6 +200,10 @@ namespace DoDA.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Moves a stack so its top-left corner is at the given cell, keeping its rotation.
+        /// </summary>
+        /// <returns>False when the stack is not in this inventory or the footprint does not fit there.</returns>
         public bool TryMove(InventoryEntry entry, int x, int y)
         {
             if (entry == null || !entries.Contains(entry))
@@ -192,8 +222,7 @@ namespace DoDA.Gameplay
             return true;
         }
 
-        // Turns the entry one quarter turn, keeping its top-left corner, if it still fits.
-        // Same rotation, nearest placement whose footprint covers the given cell. Used for click-to-move.
+        /// <summary>Checks the same move as TryMove without changing the stack.</summary>
         public bool CanMove(InventoryEntry entry, int x, int y)
         {
             if (entry == null || !entries.Contains(entry))
@@ -205,6 +234,12 @@ namespace DoDA.Gameplay
             return Fits(shape, x, y, Occupied(entry));
         }
 
+        /// <summary>
+        /// Finds the placement nearest to the current one, with the same rotation, whose footprint covers the given cell. Used for click-to-move.
+        /// </summary>
+        /// <param name="x">The new top-left column when a placement is found.</param>
+        /// <param name="y">The new top-left row when a placement is found.</param>
+        /// <returns>False when the stack is not in this inventory or no placement covers the cell.</returns>
         public bool TryFindMoveCovering(InventoryEntry entry, int cellX, int cellY, out int x, out int y)
         {
             x = 0;
@@ -240,7 +275,9 @@ namespace DoDA.Gameplay
             return found;
         }
 
-        // A deep copy: the same capacity and the same stacks in the same places and order. Used to preview changes.
+        /// <summary>
+        /// A deep copy with the same layout and the same stacks in the same places and order. Used to preview changes.
+        /// </summary>
         public Inventory Clone()
         {
             Inventory copy = new Inventory(layout);
@@ -252,6 +289,10 @@ namespace DoDA.Gameplay
             return copy;
         }
 
+        /// <summary>
+        /// Moves a stack to the placement that TryFindMoveCovering finds for the given cell.
+        /// </summary>
+        /// <returns>False when no placement is found.</returns>
         public bool TryMoveCovering(InventoryEntry entry, int cellX, int cellY)
         {
             int x;
@@ -306,6 +347,10 @@ namespace DoDA.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Turns a stack one quarter turn, keeping its top-left corner when the turned shape still fits there, otherwise shifting it to the nearest placement that still covers a cell it holds now.
+        /// </summary>
+        /// <returns>False when the stack is not in this inventory, the item cannot rotate, or no placement fits.</returns>
         public bool TryRotate(InventoryEntry entry)
         {
             if (entry == null || !entries.Contains(entry) || !entry.Item.CanRotate)
@@ -324,12 +369,16 @@ namespace DoDA.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Removes a stack from the inventory.
+        /// </summary>
+        /// <returns>False when the stack was not in the inventory.</returns>
         public bool Remove(InventoryEntry entry)
         {
             return entry != null && entries.Remove(entry);
         }
 
-        // Merges stacks of the same item, filling earlier stacks first and removing emptied ones.
+        /// <summary>Merges stacks of the same item, filling earlier stacks first and removing emptied ones.</summary>
         public void AutoStack()
         {
             Dictionary<string, List<InventoryEntry>> groups = new Dictionary<string, List<InventoryEntry>>(StringComparer.Ordinal);
@@ -375,15 +424,20 @@ namespace DoDA.Gameplay
             }
         }
 
-        // Stacks, then lays everything out again. Returns the entries that did not fit.
+        /// <summary>
+        /// Stacks, then lays everything out again.
+        /// </summary>
+        /// <returns>The stacks that did not fit; they are no longer in the inventory.</returns>
         public List<InventoryEntry> AutoSort()
         {
             AutoStack();
             return Repack();
         }
 
-        // Changes the capacity. Entries that still fit where they are stay put. Otherwise the inventory is
-        // stacked and repacked, and the entries that do not fit are returned (and removed from the inventory).
+        /// <summary>
+        /// Changes the capacity. Stacks that still fit where they are stay put; otherwise the inventory is stacked and repacked.
+        /// </summary>
+        /// <returns>The stacks that did not fit; they are removed from the inventory.</returns>
         public List<InventoryEntry> SetCapacity(int capacity)
         {
             layout = InventoryGridLayout.Create(capacity);
