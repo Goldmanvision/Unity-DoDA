@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace DoDA.Data.Tests
 {
+    /// <summary>
+    /// EditMode tests for RoseVaseRules, RoseVaseRulesLoader, the evidence field of RoseObject and the evidence checks of RoseVaseValidator.
+    /// </summary>
     public class RoseEvidenceRulesTests
     {
         private const string Sample =
@@ -23,6 +26,7 @@ namespace DoDA.Data.Tests
         private GameObject go;
         private string tempPath;
 
+        /// <summary>Destroys the test object and deletes the temporary file.</summary>
         [TearDown]
         public void TearDown()
         {
@@ -42,6 +46,7 @@ namespace DoDA.Data.Tests
             return text.Replace('\'', '"');
         }
 
+        /// <summary>Only active evidence and active rules for active vase types are kept, sorted by id.</summary>
         [Test]
         public void TryParse_Sample_KeepsOnlyActiveRulesOfActiveEvidenceAndVases()
         {
@@ -57,6 +62,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("VASE_B", allowed[1]);
         }
 
+        /// <summary>Inactive, unknown, empty and null evidence ids give an empty list and never null.</summary>
         [Test]
         public void GetAllowed_InactiveUnknownOrBlankEvidence_IsEmptyNotNull()
         {
@@ -69,6 +75,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, rules.GetAllowedVaseTypeIds(null).Count);
         }
 
+        /// <summary>Blank text is refused.</summary>
         [Test]
         public void TryParse_EmptyText_Fails()
         {
@@ -79,6 +86,7 @@ namespace DoDA.Data.Tests
             Assert.IsNotEmpty(message);
         }
 
+        /// <summary>Text that is not JSON is refused.</summary>
         [Test]
         public void TryParse_BadJson_Fails()
         {
@@ -89,6 +97,7 @@ namespace DoDA.Data.Tests
             Assert.IsNotEmpty(message);
         }
 
+        /// <summary>A different contract version is refused, and the message names the expected version.</summary>
         [Test]
         public void TryParse_WrongContractVersion_FailsAndNamesExpectedVersion()
         {
@@ -100,6 +109,7 @@ namespace DoDA.Data.Tests
             StringAssert.Contains(RoseVaseRules.ExpectedContractVersion, message);
         }
 
+        /// <summary>A different schema name is refused.</summary>
         [Test]
         public void TryParse_WrongSchema_Fails()
         {
@@ -110,6 +120,7 @@ namespace DoDA.Data.Tests
             Assert.IsNull(rules);
         }
 
+        /// <summary>The loader returns null with a message for a missing file.</summary>
         [Test]
         public void Loader_MissingFile_ReturnsNullWithMessage()
         {
@@ -119,6 +130,7 @@ namespace DoDA.Data.Tests
             Assert.IsNotEmpty(message);
         }
 
+        /// <summary>The loader reads a valid file from disk.</summary>
         [Test]
         public void Loader_ValidFile_Loads()
         {
@@ -130,6 +142,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(2, rules.GetAllowedVaseTypeIds("EVI_1").Count);
         }
 
+        /// <summary>The loader returns null with a message for a file that is not JSON.</summary>
         [Test]
         public void Loader_BadFile_ReturnsNullWithMessage()
         {
@@ -140,6 +153,9 @@ namespace DoDA.Data.Tests
             Assert.IsNotEmpty(message);
         }
 
+        /// <summary>
+        /// The rules file copied into the project loads and lists evidence ids. The test fails when the copy is missing.
+        /// </summary>
         [Test]
         public void RealRulesCopy_InProject_Loads()
         {
@@ -151,6 +167,7 @@ namespace DoDA.Data.Tests
             Assert.Greater(rules.EvidenceIds.Count, 0);
         }
 
+        /// <summary>A new RoseObject has an empty evidence id.</summary>
         [Test]
         public void RoseObject_EvidenceDefaultIsEmpty()
         {
@@ -159,6 +176,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(string.Empty, rose.EvidenceInstanceId);
         }
 
+        /// <summary>The serialized field is a string named evidenceInstanceId. Renaming it would break saved scenes.</summary>
         [Test]
         public void RoseObject_SerializedFieldNameIsEvidenceInstanceId()
         {
@@ -169,6 +187,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(SerializedPropertyType.String, p.propertyType);
         }
 
+        /// <summary>A null, empty or blank evidence id gives NoEvidence.</summary>
         [Test]
         public void ValidateEvidence_BlankIsNoEvidence()
         {
@@ -177,12 +196,14 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(RoseVaseIssues.NoEvidence, RoseVaseValidator.ValidateEvidence("   "));
         }
 
+        /// <summary>A set evidence id gives no issue.</summary>
         [Test]
         public void ValidateEvidence_SetIsNone()
         {
             Assert.AreEqual(RoseVaseIssues.None, RoseVaseValidator.ValidateEvidence("EVI_1"));
         }
 
+        /// <summary>NoEvidence has one message and None has none.</summary>
         [Test]
         public void Messages_NoEvidenceHasOneMessage_NoneHasZero()
         {
@@ -190,6 +211,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, RoseVaseMessages.Describe(RoseVaseIssues.None).Length);
         }
 
+        /// <summary>A vase type on the allowed list passes, and one off the list gives VaseTypeNotAllowed.</summary>
         [Test]
         public void Validate_AllowedAndDisallowedVaseTypeForSampleEvidence()
         {

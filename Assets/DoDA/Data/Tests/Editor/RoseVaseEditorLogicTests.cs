@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace DoDA.Data.Tests
 {
+    /// <summary>
+    /// EditMode tests for RoseVaseEditorLogic and the vase type checks: picker lists, search filtering, mixed values, issue composition and selection messages.
+    /// </summary>
     public class RoseVaseEditorLogicTests
     {
         private const string Sample =
@@ -28,6 +31,9 @@ namespace DoDA.Data.Tests
 
         private static readonly string[] AllowedDesk = { "VASE_DESK" };
 
+        /// <summary>
+        /// Vase type choices are in sort order and labelled with the name and the id in parentheses. Inactive types are left out.
+        /// </summary>
         [Test]
         public void BuildVaseTypeItems_OrdersBySortOrder_ShowsNameWithId_SkipsInactive()
         {
@@ -41,6 +47,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("File Cabinet (VASE_FILE_CABINET)", items[2].Label);
         }
 
+        /// <summary>A vase type with no display name is labelled with its id.</summary>
         [Test]
         public void BuildVaseTypeItems_MissingDisplayName_FallsBackToId()
         {
@@ -49,6 +56,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("VASE_NONAME", items[3].Label);
         }
 
+        /// <summary>With no rules, both choice lists are empty.</summary>
         [Test]
         public void BuildItems_NullRules_AreEmpty()
         {
@@ -56,6 +64,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, RoseVaseEditorLogic.BuildEvidenceItems(null).Count);
         }
 
+        /// <summary>Evidence choices list the active evidence ids in the rules order.</summary>
         [Test]
         public void BuildEvidenceItems_ListsActiveEvidenceIdsInRulesOrder()
         {
@@ -65,6 +74,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("EVI_SIGNED_TYPED_DOCUMENT", items[1].Id);
         }
 
+        /// <summary>An empty, blank or null query keeps every choice.</summary>
         [Test]
         public void Filter_BlankQuery_ReturnsEveryItem()
         {
@@ -74,6 +84,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(4, RoseVaseEditorLogic.Filter(items, null).Count);
         }
 
+        /// <summary>Search ignores case and matches the label or the id.</summary>
         [Test]
         public void Filter_IsCaseInsensitiveAndMatchesNameOrId()
         {
@@ -87,6 +98,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("VASE_TABLE", byId[0].Id);
         }
 
+        /// <summary>Underscores and spaces are treated alike, and every word of the query must match.</summary>
         [Test]
         public void Filter_UnderscoreAndSpaceAreEquivalent_AllWordsMustMatch()
         {
@@ -96,6 +108,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, RoseVaseEditorLogic.Filter(items, "table desk").Count);
         }
 
+        /// <summary>A query with no match, or a null list, gives an empty result.</summary>
         [Test]
         public void Filter_NoMatch_IsEmpty()
         {
@@ -104,6 +117,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, RoseVaseEditorLogic.Filter(null, "desk").Count);
         }
 
+        /// <summary>Filtering keeps the original order of the choices.</summary>
         [Test]
         public void Filter_KeepsOriginalOrder()
         {
@@ -116,6 +130,7 @@ namespace DoDA.Data.Tests
             }
         }
 
+        /// <summary>Equal values give that value and are not mixed.</summary>
         [Test]
         public void ResolveShared_SameValues_IsNotMixed()
         {
@@ -124,6 +139,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("EVI_A", r.Value);
         }
 
+        /// <summary>Different values are mixed and the value is empty.</summary>
         [Test]
         public void ResolveShared_DifferentValues_IsMixedWithBlankValue()
         {
@@ -132,6 +148,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(string.Empty, r.Value);
         }
 
+        /// <summary>An empty or null list is not mixed.</summary>
         [Test]
         public void ResolveShared_EmptyListOrNull_IsNotMixed()
         {
@@ -139,6 +156,7 @@ namespace DoDA.Data.Tests
             Assert.IsFalse(RoseVaseEditorLogic.ResolveShared(null).IsMixed);
         }
 
+        /// <summary>A null value and an empty value count as the same.</summary>
         [Test]
         public void ResolveShared_NullCountsAsBlank()
         {
@@ -147,6 +165,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(string.Empty, r.Value);
         }
 
+        /// <summary>A null, empty or blank vase type gives NoVaseType, and a set one gives no issue.</summary>
         [Test]
         public void ValidateVaseType_BlankIsNoVaseType_SetIsNone()
         {
@@ -156,6 +175,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(RoseVaseIssues.None, RoseVaseValidator.ValidateVaseType("VASE_DESK"));
         }
 
+        /// <summary>NoVaseType takes the next free value, 32, and the older flags keep their values.</summary>
         [Test]
         public void NoVaseType_IsNextFreeFlag_AndExistingValuesAreUnchanged()
         {
@@ -167,6 +187,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(32, (int)RoseVaseIssues.NoVaseType);
         }
 
+        /// <summary>NoVaseType has exactly one message, which says no vase type is set.</summary>
         [Test]
         public void Messages_NoVaseTypeHasOneMessage()
         {
@@ -175,36 +196,42 @@ namespace DoDA.Data.Tests
             StringAssert.Contains("No vase type is set", result[0]);
         }
 
+        /// <summary>A blank vase type on a valid link gives only NoVaseType.</summary>
         [Test]
         public void Compose_BlankVaseType_ReportsOnlyNoVaseType()
         {
             Assert.AreEqual(RoseVaseIssues.NoVaseType, RoseVaseEditorLogic.ComposeIssues(true, true, string.Empty, AllowedDesk, "EVI_X"));
         }
 
+        /// <summary>A vase type that is set but not on the allowed list still gives VaseTypeNotAllowed.</summary>
         [Test]
         public void Compose_SetButNotAllowedVaseType_StillReportsNotAllowed()
         {
             Assert.AreEqual(RoseVaseIssues.VaseTypeNotAllowed, RoseVaseEditorLogic.ComposeIssues(true, true, "VASE_TABLE", AllowedDesk, "EVI_X"));
         }
 
+        /// <summary>With no evidence type, the not-allowed flag is dropped and only NoEvidence remains.</summary>
         [Test]
         public void Compose_NoEvidence_StillSuppressesNotAllowed()
         {
             Assert.AreEqual(RoseVaseIssues.NoEvidence, RoseVaseEditorLogic.ComposeIssues(true, true, "VASE_TABLE", AllowedDesk, string.Empty));
         }
 
+        /// <summary>With no target vase, only NoTarget is reported.</summary>
         [Test]
         public void Compose_NoTarget_IgnoresVaseType()
         {
             Assert.AreEqual(RoseVaseIssues.NoTarget, RoseVaseEditorLogic.ComposeIssues(false, false, string.Empty, AllowedDesk, "EVI_X"));
         }
 
+        /// <summary>With no rules and a blank vase type, both RulesNotLoaded and NoVaseType are reported.</summary>
         [Test]
         public void Compose_RulesNotLoadedWithBlankVaseType_ReportsBoth()
         {
             Assert.AreEqual(RoseVaseIssues.RulesNotLoaded | RoseVaseIssues.NoVaseType, RoseVaseEditorLogic.ComposeIssues(true, true, string.Empty, null, "EVI_X"));
         }
 
+        /// <summary>One selected object gets the same messages as RoseVaseMessages.Describe.</summary>
         [Test]
         public void DescribeSelection_SingleItem_MatchesDescribe()
         {
@@ -213,6 +240,7 @@ namespace DoDA.Data.Tests
             CollectionAssert.AreEqual(expected, actual);
         }
 
+        /// <summary>Several selected objects give one line per issue with an n of m count.</summary>
         [Test]
         public void DescribeSelection_Several_CountsPerIssue()
         {
@@ -222,6 +250,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("2 of 3 selected ROSEs: " + RoseVaseMessages.Describe(RoseVaseIssues.VaseTypeNotAllowed)[0], lines[0]);
         }
 
+        /// <summary>The mask limits which flags are reported.</summary>
         [Test]
         public void DescribeSelection_MaskLimitsTheFlagsReported()
         {
@@ -231,6 +260,7 @@ namespace DoDA.Data.Tests
             StringAssert.StartsWith("1 of 2 selected ROSEs:", lines[0]);
         }
 
+        /// <summary>A selection with no issues, or a null selection, gives no lines.</summary>
         [Test]
         public void DescribeSelection_NoIssues_IsEmpty()
         {
@@ -239,6 +269,9 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(0, RoseVaseEditorLogic.DescribeSelection(null, ~RoseVaseIssues.RulesNotLoaded, "ROSEs").Length);
         }
 
+        /// <summary>
+        /// The rules file in the project lists vase types in sort order, each with a display name, and every label contains its id.
+        /// </summary>
         [Test]
         public void RealRulesCopy_ListsVaseTypesInSortOrderWithNames()
         {

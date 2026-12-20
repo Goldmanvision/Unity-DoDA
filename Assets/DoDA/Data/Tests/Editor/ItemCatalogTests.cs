@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace DoDA.Data.Tests
 {
+    /// <summary>
+    /// EditMode tests for ItemCatalog, ItemCatalogLoader and ItemCatalogStore: parsing, validation, ordering and keeping the last valid catalog.
+    /// </summary>
     public class ItemCatalogTests
     {
         private const string OneCell = "[{\"x\":0,\"y\":0}]";
@@ -35,6 +38,7 @@ namespace DoDA.Data.Tests
             StringAssert.Contains(expectedText, message);
         }
 
+        /// <summary>Items come out sorted by sortOrder, then by id.</summary>
         [Test]
         public void ValidCatalog_ParsesAndSortsBySortOrderThenId()
         {
@@ -48,6 +52,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual("ITEM_B", catalog.Items[2].Id);
         }
 
+        /// <summary>Inactive items are not in the catalog and cannot be found by id.</summary>
         [Test]
         public void InactiveItems_AreLeftOut()
         {
@@ -60,6 +65,7 @@ namespace DoDA.Data.Tests
             Assert.IsFalse(catalog.TryGetItem("ITEM_OFF", out found));
         }
 
+        /// <summary>Width and height are worked out from the footprint cells.</summary>
         [Test]
         public void Footprint_WidthAndHeight_AreComputedFromCells()
         {
@@ -72,6 +78,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(4, catalog.Items[0].Cells.Count);
         }
 
+        /// <summary>Worn category, belt sub-category, capacity, weapon id, typed slots and canRotate are read.</summary>
         [Test]
         public void TypedSlotsAndLinks_AreRead()
         {
@@ -92,6 +99,7 @@ namespace DoDA.Data.Tests
             Assert.IsFalse(item.CanRotate);
         }
 
+        /// <summary>A missing worn category and weapon id read as null.</summary>
         [Test]
         public void EmptyAndBlankWornFields_BecomeNull()
         {
@@ -102,24 +110,28 @@ namespace DoDA.Data.Tests
             Assert.IsNull(catalog.Items[0].WeaponId);
         }
 
+        /// <summary>A different schema name is refused.</summary>
         [Test]
         public void WrongSchema_Fails()
         {
             AssertFails("{\"schema\":\"doda.other\",\"contractVersion\":\"2026-12-19.1\",\"items\":[]}", "doda.item_catalog");
         }
 
+        /// <summary>A different contract version is refused.</summary>
         [Test]
         public void WrongContractVersion_Fails()
         {
             AssertFails("{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-01-01.1\",\"items\":[]}", "contract version");
         }
 
+        /// <summary>Blank text is refused.</summary>
         [Test]
         public void EmptyJson_Fails()
         {
             AssertFails("   ", "empty");
         }
 
+        /// <summary>Text that is not JSON is refused with a message and no catalog.</summary>
         [Test]
         public void InvalidJson_Fails()
         {
@@ -130,12 +142,14 @@ namespace DoDA.Data.Tests
             Assert.IsNotEmpty(message);
         }
 
+        /// <summary>A repeated item id is refused, and the message names the id.</summary>
         [Test]
         public void DuplicateIds_FailAndNameTheId()
         {
             AssertFails(Catalog(Valid("ITEM_A", 1), Valid("ITEM_A", 2)), "duplicate itemId ITEM_A");
         }
 
+        /// <summary>An item with no id is refused.</summary>
         [Test]
         public void MissingItemId_Fails()
         {
@@ -143,36 +157,42 @@ namespace DoDA.Data.Tests
             AssertFails(Catalog(noId), "no itemId");
         }
 
+        /// <summary>An item with no footprint cells is refused.</summary>
         [Test]
         public void EmptyFootprint_Fails()
         {
             AssertFails(Catalog(Item("ITEM_A", "[]", 1, true, 1, 0)), "no footprint cells");
         }
 
+        /// <summary>A footprint that repeats a cell is refused.</summary>
         [Test]
         public void RepeatedFootprintCell_Fails()
         {
             AssertFails(Catalog(Item("ITEM_A", "[{\"x\":0,\"y\":0},{\"x\":0,\"y\":0}]", 1, true, 1, 0)), "repeats a footprint cell");
         }
 
+        /// <summary>A footprint cell with a negative position is refused.</summary>
         [Test]
         public void NegativeFootprintCell_Fails()
         {
             AssertFails(Catalog(Item("ITEM_A", "[{\"x\":-1,\"y\":0}]", 1, true, 1, 0)), "negative");
         }
 
+        /// <summary>A stack limit below 1 is refused.</summary>
         [Test]
         public void StackLimitBelowOne_Fails()
         {
             AssertFails(Catalog(Item("ITEM_A", OneCell, 0, true, 1, 0)), "stackLimit");
         }
 
+        /// <summary>A negative capacity is refused.</summary>
         [Test]
         public void NegativeCapacity_Fails()
         {
             AssertFails(Catalog(Item("ITEM_A", OneCell, 1, true, 1, -1)), "capacityCells");
         }
 
+        /// <summary>Problems in several items are all counted in one message.</summary>
         [Test]
         public void SeveralProblems_AreAllReported()
         {
@@ -183,6 +203,7 @@ namespace DoDA.Data.Tests
             StringAssert.Contains("3 problem(s)", message);
         }
 
+        /// <summary>Lookup finds an exact id and misses unknown, null and different-case ids.</summary>
         [Test]
         public void TryGetItem_FindsAndMisses()
         {
@@ -197,6 +218,7 @@ namespace DoDA.Data.Tests
             Assert.IsFalse(catalog.TryGetItem("item_a", out item));
         }
 
+        /// <summary>The loader returns null with a not-found message for a missing file.</summary>
         [Test]
         public void Loader_MissingFile_ReturnsNullAndMessage()
         {
@@ -206,12 +228,14 @@ namespace DoDA.Data.Tests
             StringAssert.Contains("not found", message);
         }
 
+        /// <summary>A new store has no catalog.</summary>
         [Test]
         public void Store_StartsEmpty()
         {
             Assert.IsNull(new ItemCatalogStore().Current);
         }
 
+        /// <summary>A failed reload leaves the previous catalog in place.</summary>
         [Test]
         public void Store_KeepsLastValidCatalog_WhenReloadFails()
         {
@@ -225,6 +249,7 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(1, store.Current.Items.Count);
         }
 
+        /// <summary>A successful reload replaces the catalog.</summary>
         [Test]
         public void Store_ReplacesCatalog_WhenReloadSucceeds()
         {
@@ -235,6 +260,9 @@ namespace DoDA.Data.Tests
             Assert.AreEqual(2, store.Current.Items.Count);
         }
 
+        /// <summary>
+        /// The item_catalog.json in the project loads with at least one item. The test is ignored when the file has not been copied in.
+        /// </summary>
         [Test]
         public void ShippedExport_LoadsWhenPresent()
         {
@@ -250,6 +278,7 @@ namespace DoDA.Data.Tests
             Assert.Greater(catalog.Items.Count, 0);
         }
 
+        /// <summary>weightKg and roseEvidenceId are read into the definition (Ticket 29).</summary>
         [Test]
         public void WeightKgAndRoseEvidenceIdParse()
         {
