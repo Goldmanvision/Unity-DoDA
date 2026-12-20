@@ -3,10 +3,17 @@ using System.IO;
 
 namespace DoDA.Data
 {
+    /// <summary>Reads the item catalog file from disk and parses it.</summary>
     public static class ItemCatalogLoader
     {
+        /// <summary>
+        /// Relative path of the generated item catalog file, which is the Workbench export copied into the project.
+        /// </summary>
         public const string RelativeAssetPath = "DoDA/Data/Generated/item_catalog.json";
 
+        /// <summary>
+        /// Reads and parses the catalog file. Returns null with a message when the file is missing, cannot be read or is invalid.
+        /// </summary>
         public static ItemCatalog Load(string path, out string message)
         {
             message = string.Empty;

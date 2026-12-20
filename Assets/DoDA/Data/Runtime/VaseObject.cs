@@ -2,12 +2,15 @@ using UnityEngine;
 
 namespace DoDA.Data
 {
+    /// <summary>Marks a scene object as a vase and records its vase type.</summary>
     [DisallowMultipleComponent]
     public class VaseObject : MonoBehaviour
     {
+        /// <summary>The vase type, chosen from the Workbench rules. Empty means none is set.</summary>
         [SerializeField]
         private string vaseTypeId = string.Empty;
 
+        /// <summary>The vase type id, or an empty string when none is set.</summary>
         public string VaseTypeId
         {
             get { return vaseTypeId; }

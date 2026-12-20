@@ -2,20 +2,25 @@ using UnityEngine;
 
 namespace DoDA.Data
 {
+    /// <summary>Marks a scene object as a ROSE and records its target vase and its evidence type.</summary>
     [DisallowMultipleComponent]
     public class RoseObject : MonoBehaviour
     {
+        /// <summary>The vase this ROSE belongs to. Set in the Inspector with Pick vase or by dragging a vase in.</summary>
         [SerializeField]
         private VaseObject targetVase;
 
+        /// <summary>The evidence type of this ROSE, chosen from the Workbench rules. Empty means none is set.</summary>
         [SerializeField]
         private string evidenceInstanceId = string.Empty;
 
+        /// <summary>The target vase, or null when none is set.</summary>
         public VaseObject TargetVase
         {
             get { return targetVase; }
         }
 
+        /// <summary>The evidence instance id, or an empty string when none is set.</summary>
         public string EvidenceInstanceId
         {
             get { return evidenceInstanceId; }

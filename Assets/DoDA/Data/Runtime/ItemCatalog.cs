@@ -4,55 +4,93 @@ using UnityEngine;
 
 namespace DoDA.Data
 {
+    /// <summary>One footprint cell of an item as written in item_catalog.json: a zero-based column x and row y.</summary>
     [Serializable]
     public class ItemCellEntry
     {
+        /// <summary>Zero-based column of the cell.</summary>
         public int x;
+        /// <summary>Zero-based row of the cell.</summary>
         public int y;
     }
 
+    /// <summary>One typed slot an item offers, as written in item_catalog.json.</summary>
     [Serializable]
     public class ItemSlotEntry
     {
+        /// <summary>The slot type.</summary>
         public string slotType;
+        /// <summary>How many slots of this type the item offers. Must be at least 1.</summary>
         public int count;
     }
 
+    /// <summary>
+    /// One item row of item_catalog.json as the JSON utility reads it, before validation. ItemCatalog.TryParse validates it and builds an ItemDefinition.
+    /// </summary>
     [Serializable]
     public class ItemEntry
     {
+        /// <summary>Stable item id. Required and unique.</summary>
         public string itemId;
+        /// <summary>Name shown to the player. The item id is used when this is empty.</summary>
         public string displayName;
+        /// <summary>Description text of the item.</summary>
         public string description;
+        /// <summary>Cells the item covers, with no repeats and no negative values. At least one is required.</summary>
         public ItemCellEntry[] footprintCells;
+        /// <summary>
+        /// Footprint width in cells as exported. ItemCatalog works the width out from footprintCells and does not read this value.
+        /// </summary>
         public int footprintWidth;
+        /// <summary>
+        /// Footprint height in cells as exported. ItemCatalog works the height out from footprintCells and does not read this value.
+        /// </summary>
         public int footprintHeight;
+        /// <summary>Whether the item can be rotated in a grid.</summary>
         public bool canRotate;
+        /// <summary>Maximum quantity in one stack. Must be at least 1.</summary>
         public int stackLimit;
+        /// <summary>Worn category when the item is worn, otherwise empty.</summary>
         public string wornCategory;
+        /// <summary>Belt sub-category for belt items, otherwise empty.</summary>
         public string beltSubcategory;
+        /// <summary>Inventory capacity in cells that the item provides. Must not be negative.</summary>
         public int capacityCells;
+        /// <summary>Typed slots the item offers. May be empty.</summary>
         public ItemSlotEntry[] typedSlots;
+        /// <summary>Id of the weapon this item represents, or empty.</summary>
         public string weaponId;
+        /// <summary>Position in the export order. Items sort by sortOrder, then by id.</summary>
         public int sortOrder;
+        /// <summary>Only active items are put into the catalog. Inactive items are still validated.</summary>
         public bool active;
+        /// <summary>Weight in kilograms. Must not be negative. Information only: there is no weight limit (Ticket 29).</summary>
         public float weightKg;
+        /// <summary>The evidence type this item represents as a ROSE, or empty (Ticket 29).</summary>
         public string roseEvidenceId;
     }
 
+    /// <summary>The root object of item_catalog.json.</summary>
     [Serializable]
     public class ItemCatalogFile
     {
+        /// <summary>Export schema name. Must equal ItemCatalog.ExpectedSchema.</summary>
         public string schema;
+        /// <summary>Export contract version. Must equal ItemCatalog.ExpectedContractVersion.</summary>
         public string contractVersion;
+        /// <summary>All item rows, active and inactive.</summary>
         public ItemEntry[] items;
     }
 
+    /// <summary>One validated footprint cell: a zero-based column X and row Y.</summary>
     public struct ItemCell
     {
+        /// <summary>Zero-based column of the cell.</summary>
         public readonly int X;
+        /// <summary>Zero-based row of the cell.</summary>
         public readonly int Y;
 
+        /// <summary>Creates a cell at column x and row y.</summary>
         public ItemCell(int x, int y)
         {
             X = x;
@@ -60,11 +98,15 @@ namespace DoDA.Data
         }
     }
 
+    /// <summary>One validated typed slot: a slot type and how many slots of that type the item offers.</summary>
     public struct ItemSlot
     {
+        /// <summary>The slot type.</summary>
         public readonly string SlotType;
+        /// <summary>How many slots of this type the item offers.</summary>
         public readonly int Count;
 
+        /// <summary>Creates a typed slot.</summary>
         public ItemSlot(string slotType, int count)
         {
             SlotType = slotType;
@@ -72,8 +114,12 @@ namespace DoDA.Data
         }
     }
 
+    /// <summary>
+    /// The validated, read-only definition of one item: footprint, stack limit, worn data, weight and ROSE link. ItemCatalog.TryParse builds it, and the inventory code shares it.
+    /// </summary>
     public sealed class ItemDefinition
     {
+        /// <summary>Creates a definition from validated values. The weight defaults to 0 and the ROSE link to none.</summary>
         public ItemDefinition(
             string id, string displayName, string description, ItemCell[] cells, int width, int height,
             bool canRotate, int stackLimit, string wornCategory, string beltSubcategory, int capacityCells,
@@ -97,29 +143,48 @@ namespace DoDA.Data
             RoseEvidenceId = roseEvidenceId;
         }
 
+        /// <summary>Stable item id.</summary>
         public string Id { get; private set; }
+        /// <summary>Name shown to the player.</summary>
         public string DisplayName { get; private set; }
+        /// <summary>Description text of the item.</summary>
         public string Description { get; private set; }
+        /// <summary>Footprint cells as authored.</summary>
         public IReadOnlyList<ItemCell> Cells { get; private set; }
+        /// <summary>Footprint width in cells, worked out from the cells.</summary>
         public int Width { get; private set; }
+        /// <summary>Footprint height in cells, worked out from the cells.</summary>
         public int Height { get; private set; }
+        /// <summary>Whether the item can be rotated in a grid.</summary>
         public bool CanRotate { get; private set; }
+        /// <summary>Maximum quantity in one stack.</summary>
         public int StackLimit { get; private set; }
+        /// <summary>Worn category, or null when the item is not worn.</summary>
         public string WornCategory { get; private set; }
+        /// <summary>Belt sub-category, or null.</summary>
         public string BeltSubcategory { get; private set; }
+        /// <summary>Inventory capacity in cells that the item provides.</summary>
         public int CapacityCells { get; private set; }
+        /// <summary>Typed slots the item offers.</summary>
         public IReadOnlyList<ItemSlot> TypedSlots { get; private set; }
+        /// <summary>Id of the weapon this item represents, or null.</summary>
         public string WeaponId { get; private set; }
+        /// <summary>Export order key.</summary>
         public int SortOrder { get; private set; }
-        // Ticket 29: kilograms. Information only; there is no weight limit.
+        /// <summary>Weight in kilograms. Information only: there is no weight limit (Ticket 29).</summary>
         public float WeightKg { get; private set; }
-        // Ticket 29: the ROSE evidence type this item represents, or null.
+        /// <summary>The evidence type this item represents as a ROSE, or null (Ticket 29).</summary>
         public string RoseEvidenceId { get; private set; }
     }
 
+    /// <summary>
+    /// The validated item catalog read from the Workbench export item_catalog.json. It holds the active items in export order and finds them by id. Create one with TryParse.
+    /// </summary>
     public sealed class ItemCatalog
     {
+        /// <summary>The schema name the export must declare.</summary>
         public const string ExpectedSchema = "doda.item_catalog";
+        /// <summary>The contract version the export must declare. Any other version is refused.</summary>
         public const string ExpectedContractVersion = "2026-12-19.1";
         private const int MaxReportedProblems = 8;
 
@@ -130,12 +195,13 @@ namespace DoDA.Data
         {
         }
 
-        // Active items in export order (sortOrder, then id).
+        /// <summary>The active items in export order (sortOrder, then id).</summary>
         public IReadOnlyList<ItemDefinition> Items
         {
             get { return items; }
         }
 
+        /// <summary>Finds an item by id. Returns false for an empty or unknown id.</summary>
         public bool TryGetItem(string id, out ItemDefinition item)
         {
             item = null;
@@ -148,6 +214,7 @@ namespace DoDA.Data
             return c != 0 ? c : string.CompareOrdinal(a.Id, b.Id);
         }
 
+        /// <summary>Joins the first problems into one message and counts the rest.</summary>
         private static string Describe(List<string> problems)
         {
             int shown = Math.Min(problems.Count, MaxReportedProblems);
@@ -160,6 +227,7 @@ namespace DoDA.Data
             return text;
         }
 
+        /// <summary>Validates one entry. Each failure adds a problem, and the result is null when any problem was added.</summary>
         private static ItemDefinition Build(ItemEntry e, string label, List<string> problems)
         {
             int before = problems.Count;
@@ -242,6 +310,10 @@ namespace DoDA.Data
                 string.IsNullOrEmpty(e.roseEvidenceId) ? null : e.roseEvidenceId);
         }
 
+        /// <summary>
+        /// Parses and validates the export JSON and collects all item problems into one message. Returns false with a message and no catalog when the JSON, the schema, the contract version or any item is invalid.
+        /// </summary>
+        /// <remarks>Inactive items are validated but are not added to the catalog.</remarks>
         public static bool TryParse(string json, out ItemCatalog catalog, out string message)
         {
             catalog = null;

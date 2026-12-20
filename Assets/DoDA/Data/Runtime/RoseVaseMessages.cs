@@ -2,8 +2,10 @@ using System.Collections.Generic;
 
 namespace DoDA.Data
 {
+    /// <summary>The user-facing messages for the ROSE and vase issue flags.</summary>
     public static class RoseVaseMessages
     {
+        /// <summary>Returns one message for each flag set in issues, in a fixed order. Empty when no flag is set.</summary>
         public static string[] Describe(RoseVaseIssues issues)
         {
             List<string> list = new List<string>();
