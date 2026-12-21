@@ -152,18 +152,6 @@ namespace DoDA.TestRoom
             return l;
         }
 
-        private static void SetBorder(VisualElement ve, float width, Color color)
-        {
-            ve.style.borderLeftWidth = width;
-            ve.style.borderRightWidth = width;
-            ve.style.borderTopWidth = width;
-            ve.style.borderBottomWidth = width;
-            ve.style.borderLeftColor = color;
-            ve.style.borderRightColor = color;
-            ve.style.borderTopColor = color;
-            ve.style.borderBottomColor = color;
-        }
-
         private static VisualElement MakeBox(int x, int y, Color color)
         {
             VisualElement ve = new VisualElement();
@@ -199,30 +187,7 @@ namespace DoDA.TestRoom
             VisualElement docRoot = document.rootVisualElement;
             if (docRoot == null) return;
             if (styleSheet != null) docRoot.styleSheets.Add(styleSheet);
-            docRoot.style.flexGrow = 1f;
-            docRoot.pickingMode = PickingMode.Ignore;
-
-            root = new VisualElement();
-            root.style.position = Position.Absolute;
-            root.style.left = 0f;
-            root.style.top = 0f;
-            root.style.right = 0f;
-            root.style.bottom = 0f;
-            root.style.alignItems = Align.Center;
-            root.style.justifyContent = Justify.Center;
-            root.style.backgroundColor = new Color(0f, 0f, 0f, 0.65f);
-            root.style.display = DisplayStyle.None;
-            docRoot.Add(root);
-
-            VisualElement panel = new VisualElement();
-            panel.style.flexDirection = FlexDirection.Column;
-            panel.style.paddingLeft = 14f;
-            panel.style.paddingRight = 14f;
-            panel.style.paddingTop = 12f;
-            panel.style.paddingBottom = 12f;
-            panel.style.backgroundColor = new Color(0.08f, 0.09f, 0.11f, 0.97f);
-            SetBorder(panel, 1f, new Color(0.4f, 0.45f, 0.5f, 1f));
-            root.Add(panel);
+            root = TestRoomUi.BuildOverlay(docRoot, out VisualElement panel);
 
             Label title = MakeLabel("TAPLINE INVENTORY (temporary test screen)", 18, true);
             title.AddToClassList("inv-title");
@@ -326,7 +291,7 @@ namespace DoDA.TestRoom
             card.style.paddingTop = 12f;
             card.style.paddingBottom = 12f;
             card.style.backgroundColor = new Color(0.16f, 0.12f, 0.08f, 1f);
-            SetBorder(card, 2f, new Color(1f, 0.75f, 0.2f, 1f));
+            TestRoomUi.SetBorder(card, 2f, new Color(1f, 0.75f, 0.2f, 1f));
             confirmLabel = MakeLabel(string.Empty, 13, true);
             confirmLabel.style.marginBottom = 8f;
             card.Add(confirmLabel);
@@ -446,8 +411,8 @@ namespace DoDA.TestRoom
                     int cellX = cells[i].X;
                     int cellY = cells[i].Y;
                     VisualElement box = MakeBox(cellX, cellY, fill);
-                    if (isSelected) SetBorder(box, 3f, new Color(1f, 0.9f, 0.2f, 1f));
-                    else SetBorder(box, 1f, new Color(0f, 0f, 0f, 0.8f));
+                    if (isSelected) TestRoomUi.SetBorder(box, 3f, new Color(1f, 0.9f, 0.2f, 1f));
+                    else TestRoomUi.SetBorder(box, 1f, new Color(0f, 0f, 0f, 0.8f));
                     box.RegisterCallback<PointerDownEvent>(evt =>
                     {
                         if (evt.button != 0 || Busy()) return;
@@ -559,7 +524,7 @@ namespace DoDA.TestRoom
             foreach (ItemCell c in inventory.CellsOf(dragEntry))
             {
                 VisualElement g = MakeBox(c.X - dragEntry.X + tx, c.Y - dragEntry.Y + ty, fillColor);
-                SetBorder(g, 2f, edge);
+                TestRoomUi.SetBorder(g, 2f, edge);
                 g.pickingMode = PickingMode.Ignore;
                 ghostLayer.Add(g);
             }

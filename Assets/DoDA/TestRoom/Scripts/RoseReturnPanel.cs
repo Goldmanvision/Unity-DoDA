@@ -113,18 +113,6 @@ namespace DoDA.TestRoom
             return l;
         }
 
-        private static void SetBorder(VisualElement ve, float width, Color color)
-        {
-            ve.style.borderTopWidth = width;
-            ve.style.borderBottomWidth = width;
-            ve.style.borderLeftWidth = width;
-            ve.style.borderRightWidth = width;
-            ve.style.borderTopColor = color;
-            ve.style.borderBottomColor = color;
-            ve.style.borderLeftColor = color;
-            ve.style.borderRightColor = color;
-        }
-
         private static VisualElement MakeBox(int x, int y, Color color)
         {
             VisualElement ve = new VisualElement();
@@ -152,30 +140,7 @@ namespace DoDA.TestRoom
             if (built || document == null) return;
             VisualElement docRoot = document.rootVisualElement;
             if (docRoot == null) return;
-            docRoot.style.flexGrow = 1f;
-            docRoot.pickingMode = PickingMode.Ignore;
-
-            root = new VisualElement();
-            root.style.position = Position.Absolute;
-            root.style.left = 0f;
-            root.style.top = 0f;
-            root.style.right = 0f;
-            root.style.bottom = 0f;
-            root.style.alignItems = Align.Center;
-            root.style.justifyContent = Justify.Center;
-            root.style.backgroundColor = new Color(0f, 0f, 0f, 0.65f);
-            root.style.display = DisplayStyle.None;
-            docRoot.Add(root);
-
-            VisualElement panel = new VisualElement();
-            panel.style.flexDirection = FlexDirection.Column;
-            panel.style.paddingLeft = 14f;
-            panel.style.paddingRight = 14f;
-            panel.style.paddingTop = 12f;
-            panel.style.paddingBottom = 12f;
-            panel.style.backgroundColor = new Color(0.08f, 0.09f, 0.11f, 0.97f);
-            SetBorder(panel, 1f, new Color(0.4f, 0.45f, 0.5f, 1f));
-            root.Add(panel);
+            root = TestRoomUi.BuildOverlay(docRoot, out VisualElement panel);
 
             panel.Add(MakeLabel("PUT A ROSE BACK (temporary test panel)", 18, true));
             panel.Add(MakeLabel("Click a ROSE to select it. A carried ROSE goes into the vase grid when you click a cell there. A ROSE in the vase grid moves when you click another vase cell, and comes out when you click a cell of your grid. R rotates. Esc or Tab closes.", 12, false));
@@ -245,7 +210,7 @@ namespace DoDA.TestRoom
                 {
                     if (!layout.IsEnabled(x, y)) continue;
                     VisualElement cell = MakeBox(x, y, new Color(0.16f, 0.18f, 0.2f, 1f));
-                    SetBorder(cell, 1f, new Color(0.3f, 0.33f, 0.37f, 1f));
+                    TestRoomUi.SetBorder(cell, 1f, new Color(0.3f, 0.33f, 0.37f, 1f));
                     int cx = x;
                     int cy = y;
                     cell.RegisterCallback<PointerDownEvent>(evt => { OnCell(inVase, cx, cy); evt.StopPropagation(); });
@@ -263,7 +228,7 @@ namespace DoDA.TestRoom
                 for (int i = 0; i < cells.Length; i++)
                 {
                     VisualElement box = MakeBox(cells[i].X, cells[i].Y, color);
-                    if (ReferenceEquals(entry, selected)) SetBorder(box, 2f, Color.white); else SetBorder(box, 1f, new Color(0f, 0f, 0f, 0.6f));
+                    if (ReferenceEquals(entry, selected)) TestRoomUi.SetBorder(box, 2f, Color.white); else TestRoomUi.SetBorder(box, 1f, new Color(0f, 0f, 0f, 0.6f));
                     box.RegisterCallback<PointerDownEvent>(evt => { OnPiece(captured, inVase); evt.StopPropagation(); });
                     if (i == 0)
                     {
