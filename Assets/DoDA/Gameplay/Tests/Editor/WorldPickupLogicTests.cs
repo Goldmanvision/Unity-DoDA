@@ -7,46 +7,46 @@ namespace DoDA.Gameplay.Tests
     public class WorldPickupLogicTests
     {
         [Test]
-        public void NoPromptWhenNothingIsDropped()
+        public void NoPrompt_WhenNothingIsDropped()
         {
             Assert.IsFalse(OverflowPolicy.NeedsPrompt(false, 0));
             Assert.IsFalse(OverflowPolicy.NeedsPrompt(true, 0));
         }
 
         [Test]
-        public void PromptWhenItemsDropAndAutoDropIsOff()
+        public void Prompt_WhenItemsDropAndAutoDropIsOff()
         {
             Assert.IsTrue(OverflowPolicy.NeedsPrompt(false, 1));
             Assert.IsTrue(OverflowPolicy.NeedsPrompt(false, 4));
         }
 
         [Test]
-        public void NoPromptWhenItemsDropAndAutoDropIsOn()
+        public void NoPrompt_WhenItemsDropAndAutoDropIsOn()
         {
             Assert.IsFalse(OverflowPolicy.NeedsPrompt(true, 1));
             Assert.IsFalse(OverflowPolicy.NeedsPrompt(true, 4));
         }
 
         [Test]
-        public void TakenWhenEverythingFits()
+        public void Taken_WhenEverythingFits()
         {
             Assert.AreEqual(5, OverflowPolicy.Taken(5, 0));
         }
 
         [Test]
-        public void TakenIsZeroWhenNothingFits()
+        public void Taken_IsZeroWhenNothingFits()
         {
             Assert.AreEqual(0, OverflowPolicy.Taken(5, 5));
         }
 
         [Test]
-        public void TakenIsThePartThatFits()
+        public void Taken_IsThePartThatFits()
         {
             Assert.AreEqual(3, OverflowPolicy.Taken(5, 2));
         }
 
         [Test]
-        public void TakenClampsOddInputs()
+        public void Taken_ClampsOddInputs()
         {
             Assert.AreEqual(5, OverflowPolicy.Taken(5, -1));
             Assert.AreEqual(0, OverflowPolicy.Taken(5, 9));

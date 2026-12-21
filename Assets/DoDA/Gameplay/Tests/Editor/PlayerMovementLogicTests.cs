@@ -26,13 +26,13 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void NullSettingsThrow()
+        public void NullSettings_Throw()
         {
             Assert.Throws<ArgumentNullException>(() => new PlayerMovementLogic(null));
         }
 
         [Test]
-        public void WalkIsTheDefaultSpeed()
+        public void Walk_IsTheDefaultSpeed()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -42,7 +42,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void WalkRunToggleSwitchesBothWays()
+        public void WalkRunToggle_SwitchesBothWays()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -56,7 +56,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SprintHeldMovesAtSprintSpeedAndEndsOnRelease()
+        public void SprintHeld_MovesAtSprintSpeedAndEndsOnRelease()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -71,7 +71,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SprintNeedsForwardMovement()
+        public void Sprint_NeedsForwardMovement()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput i = new MovementInput();
@@ -84,7 +84,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CtrlTapTogglesCrouch()
+        public void CtrlTap_TogglesCrouch()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput t = new MovementInput();
@@ -96,7 +96,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CtrlHoldTogglesProne()
+        public void CtrlHold_TogglesProne()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput h = new MovementInput();
@@ -108,7 +108,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void ZTogglesProne()
+        public void Z_TogglesProne()
         {
             PlayerMovementLogic l = Prone(new PlayerMovementSettings());
             Assert.AreEqual(Stance.Prone, l.Stance);
@@ -119,7 +119,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CtrlTapFromProneGoesToCrouch()
+        public void CtrlTapFromProne_GoesToCrouch()
         {
             PlayerMovementLogic l = Prone(new PlayerMovementSettings());
             MovementInput t = new MovementInput();
@@ -129,7 +129,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SprintIsBlockedWhileCrouchedOrProne()
+        public void Sprint_IsBlockedWhileCrouchedOrProne()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput c = Fwd();
@@ -148,7 +148,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SprintToggleLatchesAndEndsWhenMovementStops()
+        public void SprintToggle_LatchesAndEndsWhenMovementStops()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             s.sprintMode = ActivationMode.Toggle;
@@ -166,7 +166,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void ProneCancelsToggledSprint()
+        public void Prone_CancelsToggledSprint()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             s.sprintMode = ActivationMode.Toggle;
@@ -185,7 +185,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CeilingKeepsACrouch()
+        public void Ceiling_KeepsACrouch()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput t = new MovementInput();
@@ -200,7 +200,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CeilingStopsStandingFromProneAtCrouch()
+        public void Ceiling_StopsStandingFromProneAtCrouch()
         {
             PlayerMovementLogic l = Prone(new PlayerMovementSettings());
             MovementInput z = new MovementInput();
@@ -211,7 +211,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LowCeilingKeepsProne()
+        public void LowCeiling_KeepsProne()
         {
             PlayerMovementLogic l = Prone(new PlayerMovementSettings());
             MovementInput t = new MovementInput();
@@ -223,7 +223,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CrouchHoldModeFollowsTheButtonAndTheCeiling()
+        public void CrouchHoldMode_FollowsTheButtonAndTheCeiling()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             s.crouchMode = ActivationMode.Hold;
@@ -242,7 +242,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void HoldModeProneStaysUntilCrouchIsHeld()
+        public void HoldModeProne_StaysUntilCrouchIsHeld()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             s.crouchMode = ActivationMode.Hold;
@@ -259,7 +259,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void CrouchAndProneApplyTheirSpeedMultipliers()
+        public void CrouchAndProne_ApplyTheirSpeedMultipliers()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic c = new PlayerMovementLogic(s);
@@ -275,7 +275,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void StanceHeightsChangeSmoothlyAndReachTheFractions()
+        public void StanceHeights_ChangeSmoothlyAndReachTheFractions()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -302,7 +302,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LeanHoldReachesFullLeanWithOffsetAndRoll()
+        public void LeanHold_ReachesFullLeanWithOffsetAndRoll()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -319,7 +319,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LeanKeysTogetherDoNotLeanAndRaiseTheEyeHeight()
+        public void LeanKeysTogether_DoNotLeanAndRaiseTheEyeHeight()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -336,7 +336,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void TipToeWorksInEveryStance()
+        public void TipToe_WorksInEveryStance()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -351,7 +351,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void TipToeFromProneRaisesTheViewToCrouchEyeHeight()
+        public void TipToeFromProne_RaisesTheViewToCrouchEyeHeight()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = Prone(s);
@@ -363,7 +363,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void BlockedTipToeDoesNotRaiseTheView()
+        public void BlockedTipToe_DoesNotRaiseTheView()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -377,7 +377,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SingleLeanKeyWaitsForTheChordWindow()
+        public void SingleLeanKey_WaitsForTheChordWindow()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -390,7 +390,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void SecondKeyInsideTheChordWindowNeverStartsALean()
+        public void SecondKeyInsideTheChordWindow_NeverStartsALean()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -405,7 +405,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void ReleasingOneTipToeKeyDoesNotStartALean()
+        public void ReleasingOneTipToeKey_DoesNotStartALean()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -425,7 +425,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void TipToeKeysKeepTheLeanAimActiveUntilBothAreReleased()
+        public void TipToeKeys_KeepTheLeanAimActiveUntilBothAreReleased()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             PlayerMovementLogic l = new PlayerMovementLogic(s);
@@ -443,7 +443,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LeanToggleModeLatchesAndSwitchesSides()
+        public void LeanToggleMode_LatchesAndSwitchesSides()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             s.leanMode = ActivationMode.Toggle;
@@ -464,7 +464,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void WallBlocksLeanOnThatSideOnly()
+        public void Wall_BlocksLeanOnThatSideOnly()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput i = new MovementInput();
@@ -481,7 +481,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LeanIsSuppressedWhileSprinting()
+        public void Lean_IsSuppressedWhileSprinting()
         {
             PlayerMovementLogic l = new PlayerMovementLogic(new PlayerMovementSettings());
             MovementInput i = Fwd();
@@ -493,7 +493,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LeanWorksWhileCrouchedAndProne()
+        public void Lean_WorksWhileCrouchedAndProne()
         {
             PlayerMovementSettings s = new PlayerMovementSettings();
             MovementInput lean = new MovementInput();

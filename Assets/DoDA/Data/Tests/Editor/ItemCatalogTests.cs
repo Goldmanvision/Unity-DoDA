@@ -254,7 +254,7 @@ namespace DoDA.Data.Tests
         }
 
         [Test]
-        public void WeightKgAndRoseEvidenceIdParse()
+        public void WeightKgAndRoseEvidenceId_Parse()
         {
             string json = "{\"schema\":\"doda.item_catalog\",\"contractVersion\":\"2026-12-19.1\",\"items\":[{\"itemId\":\"ITEM_W\",\"displayName\":\"W\",\"description\":\"\",\"footprintCells\":[{\"x\":0,\"y\":0}],\"footprintWidth\":1,\"footprintHeight\":1,\"canRotate\":false,\"stackLimit\":1,\"capacityCells\":0,\"typedSlots\":[],\"sortOrder\":1,\"weightKg\":0.7,\"roseEvidenceId\":\"EVI_X\",\"active\":true}]}";
             ItemCatalog catalog;

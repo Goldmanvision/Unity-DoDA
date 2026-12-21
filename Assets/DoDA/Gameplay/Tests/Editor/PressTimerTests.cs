@@ -9,7 +9,7 @@ namespace DoDA.Gameplay.Tests
         private const float Hold = 0.25f;
 
         [Test]
-        public void ShortPressIsATapOnTheReleaseFrameOnly()
+        public void ShortPress_IsATapOnTheReleaseFrameOnly()
         {
             PressTimer t = new PressTimer();
             t.Update(true, 0.1f, Tap, Hold);
@@ -21,7 +21,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void LongPressStartsAHoldOnceAndIsNotATap()
+        public void LongPress_StartsAHoldOnceAndIsNotATap()
         {
             PressTimer t = new PressTimer();
             int starts = 0;
@@ -38,7 +38,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void NothingHappensWithoutAPress()
+        public void Nothing_HappensWithoutAPress()
         {
             PressTimer t = new PressTimer();
             t.Update(false, 0.1f, Tap, Hold);
@@ -48,7 +48,7 @@ namespace DoDA.Gameplay.Tests
         }
 
         [Test]
-        public void TwoSeparateTapsAreBothReported()
+        public void TwoSeparateTaps_AreBothReported()
         {
             PressTimer t = new PressTimer();
             t.Update(true, 0.05f, Tap, Hold);

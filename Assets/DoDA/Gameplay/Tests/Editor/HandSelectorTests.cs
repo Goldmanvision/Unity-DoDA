@@ -8,7 +8,7 @@ namespace DoDA.Gameplay.Tests
         private const float Band = 0.3f;
 
         [Test]
-        public void StartsWithTheGivenHand()
+        public void Starts_WithTheGivenHand()
         {
             Assert.AreEqual(HandSide.Left, new HandSelector(HandSide.Left).Current);
             Assert.AreEqual(HandSide.Right, new HandSelector(HandSide.Right).Current);
