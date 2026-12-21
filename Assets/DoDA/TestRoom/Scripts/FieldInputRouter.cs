@@ -5,11 +5,19 @@ using UnityEngine.UI;
 
 namespace DoDA.TestRoom
 {
+    /// <summary>
+    /// Which part of the game receives the player's input. Field: the player controls the character in the
+    /// world. UI: a panel has taken over, and the field actions such as move and fire read as idle.
+    /// </summary>
     public enum FieldInputMode { Field, UI }
 
-    // Ticket 01 test router, reworked in Ticket 22: it keeps its public members and the Field/UI mode and cursor handling,
-    // and reads its actions from the InputSystem_Actions asset (Player map, Keyboard&Mouse bindings only).
-    // Left Ctrl, Q and E tell a tap from a hold (Input Bindings page); the timings are placeholders set in the Inspector.
+    /// <summary>
+    /// The input router of the test room (Ticket 01, reworked in Ticket 22). It keeps the Field and UI
+    /// modes and the cursor handling, and reads its actions from the InputSystem_Actions asset (Player map,
+    /// Keyboard and Mouse bindings only). Left Ctrl, Q and E tell a tap from a hold (see the Input Bindings
+    /// page); the timings are placeholders set in the Inspector. TestRoomSceneBuilder adds it to a systems
+    /// object of the TestRoom scene.
+    /// </summary>
     public class FieldInputRouter : MonoBehaviour
     {
         [SerializeField] private Text modeLabel;
@@ -50,43 +58,74 @@ namespace DoDA.TestRoom
         private bool ready;
         private int lookBlockedThroughFrame = -1;
 
+        /// <summary>The current mode, Field or UI.</summary>
         public FieldInputMode Mode { get; private set; } = FieldInputMode.Field;
 
+        /// <summary>Raised with the new mode when the mode changes.</summary>
         public event System.Action<FieldInputMode> ModeChanged;
 
-        // Ticket 26: the panel that owns UI mode. Panels name themselves when they ask for UI mode; Field mode clears it.
+        /// <summary>The UI owner name of the TAPLINE panel.</summary>
         public const string OwnerTapline = "TAPLINE";
+        /// <summary>The UI owner name of the FOIMS-X panel.</summary>
         public const string OwnerFoimsX = "FOIMS-X";
+        /// <summary>
+        /// The name of the panel that owns UI mode, or null in Field mode (Ticket 26). A panel names itself
+        /// when it asks for UI mode; Field mode clears it.
+        /// </summary>
         public string UiOwner { get; private set; }
         private InputAction foimsXAction;
 
         private bool FieldActive { get { return ready && Mode == FieldInputMode.Field; } }
 
+        /// <summary>The move input as a vector, or zero outside Field mode.</summary>
         public Vector2 Move { get { return FieldActive ? moveAction.ReadValue<Vector2>() : Vector2.zero; } }
+        /// <summary>True while the aim button is held in Field mode.</summary>
         public bool AimHeld { get { return FieldActive && aimAction.IsPressed(); } }
+        /// <summary>True while the sprint button is held in Field mode.</summary>
         public bool SprintHeld { get { return FieldActive && sprintAction.IsPressed(); } }
+        /// <summary>True on the frame the sprint button is pressed in Field mode.</summary>
         public bool SprintPressed { get { return FieldActive && sprintAction.WasPressedThisFrame(); } }
+        /// <summary>True on the frame the prone button is pressed in Field mode.</summary>
         public bool PronePressed { get { return FieldActive && proneAction.WasPressedThisFrame(); } }
+        /// <summary>True on the frame the walk and run toggle is pressed in Field mode.</summary>
         public bool WalkRunTogglePressed { get { return FieldActive && walkRunAction.WasPressedThisFrame(); } }
 
+        /// <summary>True while the crouch button is held in Field mode.</summary>
         public bool CrouchHeld { get { return FieldActive && crouchAction.IsPressed(); } }
+        /// <summary>True on the frame a short press of the crouch button is released, which counts as a tap.</summary>
         public bool CrouchTapped { get { RefreshTimers(); return crouchTimer.Tapped; } }
+        /// <summary>True on the frame a long press of the crouch button becomes a hold.</summary>
         public bool CrouchHoldStarted { get { RefreshTimers(); return crouchTimer.HoldStarted; } }
 
+        /// <summary>True while the left lean key is held long enough to count as a hold.</summary>
         public bool LeanLeftHeld { get { RefreshTimers(); return leanLeftTimer.HeldLong; } }
+        /// <summary>True on the frame the left lean key press becomes a hold.</summary>
         public bool LeanLeftPressed { get { RefreshTimers(); return leanLeftTimer.HoldStarted; } }
+        /// <summary>True while the right lean key is held long enough to count as a hold.</summary>
         public bool LeanRightHeld { get { RefreshTimers(); return leanRightTimer.HeldLong; } }
+        /// <summary>True on the frame the right lean key press becomes a hold.</summary>
         public bool LeanRightPressed { get { RefreshTimers(); return leanRightTimer.HoldStarted; } }
 
-        // Ticket 23: the Attack action (left mouse) is the placeholder Fire input; a shot needs a new press.
+        /// <summary>
+        /// True on the frame the fire button is pressed in Field mode. The Attack action (left mouse) is the
+        /// placeholder Fire input, and a shot needs a new press (Ticket 23).
+        /// </summary>
         public bool FirePressed { get { return FieldActive && attackAction.WasPressedThisFrame(); } }
 
-        // Ticket 27: the Interact action (F) is the temporary pickup command until the Ticket 28 interaction system.
+        /// <summary>
+        /// True on the frame the Interact action (F) is pressed in Field mode, and false when the actions asset
+        /// has no Interact action. It started as the temporary pickup command of Ticket 27; the interaction
+        /// system of Ticket 28 uses F to interact.
+        /// </summary>
         public bool InteractPressed { get { return FieldActive && interactAction != null && interactAction.WasPressedThisFrame(); } }
 
-        // Ticket 28: the Holster action (H) toggles between empty hands and the weapon.
+        /// <summary>
+        /// True on the frame the Holster action (H) is pressed in Field mode, and false when the actions asset
+        /// has no Holster action. It toggles between empty hands and the weapon (Ticket 28).
+        /// </summary>
         public bool HolsterPressed { get { return FieldActive && holsterAction != null && holsterAction.WasPressedThisFrame(); } }
 
+        /// <summary>The mouse look movement of this frame.</summary>
         public Vector2 LookDelta
         {
             get
@@ -202,11 +241,16 @@ namespace DoDA.TestRoom
             else if (UiOwner == OwnerFoimsX) SetMode(FieldInputMode.Field, null);
         }
 
+        /// <summary>Sets the mode with no owner.</summary>
         public void SetMode(FieldInputMode mode)
         {
             SetMode(mode, null);
         }
 
+        /// <summary>
+        /// Sets the mode. In UI mode owner names the panel that asks for it (see UiOwner). Field mode clears
+        /// the owner and holds look input back for one frame.
+        /// </summary>
         public void SetMode(FieldInputMode mode, string owner)
         {
             Mode = mode;

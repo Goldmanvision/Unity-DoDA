@@ -7,24 +7,33 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 26 fixture: colored multi-cell placeholders defined in code plus the active catalog items.
-    // The catalog JSON is read directly, so the loader validation is not applied to the fixture.
+    /// <summary>
+    /// Ticket 26 fixture: colored multi-cell placeholder items defined in code, plus the active items of
+    /// the catalog. The catalog JSON is read directly, so the loader validation is not applied to the
+    /// fixture.
+    /// </summary>
     public sealed class InventoryFixtureData
     {
+        /// <summary>The base capacity of the test inventory grid, in cells.</summary>
         public const int Capacity = 20;
 
         private readonly Dictionary<string, ItemDefinition> byId = new Dictionary<string, ItemDefinition>(StringComparer.Ordinal);
         private readonly Dictionary<string, Color> colors = new Dictionary<string, Color>(StringComparer.Ordinal);
 
+        /// <summary>The item definitions of the fixture: the placeholders and the active catalog items.</summary>
         public readonly List<ItemDefinition> Items = new List<ItemDefinition>();
+        /// <summary>The starting loadout as pairs of item id and count.</summary>
         public readonly List<KeyValuePair<string, int>> Loadout = new List<KeyValuePair<string, int>>();
+        /// <summary>A short text note about the fixture; empty by default.</summary>
         public string Note = string.Empty;
 
+        /// <summary>Finds an item definition by id. Returns false when the id is not in the fixture.</summary>
         public bool TryGet(string id, out ItemDefinition def)
         {
             return byId.TryGetValue(id, out def);
         }
 
+        /// <summary>The display color for an item id.</summary>
         public Color ColorFor(string id)
         {
             Color c;
@@ -132,6 +141,7 @@ namespace DoDA.TestRoom
             }
         }
 
+        /// <summary>Builds the fixture: the placeholders defined in code plus the active catalog items.</summary>
         public static InventoryFixtureData Build()
         {
             InventoryFixtureData d = new InventoryFixtureData();

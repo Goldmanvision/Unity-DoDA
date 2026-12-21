@@ -4,25 +4,42 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Where the hand sprite placeholder sits. One block per weapon later, so sprite positions can be tuned on the fly.
+    /// <summary>
+    /// Where the hand sprite placeholder sits. One block per weapon later, so the sprite positions can be
+    /// tuned on the fly.
+    /// </summary>
     [Serializable]
     public class HandSpriteLayout
     {
+        /// <summary>
+        /// The circle diameter as a fraction of the screen height. Higher: a bigger sprite. Lower: a smaller
+        /// sprite.
+        /// </summary>
         [Tooltip("Circle diameter as a fraction of the screen height. Higher: a bigger sprite. Lower: a smaller sprite.")]
         [Range(0.05f, 0.6f)] public float diameterFraction = 0.25f;
 
+        /// <summary>
+        /// How far sideways the circle travels at the aim box edge, as a fraction of the screen width from the
+        /// center.
+        /// </summary>
         [Tooltip("How far sideways the circle travels at the aim box edge, as a fraction of the screen width from the center. Higher: the sprite swings farther to the sides. Lower: it stays nearer the middle.")]
         [Range(0.05f, 0.5f)] public float travelFraction = 0.35f;
 
+        /// <summary>
+        /// Where the circle center sits relative to the crosshair, as a fraction of the screen height (x right,
+        /// y up). The default puts it below the crosshair.
+        /// </summary>
         [Tooltip("Where the circle center sits relative to the crosshair, as a fraction of the screen height (x right, y up). The default (0, -0.425) puts it below the crosshair. A less negative y moves the sprite up toward the crosshair. A negative x moves it left, a positive x moves it right.")]
         public Vector2 offsetFromCrosshair = new Vector2(0f, -0.425f);
     }
 
-    // Ticket 23 test only: a large placeholder circle that stands in for the hand sprite.
-    // The shot, its line and its sound start at the circle. The circle follows the crosshair sideways and up and down,
-    // and its letter and color show the hand sprite to use: R right hand, L left hand, C center grip.
-    // It is created automatically when a scene with a TestRoomShooter starts. To keep Inspector changes,
-    // add this component to an object in the scene yourself, and the automatic one is skipped.
+    /// <summary>
+    /// Ticket 23, test only: a large placeholder circle that stands in for the hand sprite. The shot, its
+    /// line and its sound start at the circle. The circle follows the crosshair sideways and up and down,
+    /// and its letter and color show the hand sprite to use: R right hand, L left hand, C center grip. It
+    /// is created automatically when a scene with a TestRoomShooter starts. To keep Inspector changes, add
+    /// this component to an object in the scene yourself, and the automatic one is skipped.
+    /// </summary>
     public class HandIndicator : MonoBehaviour
     {
         [SerializeField] private TestRoomShooter shooter;
@@ -47,13 +64,18 @@ namespace DoDA.TestRoom
         private bool reachLower;
         private bool reachEmpty;
 
+        /// <summary>The placement settings of the circle.</summary>
         public HandSpriteLayout Layout
         {
             get { return layout; }
             set { if (value != null) layout = value; }
         }
 
-        // Ticket 28: placeholder for the half-reach and the lower-and-rise. amount runs 0 to 1. targetScreen is in pixels, y up.
+        /// <summary>
+        /// The placeholder movement for the half-reach and the lower-and-rise (Ticket 28). amount runs 0 to 1,
+        /// and targetScreen is in pixels, y up. lower selects the lower-and-rise form, and empty is true while
+        /// the hand holds nothing.
+        /// </summary>
         public void SetReach(Vector2 targetScreen, float amount, bool lower, bool empty = false)
         {
             reachTarget = targetScreen;
@@ -62,7 +84,9 @@ namespace DoDA.TestRoom
             reachEmpty = empty;
         }
 
-        // The circle center in screen pixels, y up, as used by Camera.ScreenPointToRay.
+        /// <summary>
+        /// Returns true and the circle center in screen pixels, y up, as used by Camera.ScreenPointToRay.
+        /// </summary>
         public bool TryGetScreenPoint(out Vector2 point)
         {
             point = screenPoint;

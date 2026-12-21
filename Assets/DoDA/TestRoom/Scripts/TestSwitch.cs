@@ -2,12 +2,16 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 28 test only: a cube that changes color each time the player interacts with it.
+    /// <summary>
+    /// Ticket 28, test only: a cube that changes color each time the player interacts with it.
+    /// PlayerInteraction adds it when it spawns the test switch.
+    /// </summary>
     public sealed class TestSwitch : MonoBehaviour, IInteractable
     {
         private bool on;
         private Renderer rend;
 
+        /// <summary>The prompt text, Switch (on) or Switch (off).</summary>
         public string Prompt { get { return on ? "Switch (on)" : "Switch (off)"; } }
 
         private void Awake()
@@ -16,6 +20,7 @@ namespace DoDA.TestRoom
             Apply();
         }
 
+        /// <summary>Flips the switch and updates its color.</summary>
         public void Interact(PlayerInteraction by)
         {
             on = !on;

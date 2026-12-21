@@ -3,11 +3,14 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 01 test mover, extended in Ticket 22 with walk, run, sprint, crouch, prone, lean and tip-toe.
-    // Aim box off: mouse delta turns the player (yaw) and pitches the camera (mouselook).
-    // Aim box on (Ticket 03): mouse movement pushing against the aim box edge turns the player and
-    // pitches the camera, in degrees per mouse count. No mouse movement means no turn.
-    // Stance, speed and lean rules live in DoDA.Gameplay.PlayerMovementLogic; speeds and sizes are placeholders.
+    /// <summary>
+    /// The test mover (Ticket 01), extended in Ticket 22 with walk, run, sprint, crouch, prone, lean and
+    /// tip-toe. Aim box off: mouse delta turns the player (yaw) and pitches the camera (mouselook). Aim box
+    /// on (Ticket 03): mouse movement pushing against the aim box edge turns the player and pitches the
+    /// camera, in degrees per mouse count. No mouse movement means no turn. Stance, speed and lean rules
+    /// live in DoDA.Gameplay.PlayerMovementLogic; speeds and sizes are placeholders. TestRoomSceneBuilder
+    /// adds it to the Player object, and it needs a CharacterController.
+    /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class TestRoomPlayerMover : MonoBehaviour
     {
@@ -43,10 +46,16 @@ namespace DoDA.TestRoom
         private float verticalVelocity;
         private float pitch;
 
-        // Ticket 23: the side the player is leaning to now (-1 left, 0 none, 1 right), used to pick the weapon hand.
+        /// <summary>
+        /// Ticket 23: the side the player is leaning to now (-1 left, 0 none, 1 right), used to pick the weapon
+        /// hand.
+        /// </summary>
         public int LeanSide { get { return logic != null ? logic.LeanDirection : 0; } }
 
-        // Ticket 23: true while tip-toe (Q and E together) has risen past half way. Shots then start at the bottom center.
+        /// <summary>
+        /// Ticket 23: true while tip-toe (Q and E together) has risen past half way. Shots then start at the
+        /// bottom center.
+        /// </summary>
         public bool TipToeActive { get { return logic != null && logic.TipToeAmount > 0.5f; } }
 
         private void Awake()

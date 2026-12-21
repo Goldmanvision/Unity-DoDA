@@ -15,14 +15,23 @@ namespace DoDA.FoimsX
     /// <summary>Why a personnel snapshot was rejected, or None.</summary>
     public enum PersonnelValidationReason
     {
+        /// <summary>No problem: the snapshot was accepted.</summary>
         None,
+        /// <summary>The API version of the snapshot is not the one this code supports.</summary>
         IncompatibleApiVersion,
+        /// <summary>A count in the snapshot is negative.</summary>
         NegativeCount,
+        /// <summary>A count does not match the number of entries it describes.</summary>
         CountSizeMismatch,
+        /// <summary>A person has a blank id.</summary>
         BlankPersonId,
+        /// <summary>A person has a blank display name.</summary>
         BlankDisplayName,
+        /// <summary>Two people share the same id.</summary>
         DuplicatePersonId,
+        /// <summary>A person has a status value that is not valid.</summary>
         InvalidStatusValue,
+        /// <summary>A person has assignment fields that are only partly set.</summary>
         MixedAssignmentTriple
     }
 
@@ -63,7 +72,6 @@ namespace DoDA.FoimsX
     /// <summary>
     /// One snapshot of the personnel list, as a Unity C# model of the DoDA Personnel V1 snapshot.
     /// </summary>
-    /// System.Xml.XmlDocument
     public sealed class PersonnelSnapshotV1
     {
         /// <summary>The API version of the snapshot.</summary>
@@ -102,13 +110,11 @@ namespace DoDA.FoimsX
         /// <summary>
         /// The API version this model supports.
         /// </summary>
-        /// System.Xml.XmlDocument
         public const int SupportedApiVersion = 1;
 
         /// <summary>
         /// Checks the snapshot in this order: API version, count, count against the number of records, then each record (id, name, duplicate id, status, assignment). The first failure rejects it.
         /// </summary>
-        /// System.Xml.XmlDocument
         public static void Validate(PersonnelSnapshotV1 s)
         {
             s.IsValid = false;

@@ -3,12 +3,16 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
+    /// <summary>The setting that chooses when the hand reach starts: OnPress or WhileLooking.</summary>
     public enum ReachTrigger { OnPress, WhileLooking }
 
-    // Ticket 28: the interaction system. F, or a left click while aiming with empty hands, interacts with what the player looks at.
-    // H toggles holstered (empty hands) and weapon out. A left click fires only while the weapon is out.
-    // The hand circle plays a placeholder half-reach (empty hands) or four-step put-away, empty grab, put-away and raise (hands occupied) animation.
-    // It creates itself when a scene with a FieldInputRouter starts. Add it to an object yourself to keep Inspector changes.
+    /// <summary>
+    /// Ticket 28: the interaction system. F, or a left click while aiming with empty hands, interacts with
+    /// what the player looks at. H toggles holstered (empty hands) and weapon out. A left click fires only
+    /// while the weapon is out. The hand circle plays a placeholder half-reach (empty hands) or a four-step
+    /// put-away, empty grab, put-away and raise animation (hands occupied). It creates itself when a scene
+    /// with a FieldInputRouter starts. Add it to an object yourself to keep Inspector changes.
+    /// </summary>
     public sealed class PlayerInteraction : MonoBehaviour
     {
         [Tooltip("When the animation starts. OnPress: when F or the click is used on something in reach, and the interaction happens at the first peak. WhileLooking: while the player looks at something in reach, as a hint, and F or the click interacts at once. The final choice is still open (GDD-1011).")]
@@ -37,6 +41,7 @@ namespace DoDA.TestRoom
         private string message = string.Empty;
         private float messageUntil;
 
+        /// <summary>True while the hands are empty (holstered), and false while the weapon is out.</summary>
         public bool Holstered { get { return holstered; } }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

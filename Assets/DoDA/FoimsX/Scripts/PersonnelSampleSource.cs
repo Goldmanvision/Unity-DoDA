@@ -15,7 +15,6 @@ namespace DoDA.FoimsX
     /// <summary>
     /// A source that returns built-in sample snapshots.
     /// </summary>
-    /// System.Xml.XmlDocument
     public sealed class PersonnelSampleSource : IPersonnelSnapshotSource
     {
         /// <summary>The sample set that Acquire returns.</summary>

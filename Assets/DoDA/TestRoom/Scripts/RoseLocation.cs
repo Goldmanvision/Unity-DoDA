@@ -4,9 +4,12 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 30: added at runtime to each ROSE object. It is the interactable of one 3D slot of a vase. The slot index counts from the
-    // leftmost slot (index 0) to the rightmost and is set by the system. A shown model means a piece sits in the slot: F takes it.
-    // A hidden model means the slot is empty: F opens the return panel for the vase. The model is tinted with the piece color.
+    /// <summary>
+    /// Ticket 30: added at runtime to each ROSE object by RoseReturnSystem. It is the interactable of one
+    /// 3D slot of a vase. The slot index counts from the leftmost slot (index 0) to the rightmost and is
+    /// set by the system. A shown model means a piece sits in the slot: F takes it. A hidden model means
+    /// the slot is empty: F opens the return panel for the vase. The model is tinted with the piece color.
+    /// </summary>
     public sealed class RoseLocation : MonoBehaviour, IInteractable
     {
         private RoseReturnSystem system;
@@ -15,9 +18,12 @@ namespace DoDA.TestRoom
         private Renderer[] renderers = new Renderer[0];
         private MaterialPropertyBlock block;
 
+        /// <summary>The vase this slot belongs to.</summary>
         public VaseReturn Vase { get { return vase; } }
+        /// <summary>The slot index, counted from the leftmost slot (0) to the rightmost.</summary>
         public int Index { get { return index; } }
 
+        /// <summary>The text shown when the player looks at the slot.</summary>
         public string Prompt
         {
             get
@@ -27,6 +33,7 @@ namespace DoDA.TestRoom
             }
         }
 
+        /// <summary>Sets the owning system, the vase and the slot index.</summary>
         public void Setup(RoseReturnSystem owner, VaseReturn target, int slot)
         {
             system = owner;
@@ -36,16 +43,22 @@ namespace DoDA.TestRoom
             EnsureCollider();
         }
 
+        /// <summary>Changes the slot index. The system calls it when it reorders the slots.</summary>
         public void SetIndex(int slot)
         {
             index = slot;
         }
 
+        /// <summary>
+        /// Passes the interaction to the RoseReturnSystem, which takes the piece out of the slot or opens the
+        /// return panel for the vase.
+        /// </summary>
         public void Interact(PlayerInteraction by)
         {
             if (system != null) system.Interact(this);
         }
 
+        /// <summary>Shows or hides the slot model and tints it with the piece color.</summary>
         public void SetShown(bool shown, Color color)
         {
             if (block == null) block = new MaterialPropertyBlock();

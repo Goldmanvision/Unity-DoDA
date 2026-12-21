@@ -4,9 +4,12 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 27: the player inventory shared by the inventory screen, the temporary F pickup and the drop.
-    // It owns the Loadout, holds the auto-drop option and spawns a few test items in front of the player at the start.
-    // The Ticket 28 interaction system replaces the temporary F pickup. The screen adds this component to its own object if none exists.
+    /// <summary>
+    /// Ticket 27: the player inventory shared by the inventory screen, the temporary F pickup and the drop.
+    /// It owns the Loadout, holds the auto-drop option and spawns a few test items in front of the player
+    /// at the start. The Ticket 28 interaction system replaces the temporary F pickup. The inventory screen
+    /// adds this component to its own object if none exists.
+    /// </summary>
     public sealed class PlayerInventory : MonoBehaviour
     {
         [Tooltip("Auto drop on capacity loss. On: when wearing, removing or a capacity change leaves items without room, the overflow drops to the floor with no question asked. Off: the screen asks first and the change can be cancelled. Either way the inventory repacks first and drops only what does not fit. Placeholder default off. What the option finally changes is open (GDD-949).")]
@@ -23,9 +26,16 @@ namespace DoDA.TestRoom
         private string message = string.Empty;
         private float messageUntil;
 
+        /// <summary>
+        /// True when items that no longer fit after a capacity loss are dropped without asking. When false, the
+        /// screen asks first.
+        /// </summary>
         public bool AutoDropOnCapacityLoss { get { return autoDropOnCapacityLoss; } }
+        /// <summary>The test item fixture, built on first use.</summary>
         public InventoryFixtureData Fixture { get { Ensure(); return fixture; } }
+        /// <summary>The loadout of the player, created on first use.</summary>
         public Loadout Loadout { get { Ensure(); return loadout; } }
+        /// <summary>The reach distance used for picking up items.</summary>
         public float Reach { get { return reach; } }
 
         private void Ensure()
@@ -34,6 +44,7 @@ namespace DoDA.TestRoom
             if (loadout == null) loadout = new Loadout(InventoryFixtureData.Capacity);
         }
 
+        /// <summary>Replaces the loadout with a new one of the fixture capacity.</summary>
         public void ResetLoadout()
         {
             Ensure();
@@ -73,7 +84,10 @@ namespace DoDA.TestRoom
             messageUntil = Time.time + 2.5f;
         }
 
-        // Ticket 28: called by WorldItem when the interaction system picks it up.
+        /// <summary>
+        /// Takes a world item into the inventory. WorldItem calls it when the interaction system picks the item
+        /// up (Ticket 28).
+        /// </summary>
         public void PickUp(WorldItem found)
         {
             Ensure();

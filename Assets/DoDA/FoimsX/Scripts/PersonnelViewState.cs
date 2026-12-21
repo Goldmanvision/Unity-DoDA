@@ -3,22 +3,27 @@ namespace DoDA.FoimsX
     /// <summary>
     /// What the personnel view shows.
     /// </summary>
-    /// System.Xml.XmlDocument
     public enum PersonnelViewStateKind
     {
+        /// <summary>No personnel snapshot is available yet.</summary>
         Unavailable,
+        /// <summary>The snapshot has an incompatible API version.</summary>
         InvalidVersion,
+        /// <summary>A valid snapshot with no people.</summary>
         Empty,
+        /// <summary>The view shows data that is out of date.</summary>
         Stale,
+        /// <summary>The selected person is no longer in the snapshot.</summary>
         SelectedPersonDisappeared,
+        /// <summary>The selected person has no assignment.</summary>
         Unassigned,
+        /// <summary>A valid snapshot with people to show.</summary>
         Populated
     }
 
     /// <summary>
     /// The state of the personnel view: what it shows, the selected person and the last accepted snapshot.
     /// </summary>
-    /// System.Xml.XmlDocument
     public sealed class PersonnelViewState
     {
         /// <summary>What the view shows now.</summary>
@@ -90,7 +95,6 @@ namespace DoDA.FoimsX
         /// <summary>
         /// Selects the person with the given id from the last accepted snapshot. An empty id clears the selection.
         /// </summary>
-        /// System.Xml.XmlDocument
         public bool SelectById(string personIdText)
         {
             if (string.IsNullOrEmpty(personIdText))

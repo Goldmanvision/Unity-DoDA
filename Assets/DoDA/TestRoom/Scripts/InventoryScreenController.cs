@@ -7,10 +7,15 @@ using UnityEngine.UIElements;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 26: temporary inventory screen in UI Toolkit. Tab opens it in the field as the stand-in for TAPLINE.
-    // Click an item to select it and drag it to move it, or click an empty cell to move the selected item so it covers that cell.
-    // R rotates. Wear selected moves an item into the worn items table and adds its capacity; Unequip returns it to the grid.
-    // A change that would leave items without room asks first, then puts them on the floor list (real floor pickups are Ticket 27).
+    /// <summary>
+    /// Ticket 26: the temporary inventory screen in UI Toolkit. Tab opens it in the field as the stand-in
+    /// for TAPLINE. Click an item to select it and drag it to move it, or click an empty cell to move the
+    /// selected item so it covers that cell. R rotates. Wear selected moves an item into the worn items
+    /// table and adds its capacity; Unequip returns it to the grid. A change that would leave items without
+    /// room asks first, then puts them on the floor list (real floor pickups are Ticket 27). It needs a
+    /// UIDocument on the same object. InventoryScreenSetup adds it to the open scene, and the TestRoom
+    /// scene has it.
+    /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class InventoryScreenController : MonoBehaviour
     {

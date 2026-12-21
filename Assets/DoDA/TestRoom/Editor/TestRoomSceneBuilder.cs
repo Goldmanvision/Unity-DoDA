@@ -6,12 +6,19 @@ using UnityEngine.UI;
 
 namespace DoDA.TestRoom.EditorTools
 {
-    // Builds Assets/Scenes/TestRoom.unity. Refuses to run if the scene already exists. Never touches SampleScene.
+    /// <summary>
+    /// Builds Assets/Scenes/TestRoom.unity. Refuses to run if the scene already exists. Never touches
+    /// SampleScene.
+    /// </summary>
     public static class TestRoomSceneBuilder
     {
         private const string ScenePath = "Assets/Scenes/TestRoom.unity";
         private const string MatDir = "Assets/DoDA/TestRoom/Materials";
 
+        /// <summary>
+        /// The menu command DoDA, Build Test Room Scene. It stops with an error when the scene file already
+        /// exists.
+        /// </summary>
         [MenuItem("DoDA/Build Test Room Scene")]
         public static void Build()
         {

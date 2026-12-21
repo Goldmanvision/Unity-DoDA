@@ -3,8 +3,11 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 23 test only: ray cast shot from the active hand, impact push and last-hit record.
-    // Add this component to the Player object. Empty references are found when the scene starts.
+    /// <summary>
+    /// Ticket 23, test only: a ray cast shot from the active hand, an impact push and a last-hit record.
+    /// Add this component to the Player object; the TestRoom scene has it. Empty references are found when
+    /// the scene starts.
+    /// </summary>
     public class TestRoomShooter : MonoBehaviour
     {
         [Tooltip("The input router that reports the Fire press. Found automatically if empty.")]
@@ -53,13 +56,21 @@ namespace DoDA.TestRoom
         private float rayHideTime;
         private Color rayColor;
 
+        /// <summary>The record of the last shot, whether it hit or missed.</summary>
         public LastHitRecord LastShot { get { return records.LastShot; } }
+        /// <summary>The record of the last shot that hit something.</summary>
         public LastHitRecord LastHit { get { return records.LastHit; } }
+        /// <summary>The hand the shot starts from.</summary>
         public HandSide ActiveHand { get { return hands.Current; } }
+        /// <summary>True while the weapon hand is the center grip.</summary>
         public bool HandCentered { get; private set; }
-        // Ticket 28: when this returns true the Fire press is ignored (holstered hands).
+        /// <summary>Ticket 28: when this returns true, the Fire press is ignored (holstered hands).</summary>
         public System.Func<bool> FireBlocker { get; set; }
+        /// <summary>True while the mover is tip-toeing.</summary>
         public bool TipToeNow { get { return mover != null && mover.TipToeActive; } }
+        /// <summary>
+        /// The size of the center band used to pick the weapon hand, from ShotSettings.handSwitchBandFraction.
+        /// </summary>
         public float CenterBand { get { return settings.handSwitchBandFraction; } }
 
         private void Awake()
@@ -221,6 +232,10 @@ namespace DoDA.TestRoom
         private AudioSource[] fireVoices;
         private int nextFireVoice;
 
+        /// <summary>
+        /// Converts a pitch shift in semitones to an audio pitch multiplier (2 to the power of semitones
+        /// divided by 12).
+        /// </summary>
         public static float SemitonesToPitch(float semitones)
         {
             return Mathf.Pow(2f, semitones / 12f);

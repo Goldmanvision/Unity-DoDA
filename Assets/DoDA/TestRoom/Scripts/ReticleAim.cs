@@ -2,9 +2,12 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 01 test only, reworked in Ticket 03: aim box and reticle exist only while the aim button is held.
-    // EdgeTurn is the mouse movement (reticle units) that the box clamp absorbed this frame, per axis.
-    // It is zero whenever the mouse is still or moving inward, so turning stops when the mouse stops.
+    /// <summary>
+    /// Ticket 01, test only, reworked in Ticket 03: the aim box and reticle exist only while the aim button
+    /// is held. EdgeTurn is the mouse movement (reticle units) that the box clamp absorbed this frame, per
+    /// axis. It is zero whenever the mouse is still or moving inward, so turning stops when the mouse
+    /// stops. TestRoomSceneBuilder adds it to a systems object, and the TestRoom scene has it.
+    /// </summary>
     public class ReticleAim : MonoBehaviour
     {
         [SerializeField] private FieldInputRouter input;
@@ -14,12 +17,22 @@ namespace DoDA.TestRoom
 
         private Vector2 position;
 
+        /// <summary>True while the aim box and reticle are shown.</summary>
         public bool AimActive { get; private set; }
+        /// <summary>
+        /// The mouse movement, in reticle units, that the box clamp absorbed this frame, per axis. Zero when
+        /// the mouse is still or moving inward.
+        /// </summary>
         public Vector2 EdgeTurn { get; private set; }
-        // Set by TestRoomPlayerMover while leaning (Ticket 22): leaning shows the aim box like holding aim.
+        /// <summary>
+        /// Set by TestRoomPlayerMover while leaning (Ticket 22): leaning shows the aim box like holding aim.
+        /// </summary>
         public bool ForceAim { get; set; }
 
-        // Ticket 23: reticle position across the aim box, -1 at the left edge to 1 at the right edge. 0 while the box is closed.
+        /// <summary>
+        /// Ticket 23: the reticle position across the aim box, -1 at the left edge to 1 at the right edge. 0
+        /// while the box is closed.
+        /// </summary>
         public float ReticleNormalizedX
         {
             get
@@ -32,7 +45,10 @@ namespace DoDA.TestRoom
             }
         }
 
-        // Ticket 23: screen position of the reticle in pixels, used by the shot. It is the screen centre while the aim box is closed.
+        /// <summary>
+        /// Ticket 23: the screen position of the reticle in pixels, used by the shot. It is the screen center
+        /// while the aim box is closed.
+        /// </summary>
         public Vector2 ReticleScreenPoint
         {
             get

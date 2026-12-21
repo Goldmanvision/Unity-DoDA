@@ -7,10 +7,14 @@ using UnityEngine.UIElements;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 30: the temporary dual-space panel. The left grid is what the player carries and the right grid is the vase return grid.
-    // Click a ROSE to select it. With a carried ROSE selected, a click on a vase cell places it there. With a vase ROSE selected,
-    // a click on another vase cell moves it, and a click on a carried cell (or the button) takes it out. R rotates, Esc or Tab closes.
-    // The panel never says whether a ROSE is right. It shares the inventory screen panel settings and leaves that screen unchanged.
+    /// <summary>
+    /// Ticket 30: the temporary dual-space panel. The left grid is what the player carries and the right
+    /// grid is the vase return grid. Click a ROSE to select it. With a carried ROSE selected, a click on a
+    /// vase cell places it there. With a vase ROSE selected, a click on another vase cell moves it, and a
+    /// click on a carried cell (or the button) takes it out. R rotates, Esc or Tab closes. The panel never
+    /// says whether a ROSE is right. It shares the inventory screen panel settings and leaves that screen
+    /// unchanged. RoseReturnSystem creates it.
+    /// </summary>
     public sealed class RoseReturnPanel : MonoBehaviour
     {
         private const int CellPixels = 36;
@@ -38,6 +42,7 @@ namespace DoDA.TestRoom
             get { return router != null && router.Mode == FieldInputMode.UI && router.UiOwner == RoseReturnSystem.PanelOwner; }
         }
 
+        /// <summary>Connects the panel to its system, the player inventory and the RoseReturnBook.</summary>
         public void Init(RoseReturnSystem owner, PlayerInventory inventory, RoseReturnBook rose)
         {
             system = owner;
@@ -74,6 +79,10 @@ namespace DoDA.TestRoom
             if (visible) Redraw(); else selected = null;
         }
 
+        /// <summary>
+        /// Opens the panel for a vase. When the panel could not be built, it says that the return panel is not
+        /// ready.
+        /// </summary>
         public void Open(VaseReturn target)
         {
             TryBuild();

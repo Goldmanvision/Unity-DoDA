@@ -5,13 +5,20 @@ using UnityEngine.UIElements;
 
 namespace DoDA.TestRoom.EditorTools
 {
-    // Ticket 26: adds the temporary inventory screen to the open TestRoom scene (same pattern as the FOIMS-X overlay setup).
+    /// <summary>
+    /// Ticket 26: adds the temporary inventory screen to the open TestRoom scene (same pattern as the
+    /// FOIMS-X overlay setup).
+    /// </summary>
     public static class InventoryScreenSetup
     {
         private const string PanelPath = "Assets/DoDA/TestRoom/UI/InventoryPanelSettings.asset";
         private const string UxmlPath = "Assets/DoDA/TestRoom/UI/InventoryScreen.uxml";
         private const string UssPath = "Assets/DoDA/TestRoom/UI/InventoryScreen.uss";
 
+        /// <summary>
+        /// The menu command DoDA, Add Inventory Screen to TestRoom. It logs a message and does nothing when the
+        /// open scene already has an Inventory Screen.
+        /// </summary>
         [MenuItem("DoDA/Add Inventory Screen to TestRoom")]
         public static void Add()
         {

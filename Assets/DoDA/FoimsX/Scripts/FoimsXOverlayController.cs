@@ -15,7 +15,6 @@ namespace DoDA.FoimsX
     /// <summary>
     /// The full-screen FOIMS-X overlay (UI Toolkit) with a Personnel directory.
     /// </summary>
-    /// System.Xml.XmlDocument
     [RequireComponent(typeof(UIDocument))]
     public sealed class FoimsXOverlayController : MonoBehaviour
     {

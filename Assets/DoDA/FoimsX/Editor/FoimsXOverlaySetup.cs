@@ -18,7 +18,6 @@ namespace DoDA.FoimsX.EditorTools
         /// <summary>
         /// Menu entry DoDA/Add FOIMS-X Overlay to TestRoom: adds the overlay object to the TestRoom scene and saves it.
         /// </summary>
-        /// System.Xml.XmlDocument
         [MenuItem("DoDA/Add FOIMS-X Overlay to TestRoom")]
         public static void Add()
         {

@@ -7,14 +7,18 @@ using UnityEngine.InputSystem;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 30: builds the vase return grids from the RoseObject components of the scene (grouped by target vase, in hierarchy order),
-    // adds a RoseLocation to each, owns the hidden check and shows a development-only label of counts (F9 hides it).
-    // The 3D slots of a vase are ordered along the axis between its outermost ROSE locations. At the start the axis points from the first
-    // ROSE toward the last (hierarchy order), and each time the return panel opens it flips if needed so that right is the camera's right.
-    // A piece shows in the slot that matches its position in the vase grid, tinted with its own color.
-    // It creates itself when a scene has RoseObjects. No scene edits are needed.
+    /// <summary>
+    /// Ticket 30: builds the vase return grids from the RoseObject components of the scene (grouped by
+    /// target vase, in hierarchy order), adds a RoseLocation to each, owns the hidden check and shows a
+    /// development-only label of counts (F9 hides it). The 3D slots of a vase are ordered along the axis
+    /// between its outermost ROSE locations. At the start the axis points from the first ROSE toward the
+    /// last (hierarchy order), and each time the return panel opens it flips if needed so that right is the
+    /// camera's right. A piece shows in the slot that matches its position in the vase grid, tinted with
+    /// its own color. It creates itself when a scene has RoseObjects, so no scene edits are needed.
+    /// </summary>
     public sealed class RoseReturnSystem : MonoBehaviour
     {
+        /// <summary>The UI owner name of the return panel (see FieldInputRouter.UiOwner).</summary>
         public const string PanelOwner = "ROSE-RETURN";
 
         private static readonly Color[] Palette =
@@ -147,7 +151,10 @@ namespace DoDA.TestRoom
             if (current == this) current = null;
         }
 
-        // Ticket 30: the color of an item for every screen. A ROSE piece has its own palette color; every other item keeps the fixture color by id.
+        /// <summary>
+        /// Ticket 30: the color of an item for every screen. A ROSE piece has its own palette color; every
+        /// other item keeps the fixture color by id.
+        /// </summary>
         public static Color ColorFor(InventoryFixtureData fixture, ItemDefinition item)
         {
             Color c;
@@ -220,7 +227,10 @@ namespace DoDA.TestRoom
             for (int i = 0; i < sorted.Count; i++) sorted[i].SetIndex(i);
         }
 
-        // Called when the return panel opens: right becomes the camera's right as the player sees the vase now.
+        /// <summary>
+        /// Called when the return panel opens: right becomes the camera's right as the player sees the vase
+        /// now.
+        /// </summary>
         public void PrepareVase(VaseReturn vase)
         {
             if (!axes.ContainsKey(vase)) return;
@@ -230,6 +240,10 @@ namespace DoDA.TestRoom
             Refresh(vase);
         }
 
+        /// <summary>
+        /// The color of an item for this system: its palette color, otherwise the fixture color by id, and
+        /// white when there is no item.
+        /// </summary>
         public Color ColorOf(ItemDefinition item)
         {
             Color c;
@@ -237,12 +251,14 @@ namespace DoDA.TestRoom
             return item == null ? Color.white : player.Fixture.ColorFor(item.Id);
         }
 
+        /// <summary>Shows a short message for 2.5 seconds.</summary>
         public void Say(string text)
         {
             message = text;
             messageUntil = Time.time + 2.5f;
         }
 
+        /// <summary>Updates each slot of the vase to match the vase grid.</summary>
         public void Refresh(VaseReturn vase)
         {
             List<RoseLocation> spots;
@@ -254,6 +270,10 @@ namespace DoDA.TestRoom
             }
         }
 
+        /// <summary>
+        /// Handles an interaction with a slot: takes the piece when the slot holds one, and otherwise opens the
+        /// return panel for the vase.
+        /// </summary>
         public void Interact(RoseLocation spot)
         {
             VaseReturn vase = spot.Vase;

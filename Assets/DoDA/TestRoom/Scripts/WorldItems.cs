@@ -3,14 +3,25 @@ using UnityEngine;
 
 namespace DoDA.TestRoom
 {
-    // Ticket 27: spawns placeholder world items as colored physics cubes sized from the item footprint. Final art comes later.
+    /// <summary>
+    /// Ticket 27: spawns placeholder world items as colored physics cubes sized from the item footprint.
+    /// Final art comes later.
+    /// </summary>
     public static class WorldItems
     {
+        /// <summary>The size of one footprint cell, in meters.</summary>
         public const float CellMeters = 0.12f;
+        /// <summary>The thickness of a world item cube, in meters.</summary>
         public const float ThicknessMeters = 0.1f;
+        /// <summary>How far in front of the camera a dropped stack appears, in meters.</summary>
         public const float DropForwardMeters = 1.2f;
+        /// <summary>How far below the camera center a dropped stack starts, in meters.</summary>
         public const float DropDownMeters = 0.3f;
 
+        /// <summary>
+        /// Creates a world item cube for a stack at a position and rotation, sized from the item footprint and
+        /// tinted with color.
+        /// </summary>
         public static WorldItem Spawn(Vector3 position, Quaternion rotation, ItemDefinition def, int count, Color color)
         {
             GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -29,7 +40,10 @@ namespace DoDA.TestRoom
             return item;
         }
 
-        // Drops a stack in front of the camera. index lifts each extra stack so several drops do not start inside each other.
+        /// <summary>
+        /// Drops a stack in front of the camera. index lifts each extra stack so several drops do not start
+        /// inside each other.
+        /// </summary>
         public static WorldItem DropInFront(Camera cam, ItemDefinition def, int count, Color color, int index)
         {
             Vector3 flat = cam.transform.forward;
