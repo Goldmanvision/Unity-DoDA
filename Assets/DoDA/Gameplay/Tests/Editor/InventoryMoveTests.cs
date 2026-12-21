@@ -7,21 +7,9 @@ namespace DoDA.Gameplay.Tests
     /// <summary>EditMode tests for moving and rotating inventory entries: MoveCovering, CanMove and TryRotate.</summary>
     public class InventoryMoveTests
     {
-        private static ItemCell[] ParseCells(string text)
-        {
-            List<ItemCell> cells = new List<ItemCell>();
-            foreach (string token in text.Split(';'))
-            {
-                string[] parts = token.Split(',');
-                cells.Add(new ItemCell(int.Parse(parts[0]), int.Parse(parts[1])));
-            }
-
-            return cells.ToArray();
-        }
-
         private static ItemDefinition Make(string id, string cells, bool canRotate = true)
         {
-            ItemCell[] parsed = ParseCells(cells);
+            ItemCell[] parsed = TestCells.Parse(cells);
             return new ItemDefinition(id, id, string.Empty, parsed, ItemShape.Width(parsed), ItemShape.Height(parsed),
                 canRotate, 1, null, null, 0, new ItemSlot[0], null, 0);
         }

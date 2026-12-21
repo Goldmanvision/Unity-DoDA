@@ -9,21 +9,9 @@ namespace DoDA.Gameplay.Tests
     /// <summary>EditMode tests for Inventory: rotating shapes, add, place, move, rotate, remove, auto stack, auto sort and set capacity.</summary>
     public class InventoryTests
     {
-        private static ItemCell[] ParseCells(string text)
-        {
-            List<ItemCell> cells = new List<ItemCell>();
-            foreach (string token in text.Split(';'))
-            {
-                string[] parts = token.Split(',');
-                cells.Add(new ItemCell(int.Parse(parts[0]), int.Parse(parts[1])));
-            }
-
-            return cells.ToArray();
-        }
-
         private static ItemDefinition Make(string id, string cells, bool canRotate = true, int stackLimit = 1)
         {
-            ItemCell[] parsed = ParseCells(cells);
+            ItemCell[] parsed = TestCells.Parse(cells);
             return new ItemDefinition(id, id, string.Empty, parsed, ItemShape.Width(parsed), ItemShape.Height(parsed),
                 canRotate, stackLimit, null, null, 0, new ItemSlot[0], null, 0);
         }
@@ -46,21 +34,21 @@ namespace DoDA.Gameplay.Tests
         [Test]
         public void Rotate_FourQuarterTurnsGiveTheOriginalShape()
         {
-            ItemCell[] l = ParseCells("0,0;0,1;1,1");
+            ItemCell[] l = TestCells.Parse("0,0;0,1;1,1");
             Assert.AreEqual(Flatten(ItemShape.Rotate(l, 0)), Flatten(ItemShape.Rotate(l, 4)));
         }
 
         [Test]
         public void Rotate_NegativeTurnsEqualTheMatchingPositiveTurns()
         {
-            ItemCell[] l = ParseCells("0,0;0,1;1,1");
+            ItemCell[] l = TestCells.Parse("0,0;0,1;1,1");
             Assert.AreEqual(Flatten(ItemShape.Rotate(l, 3)), Flatten(ItemShape.Rotate(l, -1)));
         }
 
         [Test]
         public void Rotate_ATallPairBecomesAWidePair()
         {
-            ItemCell[] rotated = ItemShape.Rotate(ParseCells("0,0;0,1"), 1);
+            ItemCell[] rotated = ItemShape.Rotate(TestCells.Parse("0,0;0,1"), 1);
             Assert.AreEqual("0,0;1,0", Flatten(rotated));
             Assert.AreEqual(2, ItemShape.Width(rotated));
             Assert.AreEqual(1, ItemShape.Height(rotated));
@@ -69,7 +57,7 @@ namespace DoDA.Gameplay.Tests
         [Test]
         public void Rotate_MovesTheShapeToTheTopLeftCorner()
         {
-            ItemCell[] rotated = ItemShape.Rotate(ParseCells("3,4;4,4"), 0);
+            ItemCell[] rotated = ItemShape.Rotate(TestCells.Parse("3,4;4,4"), 0);
             Assert.AreEqual("0,0;1,0", Flatten(rotated));
         }
 
