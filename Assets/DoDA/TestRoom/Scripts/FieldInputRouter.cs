@@ -20,7 +20,9 @@ namespace DoDA.TestRoom
     /// </summary>
     public class FieldInputRouter : MonoBehaviour
     {
+        [Tooltip("Text label used to show the current input mode.")]
         [SerializeField] private Text modeLabel;
+        [Tooltip("Input Actions asset used by this router.")]
         [SerializeField] private InputActionAsset actions;
         [Header("Tap and hold timing per key (seconds)")]
     [Tooltip("Left Ctrl tap max: longest press in seconds that still counts as a tap, which toggles crouch. Higher: slower presses still crouch, but the key also feels less crisp. Lower: only quick presses crouch. Keep at or below Crouch Hold Seconds.")]

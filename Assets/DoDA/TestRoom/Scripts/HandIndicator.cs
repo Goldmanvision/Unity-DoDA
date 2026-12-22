@@ -42,8 +42,11 @@ namespace DoDA.TestRoom
     /// </summary>
     public class HandIndicator : MonoBehaviour
     {
+        [Tooltip("TestRoomShooter this indicator reads from.")]
         [SerializeField] private TestRoomShooter shooter;
+        [Tooltip("ReticleAim this indicator reads from.")]
         [SerializeField] private ReticleAim aim;
+        [Tooltip("Sprite layout settings for the hand indicator.")]
         [SerializeField] private HandSpriteLayout layout = new HandSpriteLayout();
         [Tooltip("How fast the circle follows the crosshair. Higher: snappier. Lower: smoother.")]
         [SerializeField, Min(0f)] private float followSpeed = 20f;

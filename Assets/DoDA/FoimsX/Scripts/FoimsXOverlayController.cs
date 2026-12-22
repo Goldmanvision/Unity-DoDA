@@ -23,7 +23,9 @@ namespace DoDA.FoimsX
         private static readonly string[] StatusClasses = { "fx-st-available", "fx-st-assigned", "fx-st-unavailable", "fx-st-unknown" };
         private static readonly string[] AssignClasses = { "fx-as-unassigned", "fx-as-assigned", "fx-as-invalid" };
 
+        [Tooltip("FieldInputRouter this overlay reads input from.")]
         [SerializeField] private FieldInputRouter router;
+        [Tooltip("StyleSheet applied to this overlay.")]
         [SerializeField] private StyleSheet styleSheet;
 
         private UIDocument document;

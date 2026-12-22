@@ -40,10 +40,15 @@ namespace DoDA.TestRoom
         [SerializeField, Min(0.05f)] private float circleOriginDepth = 0.3f;
 
         [Header("Read only, updated while playing")]
+        [Tooltip("Inspector view of the active hand.")]
         [SerializeField] private HandSide activeHandView;
+        [Tooltip("Inspector view of the last shot record.")]
         [SerializeField] private LastHitRecord lastShotView;
+        [Tooltip("Inspector view of the last hit record.")]
         [SerializeField] private LastHitRecord lastHitView;
+        [Tooltip("Inspector view of the shots fired count.")]
         [SerializeField] private int shotsFiredView;
+        [Tooltip("Inspector view of the hits landed count.")]
         [SerializeField] private int hitsLandedView;
 
         private readonly TriggerGate gate = new TriggerGate();

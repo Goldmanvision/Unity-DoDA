@@ -21,7 +21,9 @@ namespace DoDA.TestRoom
     {
         private const int CellPixels = 44;
 
+        [Tooltip("FieldInputRouter this screen reads input from.")]
         [SerializeField] private FieldInputRouter router;
+        [Tooltip("StyleSheet applied to this screen.")]
         [SerializeField] private StyleSheet styleSheet;
 
         private UIDocument document;

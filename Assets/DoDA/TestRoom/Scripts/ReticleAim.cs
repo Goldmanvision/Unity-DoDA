@@ -10,9 +10,13 @@ namespace DoDA.TestRoom
     /// </summary>
     public class ReticleAim : MonoBehaviour
     {
+        [Tooltip("FieldInputRouter that supplies the aiming input.")]
         [SerializeField] private FieldInputRouter input;
+        [Tooltip("RectTransform of the reticle graphic.")]
         [SerializeField] private RectTransform reticle;
+        [Tooltip("RectTransform that defines the reticle bounds.")]
         [SerializeField] private RectTransform bounds;
+        [Tooltip("Reticle movement sensitivity (default 1).")]
         [SerializeField] private float sensitivity = 1f;
 
         private Vector2 position;
