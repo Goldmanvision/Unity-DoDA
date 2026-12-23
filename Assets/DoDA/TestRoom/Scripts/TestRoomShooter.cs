@@ -22,6 +22,7 @@ namespace DoDA.TestRoom
         [SerializeField] private Transform ownerRoot;
         [Tooltip("Which layers a shot can hit. Everything by default.")]
         [SerializeField] private LayerMask hitMask = ~0;
+        [Tooltip("The tunable values of the shot: range, push strength, shortest time between shots, hip and aimed spread, and the debug marker and ray line. Expand it to edit each value.")]
         [SerializeField] private ShotSettings settings = new ShotSettings();
 
         [Header("Fire sound (placeholder)")]
@@ -29,6 +30,7 @@ namespace DoDA.TestRoom
         [SerializeField] private AudioClip fireClip;
         [Tooltip("Random pitch change in semitones, both up and down. 1 is about 6 percent. 0 turns the variation off.")]
         [SerializeField, Range(0f, 4f)] private float firePitchRangeSemitones = 1f;
+        [Tooltip("Volume of the shot sound. 1 is full volume. 0 is silent. Placeholder with the fire sound.")]
         [SerializeField, Range(0f, 1f)] private float fireVolume = 1f;
         [Tooltip("1 plays the shot as a 3D sound at the active hand, so a left hand shot sounds from the left. 0 plays it flat.")]
         [SerializeField, Range(0f, 1f)] private float fireSpatialBlend = 1f;

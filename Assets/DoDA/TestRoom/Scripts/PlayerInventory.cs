@@ -18,6 +18,7 @@ namespace DoDA.TestRoom
         [SerializeField, Min(0.5f)] private float reach = 2.5f;
         [Tooltip("Spawn a few test items on the floor in front of the player when play starts. Off: no test items, so only dropped items can be picked up.")]
         [SerializeField] private bool spawnTestItems = true;
+        [Tooltip("Supplies the field inputs and the current input mode. Empty: the first Field Input Router in the scene is used.")]
         [SerializeField] private FieldInputRouter router;
 
         private InventoryFixtureData fixture;

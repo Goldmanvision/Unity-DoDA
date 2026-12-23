@@ -50,8 +50,11 @@ namespace DoDA.TestRoom
         [SerializeField] private HandSpriteLayout layout = new HandSpriteLayout();
         [Tooltip("How fast the circle follows the crosshair. Higher: snappier. Lower: smoother.")]
         [SerializeField, Min(0f)] private float followSpeed = 20f;
+        [Tooltip("Color of the circle while the hand sprite to use is the left hand (letter L).")]
         [SerializeField] private Color leftColor = new Color(0.35f, 0.6f, 0.95f, 0.5f);
+        [Tooltip("Color of the circle while the hand sprite to use is the right hand (letter R).")]
         [SerializeField] private Color rightColor = new Color(0.95f, 0.6f, 0.2f, 0.5f);
+        [Tooltip("Color of the circle while the hand sprite to use is the center grip (letter C).")]
         [SerializeField] private Color centerColor = new Color(0.45f, 0.8f, 0.45f, 0.5f);
         [Tooltip("Color of the circle while the hand is empty in the occupied-hand sequence (letter E).")]
         [SerializeField] private Color emptyColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);

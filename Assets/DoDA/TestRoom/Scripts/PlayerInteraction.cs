@@ -25,6 +25,7 @@ namespace DoDA.TestRoom
         [SerializeField] private bool holstered = false;
         [Tooltip("Spawn a test switch on the floor in front of the player when play starts. It changes color when used.")]
         [SerializeField] private bool spawnTestSwitch = true;
+        [Tooltip("Supplies the field inputs (fire, aim, interact, holster) and the current input mode. Empty: the first Field Input Router in the scene is used.")]
         [SerializeField] private FieldInputRouter router;
 
         private HalfReachLogic logic;
